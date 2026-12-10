@@ -1,0 +1,11 @@
+# Reading Cities Fairly — course materials
+
+Interactive bonus materials for *Reading Cities Fairly: The City Intelligence Index in Practice*, a course on the Future of Cities Learning Hub by Dr Fatime Barbara Hegyi.
+
+Each page is self-contained and is embedded in the course on LearnWorlds. Nothing a learner types leaves their own browser.
+
+| Section | File |
+|---|---|
+| 0 · Welcome | `S0_BM1_your_baseline.html` · `S0_BM2_before_card.html` · `S0_BM3_six_pillars.html` |
+
+© Dr Fatime Barbara Hegyi. All rights reserved.

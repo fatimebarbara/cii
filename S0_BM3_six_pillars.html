@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 0 · The Six Pillars at a Glance · Reading Cities Fairly</title>
+<style>
+:root{
+  --teal-dark:#085041;--teal-mid:#0F6E56;--teal:#1D9E75;--teal-pale:#E1F5EE;--teal-faint:#F0FAF6;
+  --p1:#185FA5;--p2:#534AB7;--p3:#3B6D11;--p4:#D85A30;--p5:#BA7517;--p6:#993556;
+  --ink:#1c2b27;--muted:#5b6b66;--line:#d6e4de;--paper:#fff;
+  --serif:Georgia,"Times New Roman",serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--teal-faint);color:var(--ink);font:16px/1.6 var(--sans)}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 60px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-mid);font-weight:600}
+h1{font:400 38px/1.15 var(--serif);color:var(--teal-dark);margin:6px 0 8px}
+h2{font:400 26px/1.25 var(--serif);color:var(--teal-dark);margin:0 0 6px}
+h3{font:600 17px/1.35 var(--sans);margin:0 0 4px}
+.lede{font-size:18px;max-width:700px;margin:0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px;margin:22px 0;box-shadow:0 1px 2px rgba(8,80,65,.05)}
+.muted{color:var(--muted)}.small{font-size:14px}
+.rolebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 0}
+.rolebar span{font-size:14px;color:var(--muted)}
+.seg{display:inline-flex;background:var(--teal-pale);border-radius:30px;padding:4px}
+.seg button{border:0;background:transparent;font:600 14px var(--sans);color:var(--teal-dark);padding:8px 16px;border-radius:24px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--teal-dark);color:#fff}
+/* structure diagram */
+.stack{display:grid;gap:8px;margin-top:16px}
+.layer{border-radius:12px;padding:12px 16px;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;border:0;font:inherit;text-align:left;width:100%;transition:transform .15s,box-shadow .15s}
+.layer:hover,.layer[aria-pressed="true"]{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.12)}
+.layer b{font:400 20px/1.2 var(--serif)}
+.layer span{font-size:13px;opacity:.9;text-align:right}
+.mid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.mid .layer{flex-direction:column;align-items:flex-start;min-height:92px}
+.mid .layer span{text-align:left}
+.detail{margin-top:16px;border:1px solid var(--line);border-top:6px solid var(--c,var(--teal));border-radius:12px;padding:18px 20px;background:#fff;display:none}
+.detail.on{display:block}
+.detail h3{font:400 24px/1.2 var(--serif);color:var(--c)}
+.detail .bigq{font:italic 400 19px/1.4 var(--serif);margin:6px 0 12px}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.dgrid div{background:var(--teal-faint);border-radius:10px;padding:12px 14px;font-size:15px}
+.dgrid strong{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}
+.rolebox{margin-top:12px;border-left:4px solid var(--c);padding:10px 14px;background:#fff;font-size:15px}
+.rolebox strong{color:var(--c)}
+/* sorter */
+.qcard{border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--teal-faint);margin-top:14px}
+.qcard .qtext{font:400 21px/1.35 var(--serif);margin:0 0 12px}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.opts button{border:2px solid var(--c);background:#fff;color:var(--c);border-radius:10px;padding:10px 8px;font:600 14px var(--sans);cursor:pointer}
+.opts button:hover{background:var(--c);color:#fff}
+.opts button:disabled{cursor:default;opacity:.45}
+.opts button.right{background:var(--c);color:#fff;opacity:1}
+.opts button.wrong{text-decoration:line-through;opacity:.6}
+.fb{margin-top:12px;font-size:15px;display:none}
+.fb.on{display:block}
+.score{display:flex;gap:6px;margin-top:10px}
+.score i{width:26px;height:6px;border-radius:4px;background:var(--line)}
+.score i.ok{background:var(--teal)}.score i.no{background:var(--p4)}.score i.now{background:var(--teal-mid);opacity:.4}
+.btn{display:inline-block;border:0;border-radius:30px;background:var(--teal-dark);color:#fff;font:600 15px var(--sans);padding:11px 20px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--teal-dark);border:1px solid var(--teal-dark)}
+button:focus-visible{outline:3px solid var(--p5);outline-offset:2px}
+/* reference table */
+table.ref{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}
+table.ref th,table.ref td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.ref th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+table.ref td:first-child{font-weight:600;white-space:nowrap}
+table.ref td:first-child i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px}
+.foot{font-size:14px;color:var(--muted);margin-top:14px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+@media (max-width:680px){h1{font-size:30px}.mid{grid-template-columns:1fr 1fr}.dgrid{grid-template-columns:1fr}.opts{grid-template-columns:1fr 1fr}.card{padding:18px}table.ref td:first-child{white-space:normal}}
+@media print{body{background:#fff}.wrap{padding:0}.no-print{display:none!important}.card{border:0;box-shadow:none;padding:0;margin:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="no-print">
+    <div class="eyebrow">Reading Cities Fairly · Section 0 · Bonus Material 3</div>
+    <h1>The Six Pillars at a Glance</h1>
+    <p class="lede">The City Intelligence Index reads a city through six pillars. Each one asks a single question of the city. If you have taken <em>Cities Are Alive</em> or the mastercourse you know them already: use this page as a quick refresher. If you are new, this is all you need before Section 1.</p>
+    <div class="rolebar">
+      <span>Show me the view of someone who…</span>
+      <div class="seg" role="group" aria-label="Your role">
+        <button type="button" data-role="inside" aria-pressed="true">works inside a city</button>
+        <button type="button" data-role="outside" aria-pressed="false">studies or assesses cities</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STRUCTURE -->
+  <section class="card no-print">
+    <h2>How the six hold together</h2>
+    <p>The six pillars hold together in a particular way. One is the floor the others stand on, one is where results finally show in people’s lives and four are the capacities in between. Click any pillar.</p>
+    <div class="stack" id="stack"></div>
+    <div class="detail" id="detail" aria-live="polite"></div>
+  </section>
+
+  <!-- SORTER -->
+  <section class="card no-print">
+    <h2>Warm-up: which pillar does this question belong to?</h2>
+    <p>Eight questions a city might ask itself. Choose the pillar the index would read it through. Some are not obvious. That is the point: real questions rarely respect the borders between pillars.</p>
+    <div class="score" id="score" aria-hidden="true"></div>
+    <div id="quiz"></div>
+  </section>
+
+  <!-- REFERENCE -->
+  <section class="card">
+    <div class="eyebrow">Reading Cities Fairly · Reference card</div>
+    <h2>The six pillars of the City Intelligence Index</h2>
+    <table class="ref">
+      <thead><tr><th>Pillar</th><th>What it looks at</th><th>The question it asks</th></tr></thead>
+      <tbody id="ref"></tbody>
+    </table>
+    <p class="foot">Each pillar is read through five dimensions. Sections 3 to 8 take one pillar each: what it can see, what it misses and how to read its evidence fairly.</p>
+    <div class="actions no-print">
+      <button type="button" class="btn" onclick="window.print()">Print or save as PDF</button>
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+const ROLEKEY='rcf_role',KEY='rcf_s0_bm3';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let role='inside';try{role=localStorage.getItem(ROLEKEY)||'inside'}catch(e){}
+const P={
+ fou:{n:'Foundational',c:'var(--p1)',sec:3,tag:'The floor',looks:'Education, digital access, trust in institutions',q:'Can people take part in the life and decisions of their city?',
+   why:'If people lack the skills, the connection or the trust to take part, every other pillar is built on sand. A city can attract investment and still leave a third of its residents unable to use what it builds.',
+   inside:'Ask who your services quietly assume can read the letter, fill in the online form or turn up at the meeting.',
+   outside:'Watch the averages: a strong city figure can hide districts or groups far below it. Ask what the distribution looks like.'},
+ inn:{n:'Innovator',c:'var(--p2)',sec:4,tag:'The knowledge engine',looks:'Research, skills and turning knowledge into results',q:'Does the city turn what it knows into new things?',
+   why:'Many cities produce knowledge. Fewer turn it into firms, jobs and better public services at home. This pillar looks at the whole journey, not only the research.',
+   inside:'Ask how much of what your universities discover is used within thirty kilometres of the campus.',
+   outside:'Separate the capacity to produce knowledge from the capacity to absorb it. They often sit in different institutions and move at different speeds.'},
+ int:{n:'Integrator',c:'var(--p3)',sec:5,tag:'The coordination layer',looks:'Effective governance, safety, policy coordination',q:'Do the city’s institutions work together?',
+   why:'Most urban problems cross departments and levels of government. This pillar asks whether the city can act as one system when it needs to.',
+   inside:'Think of the last problem that sat between two departments. How long did it take before someone owned it?',
+   outside:'Several of its measures come from surveys of how people experience government. Read them as how coordination is felt, which is related to how it is organised and still differs from it.'},
+ reg:{n:'Regenerative',c:'var(--p4)',sec:6,tag:'The ecological capacity',looks:'Air quality, renewable energy, climate resilience',q:'Is the city restoring the natural systems it depends on?',
+   why:'A city can be prosperous today by drawing down what it will need tomorrow. This pillar asks whether it gives back as well as takes.',
+   inside:'Ask which of your environmental figures your city can change through its own decisions and which depend on national energy policy or the weather.',
+   outside:'Check where the numbers come from. Several ecological measures are modelled rather than measured, which matters for small differences between cities.'},
+ con:{n:'Connected',c:'var(--p5)',sec:7,tag:'The openness',looks:'International flows, cultural diversity, digital and physical links',q:'How open is the city to people, ideas and exchange?',
+   why:'Cities learn through their connections. Openness brings talent, ideas and trade. It also brings exposure, which is why this pillar matters for resilience as much as for growth.',
+   inside:'Ask whether your connections are broad or rest on one airport, one sector or one partner city.',
+   outside:'Large hubs score well on many connection measures almost by default. Section 9 shows why a fair reading compares hubs with hubs.'},
+ hea:{n:'Healthy Society',c:'var(--p6)',sec:8,tag:'Where results show',looks:'Health outcomes, access to care, mental wellbeing',q:'Do people live long, healthy lives with care when they need it?',
+   why:'This is the accountability layer. Whatever the other pillars achieve, it should eventually show here, in how long and how well people live.',
+   inside:'Many health results are shaped by national systems. Ask which part of this pillar your city really steers: housing, air, green space, loneliness.',
+   outside:'Health outcomes move slowly and lag the policies that shape them. Read changes over years, not single editions.'}
+};
+const ORDER=['fou','inn','int','reg','con','hea'];
+const Q=[
+ {t:'Do adults in every district have the skills and internet access to use public services online?',a:'fou',fb:'Foundational. Skills and digital access are the ground floor of taking part. Without them, a well-designed online service simply does not reach everyone.'},
+ {t:'Do discoveries at the local university turn into local firms?',a:'inn',fb:'Innovator. The pillar looks at the whole journey from knowledge to results. This question sits right in the middle of it.'},
+ {t:'Do the housing and transport departments plan a new district together?',a:'int',fb:'Integrator. This is policy coordination in its everyday form: two departments, one place, one plan or two.'},
+ {t:'Is the air safe to breathe on the walk to school?',a:'reg',fb:'Regenerative. Air quality is read here as the state of a natural system the city depends on. It clearly affects health too, which is why Healthy Society and Regenerative often move together.'},
+ {t:'Could a researcher from abroad move here and start working within a month?',a:'con',fb:'Connected. Openness to people from elsewhere is part of how the index reads a city’s links to the world. An Innovator reading would ask a different question: what that researcher then produces.'},
+ {t:'Can a family get a doctor’s appointment within a week?',a:'hea',fb:'Healthy Society. Access to care is one of the pillar’s core elements, alongside how long and how well people live.'},
+ {t:'Do residents trust the council enough to report a problem to it?',a:'fou',fb:'Foundational. Many people expect Integrator here. The index treats trust in institutions as part of the capacity to take part: people who do not trust the council do not bring it their problems.'},
+ {t:'When a heatwave arrives, how quickly do the city’s systems recover?',a:'reg',fb:'Regenerative. Climate resilience sits in this pillar. Recovery also depends on coordination, so a strong reading here usually needs a working Integrator pillar behind it.'}
+];
+let st;try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){st={}}
+st.ans=st.ans||[];
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+
+function setRole(r){role=r;try{localStorage.setItem(ROLEKEY,r)}catch(e){}$$('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===r));if(cur)show(cur)}
+$$('.seg button').forEach(b=>b.onclick=()=>setRole(b.dataset.role));
+
+/* stack */
+const L=(k,extra)=>`<button type="button" class="layer" data-k="${k}" style="background:${P[k].c}" aria-pressed="false"><b>${P[k].n}</b><span>${P[k].tag}</span></button>`;
+$('#stack').innerHTML=L('hea')+`<div class="mid">${['inn','int','reg','con'].map(k=>L(k)).join('')}</div>`+L('fou');
+let cur=null;
+function show(k){cur=k;const p=P[k],d=$('#detail');d.style.setProperty('--c',p.c);d.classList.add('on');
+  $$('.layer').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+  d.innerHTML=`<h3>${p.n}</h3><p class="bigq">${p.q}</p>
+  <div class="dgrid"><div><strong>What it looks at</strong>${p.looks}</div><div><strong>Why it matters</strong>${p.why}</div></div>
+  <div class="rolebox"><strong>${role==='inside'?'If you work inside a city':'If you study or assess cities'}:</strong> ${p[role]}</div>
+  <p class="small muted" style="margin:12px 0 0">Read in depth in Section ${p.sec}.</p>`}
+$('#stack').onclick=e=>{const b=e.target.closest('.layer');if(b)show(b.dataset.k)};
+
+/* sorter */
+function renderQuiz(){
+  const i=st.ans.length;
+  $('#score').innerHTML=Q.map((q,j)=>`<i class="${j<i?(st.ans[j]===q.a?'ok':'no'):j===i?'now':''}"></i>`).join('');
+  if(i>=Q.length){const ok=st.ans.filter((a,j)=>a===Q[j].a).length;
+    $('#quiz').innerHTML=`<div class="qcard"><p class="qtext">${ok} of ${Q.length} on the first try.</p>
+    <p>${ok>=7?'You read the pillars the way the index does.':ok>=5?'You have the pillars well in hand. The ones you missed are usually the ones where two pillars genuinely overlap.':'The borders between pillars are less obvious than they look, which is exactly why each pillar gets its own section.'} ${role==='inside'?'In your own work, notice which department would claim each of these questions: it is often not the pillar you would expect.':'When you code your own data later, keep a note of the cases that could sit in two pillars. They are where your reading needs the most care.'}</p>
+    <button type="button" class="btn ghost" id="again">Try again</button></div>`;
+    $('#again').onclick=()=>{st.ans=[];save();renderQuiz()};return}
+  const q=Q[i];
+  $('#quiz').innerHTML=`<div class="qcard"><p class="small muted" style="margin:0 0 4px">Question ${i+1} of ${Q.length}</p><p class="qtext">${q.t}</p>
+   <div class="opts">${ORDER.map(k=>`<button type="button" data-k="${k}" style="--c:${P[k].c}">${P[k].n}</button>`).join('')}</div>
+   <div class="fb" id="fb"></div></div>`;
+  let first=null;
+  $('#quiz .opts').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const k=b.dataset.k;if(first===null)first=k;
+    if(k===q.a){$$('#quiz .opts button').forEach(x=>{x.disabled=true;if(x.dataset.k===k)x.classList.add('right')});
+      const fb=$('#fb');fb.classList.add('on');fb.innerHTML=`<p style="margin:0 0 10px">${first===q.a?'<strong>Yes.</strong> ':'<strong>It is '+P[q.a].n+'.</strong> '}${q.fb}</p><button type="button" class="btn" id="next">${i+1<Q.length?'Next question':'See your result'}</button>`;
+      $('#next').onclick=()=>{st.ans.push(first);save();renderQuiz()};$('#next').focus()}
+    else{b.classList.add('wrong');b.disabled=true}};
+}
+renderQuiz();
+
+/* reference */
+$('#ref').innerHTML=ORDER.map(k=>`<tr><td><i style="background:${P[k].c}"></i>${P[k].n}</td><td>${P[k].looks}</td><td>${P[k].q}</td></tr>`).join('');
+setRole(role);
+})();
+</script>
+</body>
+</html>

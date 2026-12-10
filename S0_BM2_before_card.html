@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 0 · Your “Before” Card · Reading Cities Fairly</title>
+<style>
+:root{
+  --teal-dark:#085041;--teal-mid:#0F6E56;--teal:#1D9E75;--teal-pale:#E1F5EE;--teal-faint:#F0FAF6;
+  --p1:#185FA5;--p2:#534AB7;--p3:#3B6D11;--p4:#D85A30;--p5:#BA7517;--p6:#993556;
+  --ink:#1c2b27;--muted:#5b6b66;--line:#d6e4de;--paper:#fff;
+  --serif:Georgia,"Times New Roman",serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--teal-faint);color:var(--ink);font:16px/1.6 var(--sans)}
+.wrap{max-width:880px;margin:0 auto;padding:28px 20px 60px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-mid);font-weight:600}
+h1{font:400 38px/1.15 var(--serif);color:var(--teal-dark);margin:6px 0 8px}
+h2{font:400 26px/1.25 var(--serif);color:var(--teal-dark);margin:0 0 6px}
+h3{font:600 17px/1.35 var(--sans);margin:0 0 4px}
+.lede{font-size:18px;max-width:680px;margin:0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px;margin:22px 0;box-shadow:0 1px 2px rgba(8,80,65,.05)}
+.step-n{display:inline-block;font:600 12px/1 var(--sans);color:#fff;background:var(--teal-mid);border-radius:20px;padding:5px 10px;margin-bottom:10px;letter-spacing:.06em}
+.muted{color:var(--muted)}.small{font-size:14px}
+.rolebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 0}
+.rolebar span{font-size:14px;color:var(--muted)}
+.seg{display:inline-flex;background:var(--teal-pale);border-radius:30px;padding:4px}
+.seg button{border:0;background:transparent;font:600 14px var(--sans);color:var(--teal-dark);padding:8px 16px;border-radius:24px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--teal-dark);color:#fff}
+.progress{position:sticky;top:0;z-index:5;background:var(--teal-faint);padding:10px 0 8px}
+.bar{height:8px;background:var(--teal-pale);border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal-mid),var(--teal));transition:width .4s}
+.progress small{display:block;margin-top:4px;color:var(--muted);font-size:12px}
+label.lab{display:block;font-weight:600;margin:16px 0 6px}
+input[type=text],textarea,select{width:100%;font:16px var(--sans);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+textarea{min-height:72px;resize:vertical}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.hint{background:var(--teal-faint);border-left:4px solid var(--teal);border-radius:0 10px 10px 0;padding:10px 14px;font-size:14px;margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:20px;padding:7px 13px;font:14px var(--sans);cursor:pointer;color:var(--ink)}
+.chips button[aria-pressed="true"]{background:var(--teal-dark);border-color:var(--teal-dark);color:#fff}
+.callout{background:var(--teal-pale);border-radius:12px;padding:14px 16px;margin-top:14px}
+.cities{display:grid;gap:10px;margin-top:10px}
+.crow{display:grid;grid-template-columns:28px 1.2fr 1.4fr 1fr;gap:8px;align-items:center}
+.crow .n{font:600 14px var(--sans);color:var(--teal-mid);text-align:center}
+.crow select,.crow input{font-size:14px;padding:8px 10px}
+.mix{display:flex;height:22px;border-radius:12px;overflow:hidden;margin:12px 0 6px;background:var(--teal-pale)}
+.mix i{display:block;height:100%;transition:width .4s}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--muted)}
+.legend b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+/* rank scale */
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}
+.scale button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:12px 6px;font:14px/1.3 var(--sans);cursor:pointer;color:var(--ink);text-align:center}
+.scale button.inrange{background:var(--teal-pale);border-color:var(--teal)}
+.scale button[aria-pressed="true"]{background:var(--teal-dark);border-color:var(--teal-dark);color:#fff}
+.scale small{display:block;font-size:11px;opacity:.75}
+.width{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.width button{border:1px solid var(--line);background:#fff;border-radius:20px;padding:7px 13px;font:14px var(--sans);cursor:pointer;color:var(--ink)}
+.width button[aria-pressed="true"]{background:var(--teal-dark);border-color:var(--teal-dark);color:#fff}
+.btn{display:inline-block;border:0;border-radius:30px;background:var(--teal-dark);color:#fff;font:600 15px var(--sans);padding:11px 20px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--teal-dark);border:1px solid var(--teal-dark)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--p5);outline-offset:2px}
+/* card */
+.bcard{border:2px solid var(--teal-dark);border-radius:16px;padding:26px;background:#fff;position:relative;overflow:hidden}
+.bcard:before{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:var(--teal-pale)}
+.bcard h2{position:relative}
+.seal{position:relative;display:inline-block;font:600 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--p4);border:1.5px solid var(--p4);border-radius:6px;padding:4px 9px;margin:6px 0 14px}
+.bcard dl{display:grid;grid-template-columns:210px 1fr;gap:8px 14px;margin:0;font-size:15px;position:relative}
+.bcard dt{color:var(--muted)}.bcard dd{margin:0}
+.returns{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px;position:relative}
+.returns div{background:var(--teal-faint);border-radius:10px;padding:10px 12px;font-size:13px}
+.returns strong{display:block;color:var(--teal-dark);font-size:14px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.privacy{font-size:13px;color:var(--muted);margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--teal-dark);color:#fff;padding:10px 18px;border-radius:24px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.show{opacity:1}
+@media (max-width:640px){h1{font-size:30px}.three{grid-template-columns:1fr}.crow{grid-template-columns:22px 1fr;}.crow select{grid-column:2}.scale{grid-template-columns:1fr 1fr}.bcard dl{grid-template-columns:1fr}.returns{grid-template-columns:1fr}.card{padding:18px}}
+@media print{body{background:#fff}.wrap{padding:0}.no-print,.progress{display:none!important}.card{border:0;box-shadow:none;padding:0;margin:0}.bcard:before{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="no-print">
+    <div class="eyebrow">Reading Cities Fairly · Section 0 · Bonus Material 2</div>
+    <h1>Your “Before” Card</h1>
+    <p class="lede">Three short answers, written before the course starts teaching. You will open this card again in Section 9 when you choose fair peers and in Section 10 when you learn to read a rank as a range. You may be surprised by what you wrote.</p>
+    <div class="rolebar">
+      <span>I am answering as someone who…</span>
+      <div class="seg" role="group" aria-label="Your role">
+        <button type="button" data-role="inside" aria-pressed="true">works inside a city</button>
+        <button type="button" data-role="outside" aria-pressed="false">studies or assesses cities</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="progress no-print" aria-live="polite"><div class="bar"><i id="pbar"></i></div><small id="ptext">0% complete</small></div>
+
+  <section class="card no-print">
+    <label class="lab" for="city" style="margin-top:0">Your city for this course</label>
+    <input type="text" id="city" placeholder="The same city you used in Your Baseline" autocomplete="off">
+  </section>
+
+  <!-- Q1 -->
+  <section class="card no-print">
+    <span class="step-n">QUESTION 1</span>
+    <h2>How would you describe your city’s strengths today?</h2>
+    <p class="hint" id="h1"></p>
+    <label class="lab">Three words</label>
+    <div class="three"><input type="text" id="w1" aria-label="Word 1"><input type="text" id="w2" aria-label="Word 2"><input type="text" id="w3" aria-label="Word 3"></div>
+    <label class="lab" for="sent">And in one sentence</label>
+    <textarea id="sent" placeholder="e.g. A green, well-run university city that punches above its weight in research"></textarea>
+    <label class="lab">Where does this picture mostly come from? <span class="muted small">(choose all that apply)</span></label>
+    <div class="chips" id="src"></div>
+    <div class="callout" id="srcFb" aria-live="polite"></div>
+  </section>
+
+  <!-- Q2 -->
+  <section class="card no-print">
+    <span class="step-n">QUESTION 2</span>
+    <h2>Which cities do you usually compare it with and why those?</h2>
+    <p class="hint" id="h2"></p>
+    <p class="small muted">Up to five cities. Be honest about the reason: this is your habit, not the right answer.</p>
+    <div class="cities" id="cities"></div>
+    <div id="mixWrap" style="display:none">
+      <h3 style="margin-top:18px">What your list is built on</h3>
+      <div class="mix" id="mix"></div>
+      <div class="legend"><span><b style="background:var(--p1)"></b>Structure (size, economy)</span><span><b style="background:var(--p5)"></b>Habit (nearby, network, data, request)</span><span><b style="background:var(--p4)"></b>Aspiration or rivalry</span></div>
+    </div>
+    <div class="callout" id="cityFb" aria-live="polite"></div>
+  </section>
+
+  <!-- Q3 -->
+  <section class="card no-print">
+    <span class="step-n">QUESTION 3 · OPTIONAL</span>
+    <h2>Where would your city land and how sure are you?</h2>
+    <p class="hint" id="h3"></p>
+    <p class="small">Imagine a fair comparison of European cities across all six pillars. Where would your city land?</p>
+    <div class="scale" id="scale"></div>
+    <label class="lab">How wide is your honest range?</label>
+    <div class="width" id="width"></div>
+    <div class="callout" id="rankFb" aria-live="polite"></div>
+  </section>
+
+  <!-- CARD -->
+  <section class="card">
+    <div class="bcard" id="bcard">
+      <div class="eyebrow" style="position:relative">Reading Cities Fairly · Before the course</div>
+      <h2 id="cTitle">My city, before the course</h2>
+      <div class="seal">Open again in Sections 9 and 10</div>
+      <dl id="cList"></dl>
+      <div class="returns">
+        <div><strong>Section 9 · Like with like</strong>Compare your list of cities with peers chosen by structure.</div>
+        <div><strong>Section 10 · Honest numbers</strong>Set your guess and your range against a real rank range.</div>
+        <div><strong>Section 11 · Your brief</strong>This card becomes the cover note of your City Evidence Brief.</div>
+      </div>
+    </div>
+    <div class="actions no-print">
+      <button type="button" class="btn" id="printBtn">Save as PDF</button>
+      <button type="button" class="btn ghost" id="copyBtn">Copy as text</button>
+      <button type="button" class="btn ghost" id="resetBtn">Start again</button>
+    </div>
+  </section>
+
+  <p class="privacy">Everything you type stays in this browser. Nothing is sent to Dr Hegyi, to LearnWorlds or to anyone else. Save the PDF so you have the card in Sections 9 and 10, even on another device.</p>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+const KEY='rcf_s0_bm2',ROLEKEY='rcf_role';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const list=a=>a.length<2?(a[0]||''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+let role='inside';try{role=localStorage.getItem(ROLEKEY)||'inside'}catch(e){}
+let S;try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
+S.src=S.src||[];S.cities=S.cities||[{},{},{},{},{}];
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}render()}
+
+const HINT={
+ inside:{h1:'Think of how your council describes the city in its strategy, its annual report or the mayor’s speeches.',h2:'Think of the cities your council names in strategies, funding bids or when someone asks “how are we doing?”.',h3:'Think of how you would answer if the mayor asked you tomorrow morning.'},
+ outside:{h1:'Think of how the studies and reports you read most often describe this city.',h2:'Think of the cities you set it beside in your papers, evaluations or datasets.',h3:'Think of what you would write if a reviewer asked for your prior.'}
+};
+const SRC=[['own','The city’s own reports and strategy'],['rank','Rankings and league tables'],['press','Press and media'],['coll','Colleagues and conversations'],['life','My own experience of the city'],['stat','Studies or official statistics']];
+const REASONS=[['','Why this city?'],['size','Similar size','str'],['econ','Similar economy or role','str'],['near','Nearby or same country','hab'],['net','Same network or programme','hab'],['data','Its data were available','hab'],['ask','Someone asked us to','hab'],['rival','A rival we compete with','asp'],['admire','A city we admire','asp']];
+const SIZES=[['','Its size'],['larger','Much larger'],['similar','Similar'],['smaller','Much smaller']];
+const BANDS=[['Top tenth','among the best'],['Top quarter','clearly above'],['Upper middle','a little above'],['Lower middle','a little below'],['Bottom quarter','clearly below']];
+const WIDTHS=[[0,'Exactly this band'],[1,'One band either way'],[2,'Two bands either way'],[9,'I really don’t know']];
+
+/* role */
+function setRole(r){role=r;try{localStorage.setItem(ROLEKEY,r)}catch(e){}$$('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===r));render()}
+$$('.seg button').forEach(b=>b.onclick=()=>setRole(b.dataset.role));
+
+/* build */
+$('#src').innerHTML=SRC.map(s=>`<button type="button" data-v="${s[0]}" aria-pressed="false">${s[1]}</button>`).join('');
+$('#src').onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;S.src=S.src.includes(v)?S.src.filter(x=>x!==v):[...S.src,v];save()};
+$('#cities').innerHTML=S.cities.map((c,i)=>`<div class="crow"><span class="n">${i+1}</span><input type="text" data-i="${i}" data-f="name" placeholder="City" aria-label="City ${i+1}"><select data-i="${i}" data-f="why" aria-label="Reason for city ${i+1}">${REASONS.map(r=>`<option value="${r[0]}">${r[1]}</option>`).join('')}</select><select data-i="${i}" data-f="size" aria-label="Size of city ${i+1}">${SIZES.map(r=>`<option value="${r[0]}">${r[1]}</option>`).join('')}</select></div>`).join('');
+$('#cities').addEventListener('input',e=>{const t=e.target;if(t.dataset.i===undefined)return;S.cities[+t.dataset.i][t.dataset.f]=t.value;save()});
+$('#scale').innerHTML=BANDS.map((b,i)=>`<button type="button" data-v="${i}" aria-pressed="false">${b[0]}<small>${b[1]}</small></button>`).join('');
+$('#scale').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.band=+b.dataset.v;save()};
+$('#width').innerHTML=WIDTHS.map(w=>`<button type="button" data-v="${w[0]}" aria-pressed="false">${w[1]}</button>`).join('');
+$('#width').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.width=+b.dataset.v;save()};
+['city','w1','w2','w3','sent'].forEach(id=>$('#'+id).oninput=e=>{S[id]=e.target.value;save()});
+
+function srcFeedback(){
+  const s=S.src;if(!s.length)return '<span class="muted">Choose at least one source.</span>';
+  const second=s.filter(x=>['rank','press','coll'].includes(x)).length, first=s.filter(x=>['life','stat','own'].includes(x)).length;
+  let t='';
+  if(s.length===1&&s[0]==='rank')t='Your picture comes from rankings alone. That is common and worth knowing: a ranking shows where a city sits on a list somebody else designed, with their choice of measures and of territory. The course will show you how to look underneath.';
+  else if(second>first)t='Most of your picture comes second-hand: rankings, press and conversation. Second-hand pictures travel fast and are rarely checked. By Section 8 you will have tested each word above against public evidence.';
+  else if(s.includes('own')&&s.length<=2)t='Your picture leans on the city’s own account of itself. Cities describe their strengths for good reasons, often to attract investment or funding. Those reasons shape which strengths get named.';
+  else if(s.includes('life')&&!s.includes('stat'))t='Your picture rests partly on lived experience. That is valuable evidence. It is also local: it sees the districts you know. The pillar sections ask what the data sees that you might not and the other way round.';
+  else t='Your picture draws on several kinds of source, which is a good start. Section 2 adds a question to every one of them: which territory does it describe and how sure is it?';
+  t+=role==='inside'?' <br><span class="small"><strong>Inside a city:</strong> notice which of your three words would survive a sceptical councillor asking “says who?”.</span>':' <br><span class="small"><strong>Outside:</strong> notice which of your three words you could cite and which you could only assert.</span>';
+  return t}
+
+function cityFeedback(){
+  const rows=S.cities.filter(c=>(c.name||'').trim());
+  if(rows.length<3)return {html:'<span class="muted">Add at least three cities, each with a reason, to see what your list is built on.</span>',mix:null};
+  const g={str:0,hab:0,asp:0},noWhy=rows.filter(c=>!c.why).length;
+  rows.forEach(c=>{const r=REASONS.find(x=>x[0]===c.why);if(r&&r[2])g[r[2]]++});
+  const tot=g.str+g.hab+g.asp;
+  if(!tot)return {html:'<span class="muted">Choose a reason for each city.</span>',mix:null};
+  const sizes=rows.map(c=>c.size).filter(Boolean),larger=sizes.filter(s=>s==='larger').length,similar=sizes.filter(s=>s==='similar').length;
+  let t='';
+  const top=Object.entries(g).sort((a,b)=>b[1]-a[1])[0][0];
+  if(g.str/tot>=0.6)t='Your list is built mostly on structure: cities of similar size or economic role. That is the right instinct. Section 9 sharpens it, because two cities can share a size and still face very different conditions.';
+  else if(top==='hab')t='Your list is built mostly on habit: cities that are nearby, in the same network or simply have data. Habit lists are convenient and often unfair, because they compare a city with whoever happens to be close rather than with cities facing similar conditions.';
+  else if(top==='asp')t='Your list is built mostly on aspiration or rivalry. Comparing with cities you admire can motivate. As evidence it is a trap: you will almost always look worse, for reasons that may have little to do with how your city works.';
+  else t='Your list mixes structure, habit and aspiration. Each reason answers a different question, so it helps to know which one a comparison is meant to answer before you make it.';
+  if(sizes.length>=3&&larger/sizes.length>=0.6)t+=' Most of your cities are much larger than yours. Size brings advantages that no policy can copy, so the comparison starts uneven.';
+  else if(sizes.length>=3&&similar===sizes.length)t+=' All of them are similar in size, which removes one source of unfairness.';
+  if(noWhy)t+=` <span class="small muted">(${noWhy} cit${noWhy>1?'ies have':'y has'} no reason yet.)</span>`;
+  t+=role==='inside'?'<br><span class="small"><strong>Inside a city:</strong> which of these cities would your mayor be happy to be compared with and which would they dispute? That reaction tells you a lot.</span>':'<br><span class="small"><strong>Outside:</strong> would you be able to defend this selection in the method section of a paper? If not, it is a convenience sample.</span>';
+  return {html:t,mix:g,tot}}
+
+function rankFeedback(){
+  if(S.band===undefined)return '<span class="muted">Optional. Choose a band if you want Section 10 to have something to test.</span>';
+  if(S.width===undefined)return 'Now say how wide your honest range is.';
+  if(S.width===9)return 'Not knowing is a fair answer and more common than people admit. Section 10 shows that even a well-built index gives each city a range of places, never a single one.';
+  if(S.width===0)return 'You are confident enough to name a single band. Hold on to that: Section 10 rebuilds a city’s position many times with slightly different evidence and shows how far it moves. You may find your first range was too narrow.';
+  if(S.width===1)return 'A range of one band either way is an honest instinct. Section 10 will show you how to put a number on that width instead of guessing it.';
+  return 'A wide range. That is cautious and it may be closer to the truth than a single place. Section 10 shows how to tell a city that really sits in the middle from one whose evidence is simply thin.'}
+
+function render(){
+  $('#h1').textContent=HINT[role].h1;$('#h2').textContent=HINT[role].h2;$('#h3').textContent=HINT[role].h3;
+  ['city','w1','w2','w3','sent'].forEach(id=>{if(document.activeElement.id!==id)$('#'+id).value=S[id]||''});
+  $$('#src button').forEach(b=>b.setAttribute('aria-pressed',S.src.includes(b.dataset.v)));
+  $$('#cities [data-i]').forEach(el=>{if(document.activeElement!==el)el.value=S.cities[+el.dataset.i][el.dataset.f]||''});
+  $('#srcFb').innerHTML=srcFeedback();
+  const cf=cityFeedback();$('#cityFb').innerHTML=cf.html;
+  if(cf.mix){$('#mixWrap').style.display='block';$('#mix').innerHTML=`<i style="width:${cf.mix.str/cf.tot*100}%;background:var(--p1)"></i><i style="width:${cf.mix.hab/cf.tot*100}%;background:var(--p5)"></i><i style="width:${cf.mix.asp/cf.tot*100}%;background:var(--p4)"></i>`}else $('#mixWrap').style.display='none';
+  const w=S.width===9?4:S.width;
+  $$('#scale button').forEach(b=>{const v=+b.dataset.v;b.setAttribute('aria-pressed',v===S.band);b.classList.toggle('inrange',S.band!==undefined&&w!==undefined&&Math.abs(v-S.band)<=w&&v!==S.band)});
+  $$('#width button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===S.width));
+  $('#rankFb').innerHTML=rankFeedback();
+  // card
+  $('#cTitle').textContent=(S.city?S.city+', ':'My city, ')+'before the course';
+  const words=[S.w1,S.w2,S.w3].filter(x=>(x||'').trim()).map(esc);
+  const cs=S.cities.filter(c=>(c.name||'').trim()).map(c=>{const r=REASONS.find(x=>x[0]===c.why);return esc(c.name)+(r&&c.why?` <span class="muted">(${r[1].toLowerCase()}${c.size?', '+SIZES.find(x=>x[0]===c.size)[1].toLowerCase():''})</span>`:'')});
+  let rank='–';if(S.band!==undefined){const lo=Math.max(0,S.band-(w||0)),hi=Math.min(4,S.band+(w||0));rank=BANDS[S.band][0]+(S.width===undefined?'':S.width===0?' · no range given':S.width===9?' · I don’t know':` · range: ${BANDS[lo][0].toLowerCase()} to ${BANDS[hi][0].toLowerCase()}`)}
+  const rows=[['Written on',S.date||new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})],['Answering as',role==='inside'?'Someone who works inside a city':'Someone who studies or assesses cities'],['Strengths in three words',words.join(' · ')||'–'],['In one sentence',esc(S.sent)||'–'],['This picture comes from',S.src.length?S.src.map(v=>SRC.find(s=>s[0]===v)[1]).join('; '):'–'],['The cities I compare it with',cs.join('<br>')||'–'],['Where I think it would land',rank]];
+  $('#cList').innerHTML=rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('');
+  // progress
+  const items=[(S.city||'').trim().length>1,words.length===3,(S.sent||'').trim().length>20,S.src.length>0,S.cities.filter(c=>(c.name||'').trim()&&c.why).length>=3,S.cities.filter(c=>(c.name||'').trim()&&c.size).length>=3];
+  const pct=Math.round(items.filter(Boolean).length/items.length*100);$('#pbar').style.width=pct+'%';$('#ptext').textContent=pct+'% complete'+(pct>=75?' · your card is ready to save':'');
+}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+$('#printBtn').onclick=()=>{if(!S.date){S.date=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});save()}window.print()};
+$('#copyBtn').onclick=()=>{const txt=$('#bcard').innerText;(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('Copied')).catch(()=>toast('Select the card text and copy it'))};
+$('#resetBtn').onclick=()=>{if(confirm('Clear your answers and start again?')){S={src:[],cities:[{},{},{},{},{}]};save()}};
+setRole(role);
+})();
+</script>
+</body>
+</html>

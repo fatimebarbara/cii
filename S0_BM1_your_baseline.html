@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 0 · Your Baseline · Reading Cities Fairly</title>
+<style>
+:root{
+  --teal-dark:#085041;--teal-mid:#0F6E56;--teal:#1D9E75;--teal-pale:#E1F5EE;--teal-faint:#F0FAF6;
+  --p1:#185FA5;--p2:#534AB7;--p3:#3B6D11;--p4:#D85A30;--p5:#BA7517;--p6:#993556;
+  --ink:#1c2b27;--muted:#5b6b66;--line:#d6e4de;--paper:#ffffff;--warn:#9a5b00;
+  --serif:Georgia,"Times New Roman",serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--teal-faint);color:var(--ink);font:16px/1.6 var(--sans)}
+.wrap{max-width:880px;margin:0 auto;padding:28px 20px 60px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-mid);font-weight:600}
+h1{font:400 38px/1.15 var(--serif);color:var(--teal-dark);margin:6px 0 8px}
+h2{font:400 26px/1.25 var(--serif);color:var(--teal-dark);margin:0 0 6px}
+h3{font:600 17px/1.35 var(--sans);margin:0 0 4px}
+.lede{font-size:18px;color:var(--ink);max-width:680px;margin:0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px;margin:22px 0;box-shadow:0 1px 2px rgba(8,80,65,.05)}
+.step-n{display:inline-block;font:600 12px/1 var(--sans);color:#fff;background:var(--teal-mid);border-radius:20px;padding:5px 10px;margin-bottom:10px;letter-spacing:.06em}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+/* role toggle */
+.rolebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 0}
+.rolebar span{font-size:14px;color:var(--muted)}
+.seg{display:inline-flex;background:var(--teal-pale);border-radius:30px;padding:4px}
+.seg button{border:0;background:transparent;font:600 14px var(--sans);color:var(--teal-dark);padding:8px 16px;border-radius:24px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--teal-dark);color:#fff}
+/* progress */
+.progress{position:sticky;top:0;z-index:5;background:var(--teal-faint);padding:10px 0 8px}
+.bar{height:8px;background:var(--teal-pale);border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal-mid),var(--teal));transition:width .4s}
+.progress small{display:block;margin-top:4px;color:var(--muted);font-size:12px}
+/* matrix */
+.matrix{display:grid;grid-template-columns:110px 1fr 1fr;grid-template-rows:auto 1fr 1fr;gap:8px;margin:18px 0 6px}
+.axis{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;display:flex;align-items:center;justify-content:center;text-align:center}
+.cell{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--teal-faint);cursor:pointer;text-align:left;font:inherit;color:inherit;min-height:96px;transition:transform .15s,border-color .15s}
+.cell:hover{transform:translateY(-2px);border-color:var(--teal)}
+.cell[aria-pressed="true"]{background:var(--teal-dark);color:#fff;border-color:var(--teal-dark)}
+.cell b{display:block;font:400 19px/1.25 var(--serif)}
+.cell em{font-style:normal;font-size:13px;opacity:.8}
+.detail{border-left:4px solid var(--teal);background:var(--teal-faint);padding:16px 18px;border-radius:0 10px 10px 0;margin-top:12px}
+.detail p{margin:0 0 8px}
+.detail .role{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:10px;font-size:15px}
+.detail .role strong{color:var(--teal-mid)}
+/* steps */
+.steps{list-style:none;padding:0;margin:14px 0 0}
+.steps li{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--line)}
+.steps li:first-child{border-top:0}
+.steps input[type=checkbox]{width:22px;height:22px;accent-color:var(--teal-mid);margin-top:3px;flex:none}
+.btn{display:inline-block;border:0;border-radius:30px;background:var(--teal-dark);color:#fff;font:600 15px var(--sans);padding:11px 20px;cursor:pointer;text-decoration:none}
+.btn.ghost{background:#fff;color:var(--teal-dark);border:1px solid var(--teal-dark)}
+.btn:focus-visible,.seg button:focus-visible,.cell:focus-visible,.lvl button:focus-visible{outline:3px solid var(--p5);outline-offset:2px}
+input[type=text],textarea{width:100%;font:16px var(--sans);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+textarea{min-height:80px;resize:vertical}
+label.lab{display:block;font-weight:600;margin:12px 0 6px}
+/* pillars */
+.pillar{border:1px solid var(--line);border-left:6px solid var(--c);border-radius:12px;padding:14px 16px;margin:12px 0;background:#fff}
+.pillar header{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.pillar header h3{color:var(--c)}
+.pillar .q{font-size:14px;color:var(--muted);margin:2px 0 10px}
+.lvl{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.lvl button{border:1px solid var(--line);background:#fff;border-radius:20px;padding:6px 12px;font:14px var(--sans);cursor:pointer;color:var(--ink)}
+.lvl button[aria-pressed="true"]{background:var(--c);border-color:var(--c);color:#fff}
+.lvl .tag{font-size:12px;color:var(--muted);align-self:center;margin-right:4px;min-width:84px}
+/* profile */
+.profile{display:grid;gap:8px;margin-top:12px}
+.prow{display:grid;grid-template-columns:130px 1fr 70px;gap:10px;align-items:center;font-size:14px}
+.ptrack{height:14px;background:var(--teal-pale);border-radius:8px;overflow:hidden;position:relative}
+.ptrack i{position:absolute;left:0;top:0;bottom:0;border-radius:8px;transition:width .35s}
+.conf{font-size:12px;color:var(--muted);text-align:right}
+.callout{background:var(--teal-pale);border-radius:12px;padding:14px 16px;margin-top:14px}
+.callout.warn{background:#fff6e8;border:1px solid #f0d9b5}
+/* compare */
+table.cmp{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+table.cmp th,table.cmp td{border-bottom:1px solid var(--line);padding:9px 6px;text-align:left;vertical-align:top}
+table.cmp th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+table.cmp select{font:14px var(--sans);padding:6px;border-radius:8px;border:1px solid var(--line)}
+.pill{display:inline-block;font-size:12px;border-radius:20px;padding:3px 9px;font-weight:600}
+.pill.ok{background:var(--teal-pale);color:var(--teal-dark)}
+.pill.up{background:#e7efff;color:var(--p1)}
+.pill.down{background:#fde9e2;color:var(--p4)}
+/* summary */
+.summary{border:2px solid var(--teal-dark);border-radius:14px;padding:22px;background:#fff}
+.summary h2{margin-bottom:2px}
+.summary dl{display:grid;grid-template-columns:200px 1fr;gap:6px 14px;margin:14px 0 0;font-size:15px}
+.summary dt{color:var(--muted)}
+.summary dd{margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.privacy{font-size:13px;color:var(--muted);margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--teal-dark);color:#fff;padding:10px 18px;border-radius:24px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.show{opacity:1}
+@media (max-width:640px){
+  h1{font-size:30px}.matrix{grid-template-columns:70px 1fr 1fr}.prow{grid-template-columns:96px 1fr 54px}
+  .summary dl{grid-template-columns:1fr}.card{padding:18px}
+}
+@media print{
+  body{background:#fff}.wrap{padding:0}.no-print,.progress,.rolebar{display:none!important}
+  .card{border:0;box-shadow:none;padding:0;margin:0}.summary{border:1px solid #999}
+  .print-only{display:block!important}
+}
+.print-only{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="no-print">
+    <div class="eyebrow">Reading Cities Fairly · Section 0 · Bonus Material 1</div>
+    <h1>Your Baseline</h1>
+    <p class="lede">Before the course shapes how you see your city, write down how you see it now. Then take the free self-check. In every pillar section you will come back to both.</p>
+    <div class="rolebar">
+      <span>I am reading this as someone who…</span>
+      <div class="seg" role="group" aria-label="Your role">
+        <button type="button" data-role="inside" aria-pressed="true">works inside a city</button>
+        <button type="button" data-role="outside" aria-pressed="false">studies or assesses cities</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="progress no-print" aria-live="polite">
+    <div class="bar"><i id="pbar"></i></div>
+    <small id="ptext">0% complete</small>
+  </div>
+
+  <!-- PART 1 -->
+  <section class="card no-print">
+    <span class="step-n">PART 1 · 3 MIN</span>
+    <h2>Two ways of looking at the same city</h2>
+    <p>The self-check asks how your city <strong>works</strong>: how it decides, coordinates, learns and involves people. Public data, which the rest of this course reads, shows what the city <strong>achieves</strong>: health, skills, clean air, new firms, trust.</p>
+    <p>The two do not always agree. A city can work well and still show weak results, because results take years to move. A city can show strong results while its way of working is fragile, because it inherited them. Where the two part ways is often the most useful thing you will find in this course.</p>
+    <p class="muted small">Click each square to see what it can mean.</p>
+
+    <div class="matrix" role="group" aria-label="Practice and outcome matrix">
+      <div></div>
+      <div class="axis">Results in public data: weaker</div>
+      <div class="axis">Results in public data: stronger</div>
+      <div class="axis">How the city works: stronger</div>
+      <button type="button" class="cell" data-q="sw"><b>Working, not yet showing</b><em>Strong practice · weaker results</em></button>
+      <button type="button" class="cell" data-q="ss"><b>Working and showing</b><em>Strong practice · stronger results</em></button>
+      <div class="axis">How the city works: weaker</div>
+      <button type="button" class="cell" data-q="ww"><b>An honest starting point</b><em>Weaker practice · weaker results</em></button>
+      <button type="button" class="cell" data-q="ws"><b>Showing, but fragile</b><em>Weaker practice · stronger results</em></button>
+    </div>
+    <div class="detail" id="qdetail" aria-live="polite">
+      <p class="muted">Choose a square above.</p>
+    </div>
+  </section>
+
+  <!-- PART 2 -->
+  <section class="card no-print">
+    <span class="step-n">PART 2 · 3 MIN</span>
+    <h2>Write your expectations down first</h2>
+    <p>Before you take the self-check, say how strong you expect your city to be on each pillar and how sure you are. It takes three minutes and protects you from a quiet trap: once results are in front of us, we tend to believe we expected them all along.</p>
+    <p id="roleWhy" class="callout small"></p>
+
+    <label class="lab" for="city">The city you will use for the whole course</label>
+    <input type="text" id="city" placeholder="e.g. the city you work for, or one city you study closely" autocomplete="off">
+    <p class="muted small" id="cityHint"></p>
+
+    <div id="pillars"></div>
+
+    <h3 style="margin-top:20px">Your expectation profile</h3>
+    <div class="profile" id="profile"></div>
+    <div class="callout" id="expLine" aria-live="polite"></div>
+  </section>
+
+  <!-- PART 3 -->
+  <section class="card no-print">
+    <span class="step-n">PART 3 · 12 MIN</span>
+    <h2>Take the free self-check</h2>
+    <p>Eighteen questions on the six pillars, about twelve minutes. Answer for the city you named above.</p>
+    <ol class="steps">
+      <li><input type="checkbox" id="s1" aria-label="Self-check taken"><div><h3>Take the self-check</h3><p class="small muted">Opens in a new tab. Come back here when you have your result.</p><a class="btn" href="https://fatimebarbara.vision/en/learning-hub/self-check/" target="_blank" rel="noopener">Open the self-check ↗</a></div></li>
+      <li><input type="checkbox" id="s2" aria-label="PDF saved"><div><h3>Download and save your PDF</h3><p class="small muted">Use “Download PDF” at the end of the self-check. Save it with the course files: it is needed in every pillar section and in Section 11.</p></div></li>
+      <li><input type="checkbox" id="s3" aria-label="Team code noted"><div><h3>Optional: note your team code</h3><p class="small muted">If colleagues take the self-check too, the team comparison shows where you read the city differently. Section 11 uses it.</p></div></li>
+    </ol>
+  </section>
+
+  <!-- PART 4 -->
+  <section class="card no-print">
+    <span class="step-n">PART 4 · 4 MIN</span>
+    <h2>Your first surprise</h2>
+    <p>Open your self-check PDF. For each pillar, mark where it sits <em>among your own six</em>: one of the higher ones, the middle or one of the lower ones. You are comparing the city with itself here, not with other cities.</p>
+    <table class="cmp" id="cmp">
+      <thead><tr><th>Pillar</th><th>You expected</th><th>Self-check shows</th><th>Match?</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <div class="callout" id="surprise" aria-live="polite"></div>
+    <label class="lab" for="note">In one or two sentences: what surprised you and what would you want to check first?</label>
+    <textarea id="note" placeholder="e.g. I expected Integrator to be our weakest pillar but the self-check puts it in the middle. I want to know whether…"></textarea>
+  </section>
+
+  <!-- SUMMARY -->
+  <section class="card">
+    <div class="summary" id="summary">
+      <div class="eyebrow">Reading Cities Fairly · My baseline</div>
+      <h2 id="sumTitle">My baseline</h2>
+      <p class="muted small" id="sumDate"></p>
+      <dl id="sumList"></dl>
+      <p class="small muted" style="margin-top:14px">Keep this page with your self-check PDF. Section 3 opens by asking for the line on your strongest and weakest pillar.</p>
+    </div>
+    <div class="actions no-print">
+      <button type="button" class="btn" id="printBtn">Save as PDF</button>
+      <button type="button" class="btn ghost" id="copyBtn">Copy as text</button>
+      <button type="button" class="btn ghost" id="resetBtn">Start again</button>
+    </div>
+    <div class="callout no-print" id="ready" style="display:none"><strong>Your baseline is ready.</strong> You have a written expectation for your city, a self-check result and a first comparison between the two. That is more than most evidence reports start with. Go on to the “Before” card.</div>
+  </section>
+
+  <p class="privacy">Everything you type stays in this browser. Nothing is sent to Dr Hegyi, to LearnWorlds or to anyone else. If you clear your browser data, your answers are gone, so save the PDF.</p>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+const KEY='rcf_s0_bm1', ROLEKEY='rcf_role';
+const P=[
+ {id:'fou',n:'Foundational',c:'var(--p1)',q:'Can people take part in the life and decisions of their city?'},
+ {id:'inn',n:'Innovator',c:'var(--p2)',q:'Does the city turn what it knows into new things?'},
+ {id:'int',n:'Integrator',c:'var(--p3)',q:'Do the city’s institutions work together?'},
+ {id:'reg',n:'Regenerative',c:'var(--p4)',q:'Is the city restoring the natural systems it depends on?'},
+ {id:'con',n:'Connected',c:'var(--p5)',q:'How open is the city to people, ideas and exchange?'},
+ {id:'hea',n:'Healthy Society',c:'var(--p6)',q:'Do people live long, healthy lives with care when they need it?'}
+];
+const LV=['Very weak','Weak','Middling','Strong','Very strong'];
+const CF=['A guess','Fairly sure','Sure'];
+const QUAD={
+ ss:{t:'Working and showing',p:'The city works well on this pillar and the results show it. The fair question is whether the results come from how the city works today or from advantages it already had: a capital-city effect, a national system, a university founded two centuries ago.',
+   inside:'Before you claim credit in a report, ask which part of the result your council can actually influence. Credit you cannot explain is credit you cannot defend when the numbers turn.',
+   outside:'Check whether the result would hold for a city with the same practice but a different starting position. If it would not, the pillar measures inheritance as much as performance.'},
+ sw:{t:'Working, not yet showing',p:'The city works well but the results lag. This is common and often temporary: life expectancy, skills and emissions move over years, while a new way of working can change within one council term. It can also mean the data describes a wider territory than the one the city governs.',
+   inside:'This is the square where cities give up too early. Name the time lag explicitly when you report it and say which result you expect to move first.',
+   outside:'Separate three explanations before you judge: a time lag, a mismatch of territory, or practice that does not reach residents. Each needs a different kind of evidence.'},
+ ws:{t:'Showing, but fragile',p:'The results look strong while the way the city works looks weak. Often the results come from elsewhere: national policy, a strong regional economy, commuters who earn in the city and are counted outside it. The danger is that nobody notices the foundations until a shock tests them.',
+   inside:'Strong numbers can hide a weak system. Ask what would happen to this pillar if one major employer, one funding stream or one key person left.',
+   outside:'Treat this square as a hypothesis to test, not a finding. A strong outcome with weak practice is exactly where a single index score misleads most.'},
+ ww:{t:'An honest starting point',p:'Practice and results are both weaker. This is the clearest place to start, because both readings point the same way and nobody can claim the problem is only in the data.',
+   inside:'Agreement between the two readings is useful political ground: it is hard to dispute. Pick one practice the self-check flagged and one result you could watch move within three years.',
+   outside:'Before you report weakness, check that the comparison is fair: right territory, right peers, honest uncertainty. Sections 2, 9 and 10 give you the tools for that.'}
+};
+const WHY={
+ inside:'Inside a city, expectations are rarely written down. They live in the mayor’s speeches and the department’s habits. Writing yours down lets you see later which of them the evidence supports.',
+ outside:'In research this is close to pre-registration: you state what you expect before you see the data, so the data can surprise you. It is the simplest protection against reading your assumptions back out of the numbers.'
+};
+const CITYHINT={inside:'Use the city you work for. If you work for a region, choose its main city.',outside:'Choose one city you know well and keep it for every section, so your brief builds up on one place.'};
+const TIER_TXT={hi:'one of the higher',mid:'middle',lo:'one of the lower'};
+
+let S=load();
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){} render()}
+let role='inside';try{role=localStorage.getItem(ROLEKEY)||'inside'}catch(e){}
+S.exp=S.exp||{};S.conf=S.conf||{};S.sc=S.sc||{};S.steps=S.steps||{};
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* role */
+function setRole(r){role=r;try{localStorage.setItem(ROLEKEY,r)}catch(e){}
+  $$('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===r));render();
+  const a=$('.cell[aria-pressed="true"]');if(a)showQ(a.dataset.q)}
+$$('.seg button').forEach(b=>b.onclick=()=>setRole(b.dataset.role));
+
+/* matrix */
+function showQ(k){const d=QUAD[k];$$('.cell').forEach(c=>c.setAttribute('aria-pressed',c.dataset.q===k));
+  $('#qdetail').innerHTML=`<h3>${d.t}</h3><p>${d.p}</p><div class="role"><strong>${role==='inside'?'If you work inside a city':'If you study or assess cities'}:</strong> ${d[role]}</div>`;
+  S.seenQ=S.seenQ||{};S.seenQ[k]=1;save()}
+$$('.cell').forEach(c=>c.onclick=()=>showQ(c.dataset.q));
+
+/* pillars */
+const pw=$('#pillars');
+P.forEach(p=>{
+  const el=document.createElement('div');el.className='pillar';el.style.setProperty('--c',p.c);
+  el.innerHTML=`<header><h3>${p.n}</h3></header><p class="q">${p.q}</p>
+  <div class="lvl" data-k="exp" data-p="${p.id}"><span class="tag">I expect</span>${LV.map((l,i)=>`<button type="button" data-v="${i+1}" aria-pressed="false">${l}</button>`).join('')}</div>
+  <div class="lvl" data-k="conf" data-p="${p.id}"><span class="tag">How sure</span>${CF.map((l,i)=>`<button type="button" data-v="${i+1}" aria-pressed="false">${l}</button>`).join('')}</div>`;
+  pw.appendChild(el)});
+pw.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const g=b.parentElement;S[g.dataset.k][g.dataset.p]=+b.dataset.v;save()});
+
+/* compare table */
+const tb=$('#cmp tbody');
+P.forEach(p=>{const tr=document.createElement('tr');tr.innerHTML=`<td><strong style="color:${p.c}">${p.n}</strong></td><td data-e="${p.id}">–</td>
+  <td><select data-s="${p.id}" aria-label="Self-check position for ${p.n}"><option value="">Choose…</option><option value="hi">One of my higher</option><option value="mid">Middle</option><option value="lo">One of my lower</option></select></td><td data-m="${p.id}"></td>`;tb.appendChild(tr)});
+tb.addEventListener('change',e=>{const s=e.target.closest('select');if(!s)return;S.sc[s.dataset.s]=s.value;save()});
+
+/* inputs */
+$('#city').oninput=e=>{S.city=e.target.value;save()};
+$('#note').oninput=e=>{S.note=e.target.value;save()};
+['s1','s2','s3'].forEach(id=>$('#'+id).onchange=e=>{S.steps[id]=e.target.checked;save()});
+
+function expTiers(){
+  const done=P.filter(p=>S.exp[p.id]);if(done.length<6)return null;
+  const sorted=[...P].sort((a,b)=>S.exp[b.id]-S.exp[a.id]);
+  const t={};sorted.forEach((p,i)=>t[p.id]=i<2?'hi':i>3?'lo':'mid');
+  // equal values share the tier of the first of them
+  sorted.forEach(p=>{const same=sorted.find(q=>S.exp[q.id]===S.exp[p.id]);if(S.exp[same.id]===S.exp[p.id])t[p.id]=t[same.id]});
+  return t}
+function extremes(){
+  const done=P.filter(p=>S.exp[p.id]);if(done.length<6)return null;
+  const mx=Math.max(...done.map(p=>S.exp[p.id])),mn=Math.min(...done.map(p=>S.exp[p.id]));
+  return {hi:done.filter(p=>S.exp[p.id]===mx).map(p=>p.n),lo:done.filter(p=>S.exp[p.id]===mn).map(p=>p.n),flat:mx===mn}}
+const list=a=>a.length<2?a[0]:a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+
+function render(){
+  $('#roleWhy').textContent=WHY[role];$('#cityHint').textContent=CITYHINT[role];
+  $('#city').value=S.city||'';$('#note').value=S.note||'';
+  ['s1','s2','s3'].forEach(id=>$('#'+id).checked=!!S.steps[id]);
+  $$('.lvl').forEach(g=>{const v=S[g.dataset.k][g.dataset.p];[...g.querySelectorAll('button')].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===v))});
+  // profile
+  $('#profile').innerHTML=P.map(p=>{const v=S.exp[p.id]||0,c=S.conf[p.id];
+    return `<div class="prow"><span>${p.n}</span><div class="ptrack" title="${v?LV[v-1]:'not yet'}"><i style="width:${v*20}%;background:${p.c};opacity:${c?0.45+c*0.18:0.4}"></i></div><span class="conf">${c?CF[c-1]:''}</span></div>`}).join('');
+  const ex=extremes();
+  let line='';
+  if(!ex){line='<span class="muted">Rate all six pillars to see your expectation line.</span>'}
+  else if(ex.flat){line=`You expect every pillar to be at the same level. That is possible but rare. Is there really no pillar where ${esc(S.city)||'your city'} stands out, for better or worse?`}
+  else{line=`<strong>My expectation line:</strong> “The pillar where I expect ${esc(S.city)||'my city'} to look strongest is ${list(ex.hi)} and the weakest is ${list(ex.lo)}.”`;
+    const sure=P.filter(p=>S.conf[p.id]===3).length,guess=P.filter(p=>S.conf[p.id]===1).length;
+    if(sure>=5)line+=`<br><span class="small">You are sure about ${sure} of six pillars. Keep an eye on that confidence: the course will test it more than once.</span>`;
+    else if(guess>=4)line+=`<br><span class="small">Most of these are guesses, which is honest. By Section 8 you will have evidence for each one.</span>`}
+  $('#expLine').innerHTML=line;
+  // compare
+  const t=expTiers();let n=0,match=0,ups=[],downs=[];
+  P.forEach(p=>{const e=$(`[data-e="${p.id}"]`);e.textContent=t?TIER_TXT[t[p.id]].replace(/^./,c=>c.toUpperCase()):(S.exp[p.id]?LV[S.exp[p.id]-1]:'–');
+    $(`[data-s="${p.id}"]`).value=S.sc[p.id]||'';const m=$(`[data-m="${p.id}"]`);
+    if(t&&S.sc[p.id]){n++;const ord={lo:0,mid:1,hi:2},d=ord[S.sc[p.id]]-ord[t[p.id]];
+      if(d===0){match++;m.innerHTML='<span class="pill ok">As expected</span>'}
+      else if(d>0){ups.push(p.n);m.innerHTML='<span class="pill up">Higher than expected</span>'}
+      else{downs.push(p.n);m.innerHTML='<span class="pill down">Lower than expected</span>'}}else m.innerHTML=''});
+  let s='';
+  if(!t)s='<span class="muted">Finish Part 2 first, then fill in this table from your PDF.</span>';
+  else if(n<6)s=`<span class="muted">${6-n} pillar${6-n>1?'s':''} still to mark.</span>`;
+  else if(match===6)s=`Your self-check matches your expectations on all six pillars. That can mean you know your city well. It can also mean you answered the self-check with your expectations in mind. ${role==='inside'?'Ask a colleague from another department to take it and compare.':'Ask yourself which answers you were least sure of and look for evidence on those first.'}`;
+  else{s=`<strong>${match} of six</strong> pillars came out as you expected.`;
+    if(ups.length)s+=` Higher than you thought: <strong>${list(ups)}</strong>.`;
+    if(downs.length)s+=` Lower than you thought: <strong>${list(downs)}</strong>.`;
+    s+=`<br><span class="small">${role==='inside'?'A pillar you underrated may be work nobody reports on. A pillar you overrated may be one your city talks about more than it practises.':'Each surprise is a research question: is it the self-check answers, your expectation or the pillar itself that needs a closer look?'} The pillar sections test these against public data.</span>`}
+  $('#surprise').innerHTML=s;
+  // summary
+  const city=S.city?esc(S.city):'My city';
+  $('#sumTitle').textContent=(S.city||'My city')+': baseline';
+  $('#sumDate').textContent='Written on '+(S.date||new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}))+' · reading as someone who '+(role==='inside'?'works inside a city':'studies or assesses cities');
+  const rows=[];
+  rows.push(['City for this course',city]);
+  rows.push(['Expected strongest',ex&&!ex.flat?list(ex.hi):'–']);
+  rows.push(['Expected weakest',ex&&!ex.flat?list(ex.lo):'–']);
+  rows.push(['Expectations, pillar by pillar',P.map(p=>`${p.n}: ${S.exp[p.id]?LV[S.exp[p.id]-1]:'–'}${S.conf[p.id]?' ('+CF[S.conf[p.id]-1].toLowerCase()+')':''}`).join('<br>')]);
+  rows.push(['Self-check taken',S.steps.s1?'Yes':'Not yet']);
+  rows.push(['Matches with self-check',t&&n===6?`${match} of 6${ups.length?' · higher: '+list(ups):''}${downs.length?' · lower: '+list(downs):''}`:'–']);
+  rows.push(['What surprised me',S.note?esc(S.note).replace(/\n/g,'<br>'):'–']);
+  $('#sumList').innerHTML=rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('');
+  // progress
+  const items=[!!S.city&&S.city.trim().length>1,P.every(p=>S.exp[p.id]),P.every(p=>S.conf[p.id]),!!S.steps.s1,!!S.steps.s2,P.every(p=>S.sc[p.id]),(S.note||'').trim().length>20,Object.keys(S.seenQ||{}).length>=2];
+  const pct=Math.round(items.filter(Boolean).length/items.length*100);
+  $('#pbar').style.width=pct+'%';$('#ptext').textContent=pct+'% complete';
+  $('#ready').style.display=pct>=75?'block':'none';
+}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+$('#printBtn').onclick=()=>{if(!S.date){S.date=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});save()}window.print()};
+$('#copyBtn').onclick=()=>{const txt=$('#summary').innerText;(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('Copied')).catch(()=>{const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('Copied')}catch(e){toast('Select the text and copy it')}ta.remove()})};
+$('#resetBtn').onclick=()=>{if(confirm('Clear everything on this page and start again?')){S={exp:{},conf:{},sc:{},steps:{}};save();$('#qdetail').innerHTML='<p class="muted">Choose a square above.</p>';$$('.cell').forEach(c=>c.setAttribute('aria-pressed','false'))}};
+setRole(role);
+})();
+</script>
+</body>
+</html>

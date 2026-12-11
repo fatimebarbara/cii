@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 3 · Pillar Lens: Foundational · Reading Cities Fairly</title>
+<style>
+:root{
+  --teal-dark:#085041;--teal-mid:#0F6E56;--teal:#1D9E75;--teal-pale:#E1F5EE;--teal-faint:#F0FAF6;
+  --p1:#185FA5;--p2:#534AB7;--p3:#3B6D11;--p4:#D85A30;--p5:#BA7517;--p6:#993556;--copper:#B5653A;
+  --ink:#1c2b27;--muted:#5b6b66;--line:#d6e4de;--paper:#fff;
+  --pc:#185FA5;--pc-pale:#E6EFF8;
+  --serif:Georgia,"Times New Roman",serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--teal-faint);color:var(--ink);font:16px/1.6 var(--sans)}
+.wrap{max-width:880px;margin:0 auto;padding:28px 20px 60px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-mid);font-weight:600}
+h1{font:400 38px/1.15 var(--serif);color:var(--teal-dark);margin:6px 0 8px}
+h1 .pq{display:block;font-size:22px;color:var(--pc);margin-top:6px}
+h2{font:400 26px/1.25 var(--serif);color:var(--teal-dark);margin:0 0 8px}
+h3{font:600 17px/1.35 var(--sans);margin:0 0 4px}
+.lede{font-size:18px;max-width:720px;margin:0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px;margin:22px 0;box-shadow:0 1px 2px rgba(8,80,65,.05)}
+.muted{color:var(--muted)}.small{font-size:14px}
+.rolebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 0}
+.rolebar span{font-size:14px;color:var(--muted)}
+.seg{display:inline-flex;background:var(--teal-pale);border-radius:30px;padding:4px}
+.seg button{border:0;background:transparent;font:600 14px var(--sans);color:var(--teal-dark);padding:8px 16px;border-radius:24px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--teal-dark);color:#fff}
+.bridge{border-left:5px solid var(--pc);background:var(--pc-pale);border-radius:0 12px 12px 0;padding:12px 16px;margin-top:18px;font-size:15px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:2px solid var(--line);margin:-6px 0 20px}
+.tabs button{border:0;background:transparent;font:600 14px var(--sans);color:var(--muted);padding:10px 12px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;display:flex;gap:8px;align-items:center}
+.tabs button i{font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--line);color:var(--ink);font-size:12px;line-height:22px;text-align:center}
+.tabs button[aria-selected="true"]{color:var(--pc);border-bottom-color:var(--pc)}
+.tabs button[aria-selected="true"] i{background:var(--pc);color:#fff}
+.tabs button.seen i{background:var(--pc-pale);color:var(--pc)}
+.dims{display:grid;gap:10px}
+.dim{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+.dim button{all:unset;box-sizing:border-box;display:flex;gap:12px;align-items:center;width:100%;padding:14px 16px;cursor:pointer}
+.dim button:focus-visible{outline:3px solid var(--p5)}
+.dim .n{flex:0 0 30px;height:30px;border-radius:8px;background:var(--pc);color:#fff;font:600 15px/30px var(--sans);text-align:center}
+.dim .t{flex:1;font-weight:600}
+.dim .ar{color:var(--muted);transition:transform .2s}
+.dim.open .ar{transform:rotate(90deg)}
+.dim .body{display:none;padding:0 16px 14px 58px;font-size:15px}
+.dim.open .body{display:block}
+.list{margin:0;padding-left:20px}.list li{margin:6px 0}
+.traps{display:grid;gap:12px}
+.trap{border:1px solid var(--line);border-radius:12px;background:#fff;padding:16px 18px}
+.trap h3{display:flex;gap:10px;align-items:baseline}
+.trap h3 small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--copper)}
+.trap .q{font:400 18px/1.4 var(--serif);margin:6px 0 10px}
+.trap .reveal{border:1px solid var(--copper);background:#fff;color:var(--copper);border-radius:20px;font:600 13px var(--sans);padding:6px 14px;cursor:pointer}
+.trap .ans{display:none;background:#fbf1ea;border-radius:10px;padding:10px 12px;margin-top:10px;font-size:15px}
+.trap.open .ans{display:block}.trap.open .reveal{display:none}
+table.pr{width:100%;border-collapse:collapse;font-size:15px}
+table.pr th,table.pr td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+table.pr th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+table.pr td:first-child{font-weight:600;width:30%}
+.rl{background:var(--teal-faint);border-radius:10px;padding:10px 12px;margin-top:16px;font-size:15px}
+.rl strong{color:var(--teal-mid)}
+.nav{display:flex;justify-content:space-between;margin-top:20px;gap:10px}
+.btn{display:inline-block;border:0;border-radius:30px;background:var(--teal-dark);color:#fff;font:600 15px var(--sans);padding:11px 20px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--teal-dark);border:1px solid var(--teal-dark)}
+button:focus-visible{outline:3px solid var(--p5);outline-offset:2px}
+.privacy{font-size:13px;color:var(--muted);margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+@media (max-width:680px){h1{font-size:30px}.card{padding:18px}.dim .body{padding-left:16px}table.pr td:first-child{width:auto}}
+@media print{body{background:#fff}.no-print{display:none!important}.card{border:0;box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow" id="eyebrow"></div>
+  <h1 id="title"></h1>
+  <p class="lede" id="lede"></p>
+  <div class="rolebar no-print">
+    <span>Show me the notes for someone who…</span>
+    <div class="seg" role="group" aria-label="Your role">
+      <button type="button" data-role="inside" aria-pressed="true">works inside a city</button>
+      <button type="button" data-role="outside" aria-pressed="false">studies or assesses cities</button>
+    </div>
+  </div>
+  <div class="bridge" id="bridge"></div>
+
+  <section class="card">
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div id="panel" role="tabpanel"></div>
+    <div class="nav no-print"><button class="btn ghost" id="prev">Back</button><button class="btn" id="next">Next</button></div>
+  </section>
+
+  <p class="privacy">Nothing you click here is sent anywhere. This page describes the method of the City Intelligence Index. It shows no city’s results.</p>
+</div>
+
+<script>
+/* ===== Pillar content: the only part that changes between Sections 3 and 8 ===== */
+const PILLAR={
+  key:'fou',section:3,name:'Foundational',question:'Can people take part?',colour:'#185FA5',pale:'#E6EFF8',
+  lede:'The Foundational pillar asks whether people can take part in the life and decisions of their city. Five tabs show what its evidence is made of, what it can see, what it cannot see, where its data can mislead and which everyday practices sit behind it.',
+  bridge:'From Section 1: almost every mission leans on this pillar. Here is what its evidence is made of.',
+  dims:[
+    {t:'Education and skills',b:'Adults with higher education. Early school leavers. Adults still learning. Young people neither in education, employment nor training.',why:'Skills decide who can follow a debate, fill in a form or apply for the job a mission creates.'},
+    {t:'Digital access',b:'Homes with broadband and internet. People online every day. People who have never used the internet.',why:'More and more of a city’s services and consultations start online.'},
+    {t:'Work',b:'Employment, including for older workers and for women as well as men. Unemployment. Whether people see job opportunities where they live.',full:'Labour market inclusion',why:'Work brings income, contacts and a stake in how the city is run.'},
+    {t:'Living conditions',b:'Household income. Risk of poverty. Severe deprivation. The gap between the richest and the poorest fifth. Housing costs that swallow income.',full:'Living conditions and social inclusion',why:'People under pressure to make ends meet have little time or energy left to take part.'},
+    {t:'Trust and civic participation',b:'Trust in the national government, the courts and the police. Freedom over life choices. Turnout in European Parliament elections.',why:'Trust decides whether people answer when institutions ask.'}
+  ],
+  see:['Whether the basic conditions for taking part are in place across the city’s wider area: skills, connection, work, income security and confidence in the country’s institutions.','When those conditions are thin for many people at once, for example many young people outside education and work alongside high deprivation.','How these conditions changed between 2020 and 2024 on one shared scale.'],
+  cannot:['Who actually speaks in city decisions and who never does.','Trust in the city’s own administration. It is surveyed for only some cities, so it cannot be compared across all of them.','Turnout in local elections, which is not reported the same way across Europe.','Differences between neighbourhoods inside the city.','Whether online services work for people with low digital skills.'],
+  traps:[
+    {h:'Access is not taking part',q:'Broadband reaches nearly every home in a city. Can its residents take part?',a:'Not necessarily. Access can rise while trust and turnout stay flat. A figure about broadband tells you the door exists. It does not tell you who walks through it.'},
+    {h:'Whose trust?',q:'A city’s trust figure is low. Does that mean residents distrust the city hall?',a:'Not on this evidence. The trust measures ask about the national government, the courts and the police. A city can be trusted locally and still read low, or the other way round.'},
+    {h:'A larger area',q:'Is a Foundational figure about your city measured for your city?',a:'Usually not. Most of this pillar’s evidence is NUTS 2 figures. A few survey answers stand in from an even larger area. The employment rate is one of the few figures measured for the metro area.'},
+    {h:'Compulsory voting',q:'A city in a country with compulsory voting has very high turnout. Does it read high on civic participation?',a:'No. Turnout is not scored for cities in countries with compulsory voting, because a high figure there reflects the law rather than a choice to take part.'},
+    {h:'Poverty against whose line?',q:'Two households in two countries have the same income. Are they equally at risk of poverty?',a:'Not in this measure. Risk of poverty counts incomes below 60% of the national median. The same income can be above the line in one country and below it in another.'}
+  ],
+  practice:[
+    {q:'Whose voices reach decisions?',can:'Turnout and trust hint at how far people feel from institutions.',cannot:'Who was in the room for a specific decision.'},
+    {q:'Residents’ trust and response',can:'Survey trust in national institutions.',cannot:'Whether residents answer when the city itself asks.'},
+    {q:'Access for residents with low digital skills',can:'How many people have never used the internet.',cannot:'Whether city services can be used without help.'}
+  ],
+  roles:{
+    dims:{inside:'Which of the five does your city report on least? That is often where the next surprise comes from.',outside:'Read the five dimensions separately before you read the pillar as a whole. An average can hide the dimension that matters for your question.'},
+    see:{inside:'Use these figures to show the conditions your services work in, not to show how well the services work.',outside:'These figures are good for comparing the conditions for taking part across cities, with the territory named.'},
+    cannot:{inside:'Your own records hold much of what the index cannot see: who came to consultations, who used assisted help. Keep them.',outside:'If your question is about participation itself, the index can only set the scene. Plan for local evidence.'},
+    traps:{inside:'Before you quote a trust figure in a council paper, check which institutions it asks about.',outside:'When you use the trust items as a proxy for local legitimacy, say that they ask about national institutions.'},
+    practice:{inside:'Your self-check answers describe these three practices. In the next activity you set them beside your city’s figures.',outside:'Practice questions like these can be asked in any city. Pairing them with public figures shows where practice and outcomes part ways.'}
+  }
+};
+/* ===== Template ===== */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KEY='rcf_s'+PILLAR.section+'_bm1',ROLEKEY='rcf_role';
+let role='inside';try{role=localStorage.getItem(ROLEKEY)||'inside'}catch(e){}
+let S={tab:0,seen:[0],openDims:[],openTraps:[]};try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+document.documentElement.style.setProperty('--pc',PILLAR.colour);document.documentElement.style.setProperty('--pc-pale',PILLAR.pale);
+$('#eyebrow').textContent=`Reading Cities Fairly · Section ${PILLAR.section} · Bonus Material 1`;
+$('#title').innerHTML=`Pillar Lens: ${PILLAR.name}<span class="pq">${esc(PILLAR.question)}</span>`;
+$('#lede').textContent=PILLAR.lede;$('#bridge').textContent=PILLAR.bridge;
+const TABS=[['dims','The five dimensions'],['see','What it can see'],['cannot','What it cannot see'],['traps','The traps in its data'],['practice','The practice behind it']];
+function rl(k){return `<div class="rl"><strong>${role==='inside'?'If you work inside a city':'If you study or assess cities'}:</strong> ${esc(PILLAR.roles[k][role])}</div>`}
+function panel(){
+  const k=TABS[S.tab][0];let h='';
+  if(k==='dims'){h=`<h2>The five dimensions</h2><p class="small muted">The index reads the ${PILLAR.name} pillar through five dimensions. Each one is a condition for taking part. Open one to see the kind of measures behind it.</p><div class="dims">`+PILLAR.dims.map((d,i)=>`<div class="dim ${S.openDims.includes(i)?'open':''}"><button type="button" data-dim="${i}" aria-expanded="${S.openDims.includes(i)}"><span class="n">${i+1}</span><span class="t">${esc(d.t)}${d.full?` <span class="small muted" style="font-weight:400">(${esc(d.full)})</span>`:''}</span><span class="ar">›</span></button><div class="body"><p style="margin:0 0 6px"><b>Measures of this kind:</b> ${esc(d.b)}</p><p class="muted" style="margin:0"><b>Why it matters for taking part:</b> ${esc(d.why)}</p></div></div>`).join('')+'</div>'}
+  if(k==='see')h=`<h2>What it can see</h2><ul class="list">${PILLAR.see.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+  if(k==='cannot')h=`<h2>What it cannot see</h2><ul class="list">${PILLAR.cannot.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+  if(k==='traps')h=`<h2>The traps in its data</h2><p class="small muted">Answer each question in your head, then reveal.</p><div class="traps">`+PILLAR.traps.map((t,i)=>`<div class="trap ${S.openTraps.includes(i)?'open':''}"><h3><small>Trap ${i+1}</small>${esc(t.h)}</h3><p class="q">${esc(t.q)}</p><button type="button" class="reveal" data-trap="${i}">Reveal</button><div class="ans">${esc(t.a)}</div></div>`).join('')+'</div>';
+  if(k==='practice')h=`<h2>The practice behind it</h2><p class="small muted">The free self-check asks three questions about ${PILLAR.name} practice. Public data can tell you something about each, never everything.</p><table class="pr"><thead><tr><th>Self-check question</th><th>What public data can tell you</th><th>What it cannot</th></tr></thead><tbody>`+PILLAR.practice.map(p=>`<tr><td>${esc(p.q)}</td><td>${esc(p.can)}</td><td>${esc(p.cannot)}</td></tr>`).join('')+'</tbody></table>';
+  $('#panel').innerHTML=h+rl(k);
+  $$('[data-dim]').forEach(b=>b.onclick=()=>{const i=+b.dataset.dim;S.openDims=S.openDims.includes(i)?S.openDims.filter(x=>x!==i):[...S.openDims,i];save();panel()});
+  $$('[data-trap]').forEach(b=>b.onclick=()=>{S.openTraps.push(+b.dataset.trap);save();panel()});
+}
+function draw(){
+  $('#tabs').innerHTML=TABS.map((t,i)=>`<button type="button" role="tab" aria-selected="${S.tab===i}" class="${S.seen.includes(i)?'seen':''}" data-tab="${i}"><i>${i+1}</i>${t[1]}</button>`).join('');
+  $$('[data-tab]').forEach(b=>b.onclick=()=>go(+b.dataset.tab));
+  $('#prev').style.visibility=S.tab===0?'hidden':'visible';
+  $('#next').textContent=S.tab===TABS.length-1?'Back to the start':'Next: '+TABS[S.tab+1][1];
+  panel();
+}
+function go(i){S.tab=i;if(!S.seen.includes(i))S.seen.push(i);save();draw()}
+$('#prev').onclick=()=>go(Math.max(0,S.tab-1));
+$('#next').onclick=()=>go(S.tab===TABS.length-1?0:S.tab+1);
+function setRole(r){role=r;try{localStorage.setItem(ROLEKEY,r)}catch(e){}$$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===r));draw()}
+$$('.rolebar .seg button').forEach(b=>b.onclick=()=>setRole(b.dataset.role));
+$$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===role));
+draw();
+</script>
+</body>
+</html>

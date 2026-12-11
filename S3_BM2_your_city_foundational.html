@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 3 · Your City on This Pillar: Foundational · Reading Cities Fairly</title>
+<style>
+:root{
+  --teal-dark:#085041;--teal-mid:#0F6E56;--teal:#1D9E75;--teal-pale:#E1F5EE;--teal-faint:#F0FAF6;
+  --p1:#185FA5;--p2:#534AB7;--p3:#3B6D11;--p4:#D85A30;--p5:#BA7517;--p6:#993556;--copper:#B5653A;
+  --ink:#1c2b27;--muted:#5b6b66;--line:#d6e4de;--paper:#fff;
+  --pc:#185FA5;--pc-pale:#E6EFF8;
+  --l1:#0F6E56;--l2:#185FA5;--l3:#BA7517;--l4:#993556;
+  --serif:Georgia,"Times New Roman",serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--teal-faint);color:var(--ink);font:16px/1.6 var(--sans)}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 60px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-mid);font-weight:600}
+h1{font:400 38px/1.15 var(--serif);color:var(--teal-dark);margin:6px 0 8px}
+h2{font:400 24px/1.25 var(--serif);color:var(--teal-dark);margin:0 0 6px}
+h3{font:600 16px/1.35 var(--sans);margin:0 0 4px}
+.lede{font-size:18px;max-width:720px;margin:0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:24px;margin:20px 0;box-shadow:0 1px 2px rgba(8,80,65,.05)}
+.step{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--pc);font-weight:700}
+.muted{color:var(--muted)}.small{font-size:14px}
+.rolebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 0}
+.rolebar span{font-size:14px;color:var(--muted)}
+.seg{display:inline-flex;background:var(--teal-pale);border-radius:30px;padding:4px}
+.seg button{border:0;background:transparent;font:600 14px var(--sans);color:var(--teal-dark);padding:8px 16px;border-radius:24px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--teal-dark);color:#fff}
+.tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:#fff6e8;color:var(--p5);border:1px solid #f0d9b5;border-radius:6px;padding:2px 7px}
+.bar{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin:16px 0 4px}.bar i{display:block;height:100%;background:var(--pc);width:0;transition:width .3s}
+.mission{border-left:5px solid var(--pc);background:var(--pc-pale);border-radius:0 12px 12px 0;padding:12px 16px;margin-top:16px;font-size:15px}
+.city{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px}
+input[type=text],input[type=number],select,textarea{font:15px var(--sans);border:1px solid #b9cfc6;border-radius:8px;padding:8px 10px;background:#fff;color:var(--ink)}
+input[type=number]{width:100%}
+textarea{width:100%;min-height:80px;line-height:1.5}
+.pq{border-top:1px solid var(--line);padding:14px 0}
+.pq:first-of-type{border-top:0}
+.lv{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.lv button{border:2px solid var(--line);background:#fff;border-radius:10px;padding:8px 6px;font:600 13px/1.25 var(--sans);color:var(--ink);cursor:pointer}
+.lv button[aria-pressed="true"]{border-color:var(--pc);background:var(--pc);color:#fff}
+.fig{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:12px;background:#fff}
+.fig .hd{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.fig .hd a{font-size:13px;color:var(--pc)}
+.fig .row{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:10px;margin-top:10px}
+.fig label{font-size:12px;color:var(--muted);display:block;margin-bottom:3px}
+.read{margin-top:10px;font-size:14px;font-weight:600;border-radius:8px;padding:6px 10px;display:inline-block}
+.read.b{background:var(--teal-pale);color:var(--teal-dark)}.read.a{background:#f1f4f3;color:var(--muted)}.read.w{background:#fbe9df;color:var(--copper)}
+.grid{display:grid;grid-template-columns:110px 1fr 1fr;grid-template-rows:auto 1fr 1fr;gap:8px;margin-top:14px}
+.grid .ax{font-size:12px;color:var(--muted);text-align:center;align-self:center}
+.grid .cell{border:2px dashed var(--line);border-radius:12px;padding:12px;font-size:14px;min-height:96px;color:var(--muted)}
+.grid .cell b{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
+.grid .cell.on{border:3px solid var(--pc);background:var(--pc-pale);color:var(--ink)}
+.reading{margin-top:16px;border-radius:12px;padding:14px 16px;background:#fff8ec;border:1px solid #f0d9b5}
+.reading b{font:400 19px/1.35 var(--serif)}
+.rl{background:var(--teal-faint);border-radius:10px;padding:10px 12px;margin-top:10px;font-size:15px}
+.rl strong{color:var(--teal-mid)}
+.btn{display:inline-block;border:0;border-radius:30px;background:var(--teal-dark);color:#fff;font:600 15px var(--sans);padding:11px 20px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--teal-dark);border:1px solid var(--teal-dark)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--p5);outline-offset:2px}
+.privacy{font-size:13px;color:var(--muted);margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+#brief{display:none}
+@media (max-width:680px){h1{font-size:30px}.card{padding:18px}.lv{grid-template-columns:1fr 1fr}.fig .row{grid-template-columns:1fr 1fr}.fig .row>div:last-child{grid-column:1/-1}.grid{grid-template-columns:70px 1fr 1fr}}
+@media print{
+  body{background:#fff;font-size:12.5px}.wrap{padding:0}.screen{display:none!important}
+  #brief{display:block}#brief h1{font-size:26px}#brief table{width:100%;border-collapse:collapse;margin:8px 0}#brief td,#brief th{border:1px solid #ccc;padding:5px 7px;text-align:left;vertical-align:top}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="screen">
+  <div class="eyebrow">Reading Cities Fairly · Section 3 · Bonus Material 2</div>
+  <h1>Your City on This Pillar: Foundational</h1>
+  <p class="lede">Set how your city works against what public data shows. You bring your self-check answers and four public figures. The tool shows where practice and evidence agree, where they part ways and what to ask next. The result is page 3 of your City Evidence Brief.</p>
+  <div class="rolebar">
+    <span>Give me readings as someone who…</span>
+    <div class="seg" role="group" aria-label="Your role">
+      <button type="button" data-role="inside" aria-pressed="true">works inside a city</button>
+      <button type="button" data-role="outside" aria-pressed="false">studies or assesses cities</button>
+    </div>
+  </div>
+  <div class="bar" aria-hidden="true"><i id="barI"></i></div><div class="small muted" id="barT"></div>
+  <div class="mission" id="mission" style="display:none"></div>
+
+  <section class="card">
+    <div class="step">Step 1 · Your practice</div>
+    <h2>Your self-check answers for Foundational</h2>
+    <p class="small">Open the PDF you saved in Section 0 and copy your level for the three Foundational questions. If you did not take the self-check, answer now for the city you know best.</p>
+    <div class="city"><label for="city" class="small muted">City</label><input type="text" id="city" placeholder="Your city" style="flex:1;min-width:200px"><button type="button" class="btn ghost" id="demo">Show me an example</button><span id="demoTag"></span></div>
+    <div id="practice"></div>
+  </section>
+
+  <section class="card">
+    <div class="step">Step 2 · Your evidence</div>
+    <h2>Four public figures</h2>
+    <p class="small">Look up each figure for your city and for your country on Eurostat (links below), using the most recent year. Enter both values and choose the label from Section 2. Most will be NUTS 2 figures. Comparing with your own country keeps the reading fair: no other city is needed.</p>
+    <div id="figs"></div>
+  </section>
+
+  <section class="card">
+    <div class="step">Step 3 · Practice against evidence</div>
+    <h2>Where your city sits</h2>
+    <div class="grid" id="grid"></div>
+    <div id="reading"></div>
+  </section>
+
+  <section class="card">
+    <div class="step">Step 4 · Three short reflections</div>
+    <h2>What did you notice?</h2>
+    <div id="refl"></div>
+  </section>
+
+  <section class="card">
+    <div class="step">Step 5 · Your brief page</div>
+    <h2>One question for the next meeting</h2>
+    <p class="small" id="qHint"></p>
+    <textarea id="question" placeholder="The question I will ask…"></textarea>
+    <div class="actions"><button type="button" class="btn" id="print">Save page 3 as PDF</button><button type="button" class="btn ghost" id="reset">Clear my answers</button></div>
+  </section>
+  <p class="privacy">Everything you enter stays in this browser. Nothing is sent to anyone. This tool uses only public figures you look up yourself and shows no City Intelligence Index results.</p>
+ </div>
+ <div id="brief"></div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const read=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')||{}}catch(e){return{}}};
+const KEY='rcf_s3_bm2',ROLEKEY='rcf_role';
+let role='inside';try{role=localStorage.getItem(ROLEKEY)||'inside'}catch(e){}
+let S=read(KEY);S.lv=S.lv||{};S.f=S.f||{};S.r=S.r||{};
+const s0=read('rcf_s0_bm2'),s1=read('rcf_s1_bm2');
+if(!S.city)S.city=s1.city||s0.city||'';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}draw()};
+
+const LEVELS=['Not yet','Emerging','Established','Embedded'];
+const PQ=[
+ {id:'F1',q:'When the city prepares a major decision, whose voices reach it?'},
+ {id:'F2',q:'If the city asked residents to share information about their daily lives, what would happen?'},
+ {id:'F3',q:'How easily can residents with low digital skills use city services?'}];
+const LABELS=['Measured for the city','NUTS 2 figure','Stand-in from another area','Estimate'];
+const FIGS=[
+ {id:'ter',n:'Adults (25–64) with higher education',unit:'%',hi:true,code:'edat_lfse_04',dim:'Education and skills'},
+ {id:'neet',n:'Young people (15–29) neither in education, employment nor training',unit:'%',hi:false,code:'edat_lfse_22',dim:'Education and skills'},
+ {id:'nev',n:'People who have never used the internet',unit:'%',hi:false,code:'isoc_r_iuse_i',dim:'Digital access'},
+ {id:'pov',n:'People at risk of poverty',unit:'%',hi:false,code:'ilc_li41',dim:'Living conditions'}];
+const link=c=>`https://ec.europa.eu/eurostat/databrowser/view/${c}/default/table?lang=en`;
+
+function readingOf(f){const v=S.f[f.id]||{};if(v.c===''||v.c==null||v.n===''||v.n==null)return null;const d=(+v.c)-(+v.n);if(Math.abs(d)<=1)return 'a';return (d>0)===f.hi?'b':'w'}
+const RTXT={b:'Better than the country',a:'Around the country',w:'Worse than the country'};
+function practiceScore(){const v=PQ.map(p=>S.lv[p.id]).filter(x=>x!=null);return v.length===3?v.reduce((a,b)=>a+b,0)/3:null}
+function evidenceScore(){const r=FIGS.map(readingOf);if(r.some(x=>!x))return null;return r.reduce((a,x)=>a+(x==='b'?1:x==='w'?-1:0),0)}
+function box(){const p=practiceScore(),e=evidenceScore();if(p==null||e==null)return null;const ps=p>=2.5,es=e>=1;return ps&&!es?'pa':!ps&&es?'ea':ps&&es?'bs':'bw'}
+const BOX={
+ pa:{t:'Practice ahead of evidence',q:'Is the practice new, or not reaching the people the figures describe?',
+   inside:'Your team’s practice reads stronger than the figures. Before the next progress report, ask your participation or digital team who their practice actually reaches. Compare that with the groups behind your weakest figure.',
+   outside:'The practice reported is stronger than the outcomes. Test two explanations: the practice is too recent to show in the figures, or it reaches people who already take part.'},
+ ea:{t:'Evidence ahead of practice',q:'The conditions may be inherited. What happens when they change?',
+   inside:'Your figures are good. The practice behind them is thin. The conditions may come from the country or from the past. Ask what the city would do if one of them slipped.',
+   outside:'Good outcomes with weak practice suggest the conditions come from outside the city’s own work. Look for national policy or past investment before crediting the city.'},
+ bs:{t:'Both strong',q:'Which part of this could you lose without noticing?',
+   inside:'Practice and evidence agree. The risk is complacency. Pick the figure closest to “around the country” and ask what would make it slip.',
+   outside:'Practice and evidence agree. Check that the figures are measured close enough to the city to support that agreement. Most here are NUTS 2 figures.'},
+ bw:{t:'Both weak',q:'Which single practice would move first?',
+   inside:'Practice and evidence agree that this pillar is thin. Choose the one practice from the self-check that your team could improve this year and link it to one figure.',
+   outside:'Both sources point the same way, which makes the finding robust. Name the dimension where the gap is widest. It is where a study would add most.'}};
+const REFL=[
+ {id:'r1',q:'What surprised you when you set practice against evidence?',h:{inside:'Think of what your team would have guessed before you looked.',outside:'Think of what your usual dataset would have shown on its own.'}},
+ {id:'r2',q:'Which of your four figures is least sure and why?',h:{inside:'Look at its label and at how far its territory is from the city you govern.',outside:'Look at its label and at whether it is a stand-in for some cities in your sample.'}},
+ {id:'r3',q:'Who in your city is least visible in these figures?',h:{inside:'Which districts or groups never show up in your consultations either?',outside:'Which groups would a NUTS 2 figure blur together with everyone else?'}}];
+
+function rl(t){return `<div class="rl"><strong>${role==='inside'?'If you work inside a city':'If you study or assess cities'}:</strong> ${t}</div>`}
+function progress(){let n=0,tot=3+FIGS.length+REFL.length+1;PQ.forEach(p=>{if(S.lv[p.id]!=null)n++});FIGS.forEach(f=>{if(readingOf(f)&&(S.f[f.id]||{}).l)n++});REFL.forEach(r=>{if((S.r[r.id]||'').trim().length>20)n++});if((S.question||'').trim().length>20)n++;return Math.round(n/tot*100)}
+
+function draw(){
+  $$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===role));
+  const pc=progress();$('#barI').style.width=pc+'%';$('#barT').textContent=pc+'% complete';
+  const dep=(s1.dep||{}).fou;
+  if(s1.mission&&(dep==='crit'||dep==='some')){$('#mission').style.display='block';$('#mission').innerHTML=`<b>Your mission leans on this pillar.</b> In Section 1 you rated Foundational as ${dep==='crit'?'critical':'somewhat important'} for: “${esc(s1.mission)}”`}
+  if(document.activeElement!==$('#city'))$('#city').value=S.city||'';
+  $('#demoTag').innerHTML=S.demo?'<span class="tag">Invented for training, not real data</span>':'';
+  $('#practice').innerHTML=PQ.map(p=>`<div class="pq"><h3>${esc(p.q)}</h3><div class="lv" role="group" aria-label="${esc(p.q)}">${LEVELS.map((l,i)=>`<button type="button" data-lv="${p.id}" data-v="${i+1}" aria-pressed="${S.lv[p.id]===i+1}">${l}</button>`).join('')}</div></div>`).join('');
+  $('#figs').innerHTML=FIGS.map(f=>{const v=S.f[f.id]||{},r=readingOf(f);return `<div class="fig"><div class="hd"><h3>${esc(f.n)}</h3><a href="${link(f.code)}" target="_blank" rel="noopener">Open on Eurostat ↗</a></div><div class="small muted">${esc(f.dim)} · ${f.hi?'Higher is better':'Lower is better'}</div>
+   <div class="row"><div><label for="c_${f.id}">Your city (${f.unit})</label><input type="number" step="0.1" id="c_${f.id}" data-f="${f.id}" data-k="c" value="${esc(v.c)}"></div><div><label for="n_${f.id}">Your country (${f.unit})</label><input type="number" step="0.1" id="n_${f.id}" data-f="${f.id}" data-k="n" value="${esc(v.n)}"></div><div><label for="l_${f.id}">Label</label><select id="l_${f.id}" data-f="${f.id}" data-k="l"><option value="">Choose the label…</option>${LABELS.map(l=>`<option ${v.l===l?'selected':''}>${l}</option>`).join('')}</select></div></div>
+   ${r?`<span class="read ${r}">${RTXT[r]}</span>`:''}${v.l&&v.l!=='Measured for the city'?`<span class="small muted" style="margin-left:8px">Read it as describing a wider area than your city.</span>`:''}</div>`}).join('');
+  const bx=box();
+  const cell=(k,label)=>`<div class="cell ${bx===k?'on':''}"><b>${BOX[k].t}</b>${BOX[k].q}</div>`;
+  $('#grid').innerHTML=`<div></div><div class="ax">Evidence weaker than the country</div><div class="ax">Evidence as good as or better than the country</div>
+   <div class="ax">Practice Established or Embedded</div>${cell('pa')}${cell('bs')}
+   <div class="ax">Practice Not yet or Emerging</div>${cell('bw')}${cell('ea')}`;
+  $('#reading').innerHTML=bx?`<div class="reading"><b>${esc(S.city||'Your city')}: ${BOX[bx].t.toLowerCase()}.</b><p style="margin:6px 0 0">${BOX[bx].q}</p></div>${rl(BOX[bx][role])}`:`<p class="small muted" style="margin-top:12px">Complete steps 1 and 2 to see where your city sits. Practice counts as strong when your three answers average Established or above. Evidence counts as strong when more figures are better than the country than worse.</p>`;
+  $('#refl').innerHTML=REFL.map(r=>`<div class="pq"><h3>${esc(r.q)}</h3><p class="small muted" style="margin:0 0 6px">${esc(r.h[role])}</p><textarea data-r="${r.id}">${esc(S.r[r.id]||'')}</textarea></div>`).join('');
+  $('#qHint').textContent=bx?(role==='inside'?'Suggested: ':'Suggested for your study: ')+(role==='inside'?{pa:'“Who does our participation practice actually reach and who is missing from it?”',ea:'“Which of these good conditions would we notice first if it slipped?”',bs:'“Which figure is closest to slipping and who watches it?”',bw:'“Which one practice can we improve this year and which figure will tell us it worked?”'}[bx]:{pa:'“Is the practice too recent to show, or is it reaching the wrong people?”',ea:'“What share of these conditions comes from national policy rather than the city?”',bs:'“Are these figures close enough to the city to support the agreement?”',bw:'“In which dimension is the gap widest and what local evidence would explain it?”'}[bx]):(role==='inside'?'What to ask your participation or digital team.':'What your study should add to see taking part itself.');
+  if(document.activeElement!==$('#question'))$('#question').value=S.question||'';
+  brief();bind();
+}
+function bind(){
+  $$('[data-lv]').forEach(b=>b.onclick=()=>{S.lv[b.dataset.lv]=+b.dataset.v;S.demo=false;save()});
+  $$('[data-f]').forEach(el=>el.onchange=()=>{const f=el.dataset.f;S.f[f]=S.f[f]||{};S.f[f][el.dataset.k]=el.value;S.demo=false;save()});
+  $$('[data-r]').forEach(t=>t.oninput=()=>{S.r[t.dataset.r]=t.value;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}const pc=progress();$('#barI').style.width=pc+'%';$('#barT').textContent=pc+'% complete';brief()});
+}
+$('#city').oninput=e=>{S.city=e.target.value;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}brief()};
+$('#question').oninput=e=>{S.question=e.target.value;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}const pc=progress();$('#barI').style.width=pc+'%';$('#barT').textContent=pc+'% complete';brief()};
+$('#demo').onclick=()=>{S={...S,city:'Harbour City',demo:true,lv:{F1:3,F2:3,F3:3},
+  f:{ter:{c:'31.0',n:'34.2',l:'NUTS 2 figure'},neet:{c:'14.2',n:'11.0',l:'NUTS 2 figure'},nev:{c:'9.0',n:'6.1',l:'Stand-in from another area'},pov:{c:'17.0',n:'16.5',l:'NUTS 2 figure'}},
+  r:{r1:'Our team rates its practice as Established on all three questions, yet three of four figures are worse than the country.',r2:'People who have never used the internet: the value stands in from a larger area, so it may not describe the metro area at all.',r3:'Older residents in the outer districts, who are offline more often and rarely come to consultations.'},
+  question:'Who does our participation practice actually reach and who is missing from it?'};save()};
+$('#reset').onclick=()=>{if(confirm('Clear everything you entered on this page?')){S={lv:{},f:{},r:{},city:s1.city||s0.city||''};save()}};
+$('#print').onclick=()=>{brief();window.print()};
+function brief(){
+  const bx=box();
+  $('#brief').innerHTML=`<div style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#0F6E56">City Evidence Brief · page 3 · ${esc(S.city||'')}${S.demo?' · Invented for training, not real data':''}</div>
+  <h1>3. Foundational: can people take part?</h1>
+  <h3>Practice (self-check)</h3><table><tbody>${PQ.map(p=>`<tr><td>${esc(p.q)}</td><td style="width:22%">${S.lv[p.id]?LEVELS[S.lv[p.id]-1]:'—'}</td></tr>`).join('')}</tbody></table>
+  <h3>Evidence (public figures)</h3><table><thead><tr><th>Figure</th><th>City</th><th>Country</th><th>Label</th><th>Reading</th></tr></thead><tbody>${FIGS.map(f=>{const v=S.f[f.id]||{},r=readingOf(f);return `<tr><td>${esc(f.n)}</td><td>${esc(v.c)}</td><td>${esc(v.n)}</td><td>${esc(v.l||'')}</td><td>${r?RTXT[r]:''}</td></tr>`}).join('')}</tbody></table>
+  <h3>Practice against evidence</h3><p>${bx?`<b>${BOX[bx].t}.</b> ${BOX[bx].q}`:'Not yet complete.'}</p>
+  <h3>Reflections</h3>${REFL.map(r=>`<p><b>${esc(r.q)}</b><br>${esc(S.r[r.id]||'')}</p>`).join('')}
+  <h3>One question for the next meeting</h3><p>${esc(S.question||'')}</p>
+  <p style="font-size:10px;color:#666">Reading Cities Fairly · Section 3 · Figures looked up by the learner from public sources. No City Intelligence Index results are shown.</p>`;
+}
+function setRole(r){role=r;try{localStorage.setItem(ROLEKEY,r)}catch(e){}draw()}
+$$('.rolebar .seg button').forEach(b=>b.onclick=()=>setRole(b.dataset.role));
+draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 2 · Synthesis Reflection · Reading Cities Fairly</title>
+<style>
+:root{
+  --teal-dark:#085041;--teal-mid:#0F6E56;--teal:#1D9E75;--teal-pale:#E1F5EE;--teal-faint:#F0FAF6;
+  --p1:#185FA5;--p2:#534AB7;--p3:#3B6D11;--p4:#D85A30;--p5:#BA7517;--p6:#993556;
+  --ink:#1c2b27;--muted:#5b6b66;--line:#d6e4de;--paper:#fff;
+  --l1:#0F6E56;--l2:#185FA5;--l3:#BA7517;--l4:#993556;
+  --serif:Georgia,"Times New Roman",serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--teal-faint);color:var(--ink);font:16px/1.6 var(--sans)}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 60px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-mid);font-weight:600}
+h1{font:400 38px/1.15 var(--serif);color:var(--teal-dark);margin:6px 0 8px}
+h2{font:400 26px/1.25 var(--serif);color:var(--teal-dark);margin:0 0 6px}
+h3{font:600 17px/1.35 var(--sans);margin:0 0 4px}
+.lede{font-size:18px;max-width:700px;margin:0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px;margin:22px 0;box-shadow:0 1px 2px rgba(8,80,65,.05)}
+.muted{color:var(--muted)}.small{font-size:14px}
+.rolebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 0}
+.rolebar span{font-size:14px;color:var(--muted)}
+.seg{display:inline-flex;background:var(--teal-pale);border-radius:30px;padding:4px}
+.seg button{border:0;background:transparent;font:600 14px var(--sans);color:var(--teal-dark);padding:8px 16px;border-radius:24px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--teal-dark);color:#fff}
+.progress{position:sticky;top:0;z-index:5;background:var(--teal-faint);padding:10px 0 8px}
+.bar{height:8px;background:var(--teal-pale);border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal-mid),var(--teal));transition:width .4s}
+.progress small{display:block;margin-top:4px;color:var(--muted);font-size:12px}
+.prompt{border-top:1px solid var(--line);padding:20px 0 6px}
+.prompt:first-of-type{border-top:0;padding-top:4px}
+.pn{font:400 15px var(--serif);color:var(--teal-mid)}
+.prompt h3{font:400 21px/1.35 var(--serif);color:var(--ink);margin:2px 0 10px}
+.hints{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.hint{border-radius:10px;padding:9px 12px;font-size:14px;background:var(--teal-faint);border:1px solid transparent;opacity:.6;transition:opacity .2s}
+.hint.on{opacity:1;border-color:var(--teal);background:#fff}
+.hint strong{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--teal-mid)}
+textarea{width:100%;font:16px var(--sans);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);min-height:88px;resize:vertical}
+textarea:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--p5);outline-offset:2px}
+.carry{font-size:13px;color:var(--muted);margin:6px 0 0}
+.carry b{color:var(--teal-dark)}
+/* grid */
+table.dg{width:100%;border-collapse:separate;border-spacing:6px;margin-top:10px}
+table.dg th{font-size:13px;font-weight:600;text-align:center;padding:4px}
+table.dg th.row{text-align:left;width:26%}
+table.dg td{text-align:center;background:var(--teal-faint);border-radius:10px;height:56px;position:relative}
+table.dg td label{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;cursor:pointer}
+table.dg input{width:20px;height:20px;accent-color:var(--teal-mid)}
+table.dg td.on{background:var(--teal-pale)}
+.colh{display:inline-block;border-top:4px solid var(--c);padding-top:4px}
+.gridread{background:var(--teal-pale);border-radius:12px;padding:14px 16px;margin-top:12px;font-size:15px}
+/* checklist */
+.cl label{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
+.cl label:first-child{border-top:0}
+.cl input{width:20px;height:20px;accent-color:var(--teal-mid);margin-top:3px;flex:none}
+/* comparison */
+table.cmp{width:100%;border-collapse:collapse;margin-top:10px}
+table.cmp th,table.cmp td{border-bottom:1px solid var(--line);padding:10px 8px;vertical-align:top;text-align:left}
+table.cmp th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+table.cmp td:first-child{width:32%;font-weight:600}
+table.cmp td:first-child span{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+table.cmp textarea{min-height:64px;font-size:15px}
+.ready{display:none;border:2px solid var(--teal);background:#fff;border-radius:14px;padding:18px 20px;margin-top:18px}
+.ready.on{display:block}
+.ready b{font:400 22px/1.2 var(--serif);color:var(--teal-dark);display:block;margin-bottom:4px}
+.btn{display:inline-block;border:0;border-radius:30px;background:var(--teal-dark);color:#fff;font:600 15px var(--sans);padding:11px 20px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--teal-dark);border:1px solid var(--teal-dark)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.privacy{font-size:13px;color:var(--muted);margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+.print-only{display:none}
+@media (max-width:680px){h1{font-size:30px}.hints{grid-template-columns:1fr}.card{padding:18px}table.dg th{font-size:11px}}
+@media print{body{background:#fff}.wrap{padding:0}.no-print,.progress{display:none!important}.card{border:0;box-shadow:none;padding:0;margin:0 0 18px}.hint{display:none}.hint.on{display:block;opacity:1}textarea{border:1px solid #bbb;min-height:0}.print-only{display:block}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="no-print">
+    <div class="eyebrow">Reading Cities Fairly · Section 2 · Bonus Material 3</div>
+    <h1>Synthesis Reflection</h1>
+    <p class="lede">Which territory and how sure? Five questions turn this section into a habit you can use on your own city tomorrow. Your answers feed page 2 of your City Evidence Brief.</p>
+    <div class="rolebar">
+      <span>Highlight the hints for someone who…</span>
+      <div class="seg" role="group" aria-label="Your role">
+        <button type="button" data-role="inside" aria-pressed="true">works inside a city</button>
+        <button type="button" data-role="outside" aria-pressed="false">studies or assesses cities</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="progress no-print" aria-live="polite"><div class="bar"><i id="pbar"></i></div><small id="ptext">0% complete</small></div>
+
+  <div class="print-only"><div class="eyebrow">Reading Cities Fairly · Section 2</div><h1 id="pTitle">Which territory and how sure?</h1></div>
+
+  <section class="card">
+    <h2>Five questions</h2>
+    <div id="prompts"></div>
+  </section>
+
+  <section class="card">
+    <h2>Where your key figures sit</h2>
+    <p class="small">Think of the figures you or your city quote most often. Tick every cell where at least one of them sits: which territory it describes and which label it carries.</p>
+    <table class="dg" id="dg"></table>
+    <div class="gridread" id="gridread" aria-live="polite"></div>
+  </section>
+
+  <section class="card">
+    <h2>What each section has added</h2>
+    <p class="small muted">Your view of your city, section by section. Where you filled in Section 0, your earlier answer is carried over.</p>
+    <table class="cmp">
+      <thead><tr><th>Section</th><th>In one or two sentences</th></tr></thead>
+      <tbody>
+        <tr><td>Section 0<span>How I saw my city</span></td><td><textarea id="c0" placeholder="My three words and the cities I compared it with"></textarea></td></tr>
+        <tr><td>Section 1<span>The mission and the capacities it needs</span></td><td><textarea id="c1" placeholder="The mission I named and the capacities it depends on"></textarea></td></tr>
+        <tr><td>Section 2<span>Which territory and how sure</span></td><td><textarea id="c2" placeholder="What I now know about the territory and the certainty of my city’s key figures"></textarea></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>Ready to move on?</h2>
+    <div class="cl" id="cl"></div>
+    <div class="ready" id="ready"><b>You are ready for the pillars.</b>From Section 3 onwards, every pillar is read with the two questions you practised here. Save this page with page 2 of your brief.</div>
+    <div class="actions no-print">
+      <button type="button" class="btn" onclick="window.print()">Save as PDF</button>
+      <button type="button" class="btn ghost" id="resetBtn">Start again</button>
+    </div>
+  </section>
+
+  <p class="privacy">Everything you type stays in this browser. Nothing is sent to anyone. Save the PDF to keep it.</p>
+</div>
+
+<script>
+(function(){
+const KEY='rcf_s2_bm3',ROLEKEY='rcf_role';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const read=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return {}}};
+let role='inside';try{role=localStorage.getItem(ROLEKEY)||'inside'}catch(e){}
+let S=read(KEY);S.p=S.p||{};S.g=S.g||{};S.cl=S.cl||{};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}render()}
+
+const P=[
+ {q:'Which territory does your city’s most quoted number describe?',i:'Look at your last annual report or the mayor’s last big speech. Find the number that appears most often.',o:'Look at the dataset you cite most. Find how it defines “the city”.'},
+ {q:'Where would your city’s story change if the boundary moved?',i:'Think of a service used by people from outside the council area: a hospital, a university, a stadium, the train station.',o:'Think of a comparison in which one city’s boundary is much tighter than another’s. Which city benefits?'},
+ {q:'Pick the three figures you quote most. Which label does each carry?',i:'Would you still put each one in a press release, now that you know its label?',o:'Would a reviewer accept each one as stated, or ask for a caveat?'},
+ {q:'Your city may have less measured evidence than its neighbours. Whose experience is least visible as a result?',i:'Which districts or groups are never surveyed, or too small to show in a survey sample?',o:'Which cities in your sample rest mostly on estimates and stand-ins? Do your conclusions treat them the same as the others?'},
+ {q:'Go back to the mission you named in Section 1. Which territory does its evidence describe and how sure is it?',i:'Can your council act on that territory, or does the mission need partners beyond your boundary?',o:'Does your unit of analysis match the unit of decision, the level at which someone can actually act?'}
+];
+const TER=[['c','Council area'],['m','Metropolitan region'],['w','Wider region']];
+const LAB=[['m','Measured for the city','var(--l1)'],['r','Regional figure','var(--l2)'],['s','Wider-region stand-in','var(--l3)'],['e','Estimate','var(--l4)']];
+const CL=['I know my city’s metropolitan region, or know that it has none.','I can name the label of my three most quoted figures.','I can say what each label can support: a headline, a conversation or a question.','I have saved page 2 of my brief (Find Your City’s Region).'];
+
+// carry-overs from earlier materials
+const bm1=read('rcf_s2_bm1'),bm2=read('rcf_s2_bm2'),s0a=read('rcf_s0_bm1'),s0b=read('rcf_s0_bm2');
+const TNAME={council:'the council area',metro:'the metropolitan region',wider:'the wider region',mixed:'a mix of territories'};
+if(!S.c0Init){const w=[s0b.w1,s0b.w2,s0b.w3].filter(Boolean);const cs=(s0b.cities||[]).map(c=>c&&c.name).filter(Boolean);
+  if(w.length||cs.length){S.c0=(w.length?'Strengths: '+w.join(', ')+'. ':'')+(cs.length?'Compared with: '+cs.join(', ')+'.':'')}S.c0Init=1}
+
+function setRole(r){role=r;try{localStorage.setItem(ROLEKEY,r)}catch(e){}$$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===r));render()}
+$$('.rolebar .seg button').forEach(b=>b.onclick=()=>setRole(b.dataset.role));
+
+// build prompts
+$('#prompts').innerHTML=P.map((p,i)=>`<div class="prompt"><span class="pn">Question ${i+1}</span><h3>${p.q}</h3>
+ <div class="hints"><div class="hint" data-r="inside"><strong>If you work inside a city</strong>${p.i}</div><div class="hint" data-r="outside"><strong>If you study or assess cities</strong>${p.o}</div></div>
+ <textarea data-p="${i}" aria-label="Your answer to question ${i+1}"></textarea><p class="carry" id="carry${i}"></p></div>`).join('');
+$('#prompts').addEventListener('input',e=>{const t=e.target;if(t.dataset.p===undefined)return;S.p[t.dataset.p]=t.value;save()});
+// build grid
+$('#dg').innerHTML=`<thead><tr><th class="row"></th>${LAB.map(l=>`<th><span class="colh" style="--c:${l[2]}">${l[1]}</span></th>`).join('')}</tr></thead><tbody>${TER.map(t=>`<tr><th class="row">${t[1]}</th>${LAB.map(l=>`<td data-cell="${t[0]}${l[0]}"><label><input type="checkbox" data-g="${t[0]}${l[0]}" aria-label="${t[1]}, ${l[1]}"></label></td>`).join('')}</tr>`).join('')}</tbody>`;
+$('#dg').addEventListener('change',e=>{const c=e.target.dataset.g;if(!c)return;S.g[c]=e.target.checked;save()});
+$('#cl').innerHTML=CL.map((c,i)=>`<label><input type="checkbox" data-c="${i}"><span>${c}</span></label>`).join('');
+$('#cl').addEventListener('change',e=>{const c=e.target.dataset.c;if(c===undefined)return;S.cl[c]=e.target.checked;save()});
+['c0','c1','c2'].forEach(id=>$('#'+id).addEventListener('input',e=>{S[id]=e.target.value;save()}));
+
+function gridReading(){
+  const on=Object.keys(S.g).filter(k=>S.g[k]);if(!on.length)return '<span class="muted">Tick at least one cell.</span>';
+  const ter=new Set(on.map(k=>k[0])),lab=new Set(on.map(k=>k[1]));
+  const weak=on.filter(k=>k[1]==='s'||k[1]==='e').length,strong=on.filter(k=>k[0]==='m'&&k[1]==='m').length;
+  let t='';
+  if(ter.size>1)t+=`Your key figures describe ${ter.size} different territories. That is normal. It is exactly why each one needs its territory named. A report that mixes them without saying so invites unfair comparisons. `;
+  else t+=`All your key figures describe the same kind of territory, which makes them easier to compare with each other. Check that other cities are read the same way. `;
+  if(weak)t+=`${weak} of the cells you ticked are stand-ins or estimates. ${role==='inside'?'Keep those out of headlines and use them to ask for better data.':'Flag them in your tables and test whether your findings hold without them.'}`;
+  else if(strong)t+='Your key figures include measured values for the metropolitan region: the strongest ground the index has.';
+  return t}
+
+function render(){
+  $$('.hint').forEach(h=>h.classList.toggle('on',h.dataset.r===role));
+  $$('#prompts textarea').forEach(t=>{if(document.activeElement!==t)t.value=S.p[t.dataset.p]||''});
+  ['c0','c1','c2'].forEach(id=>{if(document.activeElement.id!==id)$('#'+id).value=S[id]||''});
+  $$('#dg input').forEach(i=>{i.checked=!!S.g[i.dataset.g];i.closest('td').classList.toggle('on',i.checked)});
+  $$('#cl input').forEach(i=>i.checked=!!S.cl[i.dataset.c]);
+  $('#gridread').innerHTML=gridReading();
+  // carry hints
+  $('#carry0').innerHTML=bm1.terr?`From <b>Find Your City’s Region</b>: you said your numbers mostly describe ${TNAME[bm1.terr]}.`:'';
+  $('#carry1').innerHTML=bm1.pc&&bm1.pm&&+bm1.pm>=+bm1.pc?`From <b>Find Your City’s Region</b>: ${Math.round((bm1.pm-bm1.pc)/bm1.pm*100)}% of your metropolitan region’s people live outside the council boundary.`:'';
+  $('#carry2').innerHTML=bm2.instinct?`From the <b>Evidence Label Sorter</b>: “${bm2.instinct}”`:'';
+  const city=bm1.city||s0a.city;$('#pTitle').textContent=(city?city+': ':'')+'which territory and how sure?';
+  // progress
+  const items=[...P.map((p,i)=>(S.p[i]||'').trim().length>20),Object.values(S.g).some(Boolean),...CL.map((c,i)=>!!S.cl[i]),...['c0','c1','c2'].map(id=>(S[id]||'').trim().length>20)];
+  const pct=Math.round(items.filter(Boolean).length/items.length*100);
+  $('#pbar').style.width=pct+'%';$('#ptext').textContent=pct+'% complete';$('#ready').classList.toggle('on',pct>=75);
+}
+$('#resetBtn').onclick=()=>{if(confirm('Clear your answers on this page?')){S={p:{},g:{},cl:{},c0Init:1};save()}};
+setRole(role);
+})();
+</script>
+</body>
+</html>

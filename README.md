@@ -7,6 +7,6 @@ Each page is self-contained and is embedded in the course on LearnWorlds. Nothin
 | Section | File |
 |---|---|
 | 0 · Welcome | `S0_BM1_your_baseline.html` · `S0_BM2_before_card.html` · `S0_BM3_six_pillars.html` |
-| 2 · What Counts as a City? | `S2_BM1_find_your_city_region.html` · `S2_BM2_evidence_label_sorter.html` · `S2_BM3_synthesis_reflection.html` |
+| 2 · What Counts as a City? | `S2_BM1_find_your_city_metro_area.html` (old name `S2_BM1_find_your_city_region.html` redirects here) · `S2_BM2_evidence_label_sorter.html` · `S2_BM3_synthesis_reflection.html` |
 
 © Dr Fatime Barbara Hegyi. All rights reserved.

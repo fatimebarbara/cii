@@ -98,9 +98,9 @@ table.conf td.off{background:#fde9e2}
     <h2>The four labels and the three uses</h2>
     <p class="small">Every value in the City Intelligence Index carries one of four labels. The label says how close the figure is to the city and how it was produced. The use says what you can do with it.</p>
     <div class="key">
-      <div style="--c:var(--l1)"><b>Measured for the city</b>Collected for the metropolitan region or the city itself.</div>
-      <div style="--c:var(--l2)"><b>Regional figure</b>Describes the wider (NUTS 2) region the city sits in.</div>
-      <div style="--c:var(--l3)"><b>Wider-region stand-in</b>A larger or neighbouring territory’s figure, used because nothing closer exists.</div>
+      <div style="--c:var(--l1)"><b>Measured for the city</b>Collected for the metro area or the city itself.</div>
+      <div style="--c:var(--l2)"><b>NUTS 2 figure</b>Describes the larger NUTS 2 area the city sits in: a data source, not the city.</div>
+      <div style="--c:var(--l3)"><b>Stand-in from another area</b>A larger or neighbouring territory’s figure, used because nothing closer exists.</div>
       <div style="--c:var(--l4)"><b>Estimate</b>Modelled from other data, or flagged as estimated by the statistics office.</div>
     </div>
     <div class="ladder">
@@ -124,43 +124,43 @@ table.conf td.off{background:#fde9e2}
 const KEY='rcf_s2_bm2',ROLEKEY='rcf_role';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 let role='inside';try{role=localStorage.getItem(ROLEKEY)||'inside'}catch(e){}
-const LAB=[['m','Measured for the city','var(--l1)'],['r','Regional figure','var(--l2)'],['s','Wider-region stand-in','var(--l3)'],['e','Estimate','var(--l4)']];
+const LAB=[['m','Measured for the city','var(--l1)'],['r','NUTS 2 figure','var(--l2)'],['s','Stand-in from another area','var(--l3)'],['e','Estimate','var(--l4)']];
 const USE=[['h','A headline'],['c','A conversation'],['q','A question']];
 const UR={h:2,c:1,q:0};
 const ST=[
- {c:'Harbour City',t:'In Harbour City’s metropolitan region, 41% of adults took part in training last year.',x:'From a European survey, reported for the metropolitan region.',l:'m',u:'h',
-  why:'The figure was collected for the metropolitan region, the territory the index reads first. It is measured for the city.',
-  uwhy:'Measured for the city and clearly bounded, it can carry a headline, as long as you say “metropolitan region”.',
-  inside:'You could put this in a press release: “41% of adults in the Harbour City metropolitan region took part in training last year.” Keep the word “region”: some of those adults live outside your council area.',
-  outside:'You can state this as a finding about the metropolitan region. Report the survey year and wave, since adult-learning surveys change their questions between rounds.'},
+ {c:'Harbour City',t:'In Harbour City’s metro area, 41% of adults took part in training last year.',x:'From a European survey, reported for the metro area.',l:'m',u:'h',
+  why:'The figure was collected for the metro area, the territory the index reads first. It is measured for the city.',
+  uwhy:'Measured for the city and clearly bounded, it can carry a headline, as long as you say “metro area”.',
+  inside:'You could put this in a press release: “41% of adults in the Harbour City metro area took part in training last year.” Keep the words “metro area”: some of those adults live outside your council area.',
+  outside:'You can state this as a finding about the metro area. Report the survey year and wave, since adult-learning surveys change their questions between rounds.'},
  {c:'Old Mill Metro',t:'Residents of Old Mill Metro rate their trust in the local administration at 5.2 out of 10.',x:'From the European survey of residents of cities.',l:'m',u:'h',
   why:'The survey asks residents of the city itself, so this is measured for the city.',
   uwhy:'It can carry a headline, with one condition: name the survey and its sample size. A few hundred respondents give a figure that can move a few tenths of a point between rounds for no real reason.',
   inside:'Safe to report. Compare it with the previous round before you call it a rise or a fall. A change of 0.2 may be noise.',
   outside:'Report the sample size and the confidence interval. Differences between cities of a few tenths of a point are often within the margin of error.'},
- {c:'Harbour City',t:'Harbour City’s region has 3.1 hospital beds per 1,000 people.',x:'Reported for the NUTS 2 region, which also includes two other towns with their own hospitals.',l:'r',u:'c',
-  why:'The figure describes the whole region, including two other towns. It is a regional figure.',
+ {c:'Harbour City',t:'Harbour City’s NUTS 2 area has 3.1 hospital beds per 1,000 people.',x:'Reported for the NUTS 2 area, which also includes two other towns with their own hospitals.',l:'r',u:'c',
+  why:'The figure describes the whole NUTS 2 area, including two other towns. It is a NUTS 2 figure.',
   uwhy:'It can open a conversation about hospital capacity. It cannot say how many beds serve Harbour City itself.',
   inside:'Use it to ask the health authority for a city-level breakdown. Don’t use it to claim Harbour City is well or poorly served.',
-  outside:'Treat it as a regional context variable. If you compare cities on it, note which regions contain several hospital towns.'},
+  outside:'Treat it as context for the NUTS 2 area. If you compare cities on it, note which NUTS 2 areas contain several hospital towns.'},
  {c:'Old Mill Metro',t:'Old Mill Metro’s average exposure to fine-particle air pollution is 14 µg/m³.',x:'From a European modelled concentration map.',l:'e',u:'q',
   why:'The value comes from a model that combines measurements, emissions data and weather. It is an estimate.',
   uwhy:'It points to a question: is the city’s own monitoring network telling the same story? It should not carry a decision alone.',
   inside:'Compare it with your own monitoring stations before quoting it. If the two disagree, your stations are usually closer to the street, the model to the average.',
   outside:'Modelled maps are excellent for patterns across Europe and weaker for small differences between two cities. Avoid ranking cities on gaps smaller than the model’s known uncertainty.'},
  {c:'Old Mill Metro',t:'68% of people in Old Mill Metro feel safe walking alone at night.',x:'From a national survey answered for the whole NUTS 1 area, a much larger territory.',l:'s',u:'q',
-  why:'The survey describes a territory far larger than the city. Its value stands in for the city because nothing closer exists: a wider-region stand-in.',
+  why:'The survey describes a territory far larger than the city. Its value stands in for the city because nothing closer exists: a stand-in from another area.',
   uwhy:'It can raise a question about safety, nothing more. Feelings of safety vary sharply between a city centre and the countryside around it.',
   inside:'Don’t let anyone quote this as “Old Mill Metro’s” figure. If safety matters to your strategy, it is a reason to commission a city-level question.',
   outside:'Flag it as a stand-in in any table. If your comparison includes cities with real city-level figures, this one is not like with like.'},
- {c:'Harbour City',t:'Harbour City’s research spending is 2.4% of economic output.',x:'From regional statistics for the NUTS 2 region.',l:'r',u:'c',
-  why:'Research spending is reported for the region, so this is a regional figure.',
-  uwhy:'It can open a conversation about the region’s knowledge economy. Research spending often concentrates in one university or one firm, which may or may not sit inside the city.',
-  inside:'Ask where the spending actually happens. If the main research centre is outside your council area, the figure says more about the region than about the city.',
-  outside:'Regional figures are often the only option for research spending. Say so in the method and test whether results change for regions with one dominant institution.'},
- {c:'Old Mill Metro',t:'Old Mill Metro’s green land covers 22% of its area.',x:'From satellite data, calculated for the metropolitan region.',l:'m',u:'h',
-  why:'The value is calculated directly for the metropolitan region from satellite data. It is measured for the city.',
-  uwhy:'It can carry a headline, with a boundary caveat: a metropolitan region that includes farmland or forest can look green while its centre is not.',
+ {c:'Harbour City',t:'Harbour City’s research spending is 2.4% of economic output.',x:'From statistics reported for the NUTS 2 area.',l:'r',u:'c',
+  why:'Research spending is reported for the NUTS 2 area, so this is a NUTS 2 figure.',
+  uwhy:'It can open a conversation about the knowledge economy around the city. Research spending often concentrates in one university or one firm, which may or may not sit inside the city.',
+  inside:'Ask where the spending actually happens. If the main research centre is outside your council area, the figure says more about the NUTS 2 area than about the city.',
+  outside:'NUTS 2 figures are often the only option for research spending. Say so in the method and test whether results change for areas with one dominant institution.'},
+ {c:'Old Mill Metro',t:'Old Mill Metro’s green land covers 22% of its area.',x:'From satellite data, calculated for the metro area.',l:'m',u:'h',
+  why:'The value is calculated directly for the metro area from satellite data. It is measured for the city.',
+  uwhy:'It can carry a headline, with a boundary caveat: a metro area that includes farmland or forest can look green while its centre is not.',
   inside:'Before you celebrate the 22%, check how much of it is within walking distance of where people live.',
   outside:'Green share depends heavily on where the boundary is drawn. Compare it only across cities measured on the same kind of territory.'},
  {c:'Harbour City',t:'Harbour City’s greenhouse-gas emissions are 6.8 tonnes per resident.',x:'From a modelled European emissions inventory.',l:'e',u:'q',
@@ -170,24 +170,24 @@ const ST=[
   outside:'Check how the inventory allocates large point sources. A city with a power plant within its boundary can look far worse per resident for reasons its residents don’t control.'},
  {c:'Old Mill Metro',t:'Median fixed internet speed in Old Mill Metro is 92 Mbps.',x:'From speed tests in the core city only.',l:'m',u:'c',
   why:'The tests were run in the city itself, so it is measured for the city.',
-  uwhy:'Measured does not mean complete: it covers the core city only. It is good for a conversation, not for a headline about the whole metropolitan region, where rural edges are often slower.',
+  uwhy:'Measured does not mean complete: it covers the core city only. It is good for a conversation, not for a headline about the whole metro area, where rural edges are often slower.',
   inside:'Fine for a discussion about the centre. Don’t let it stand for the suburbs and villages your residents commute from.',
-  outside:'Note the territory mismatch: core city for this measure, metropolitan region for others. Mixing levels within one measure breaks the comparison.'},
- {c:'Harbour City',t:'Life expectancy in Harbour City is 82.1 years.',x:'Reported for the wider region; the statistics office flags this value as estimated.',l:'e',u:'q',
-  why:'The value is regional and the statistics office has flagged it as estimated. When a value is flagged, the weaker label applies: estimate.',
+  outside:'Note the territory mismatch: core city for this measure, metro area for others. Mixing levels within one measure breaks the comparison.'},
+ {c:'Harbour City',t:'Life expectancy in Harbour City is 82.1 years.',x:'Reported for the NUTS 2 area; the statistics office flags this value as estimated.',l:'e',u:'q',
+  why:'The value describes the NUTS 2 area and the statistics office has flagged it as estimated. When a value is flagged, the weaker label applies: estimate.',
   uwhy:'It can raise a question. Life expectancy moves slowly, so an estimated value can easily differ from the final one by more than a real year’s change.',
-  inside:'Wait for the final figure before you report a trend. Quote it, if at all, as “around 82 years for the region”.',
+  inside:'Wait for the final figure before you report a trend. Quote it, if at all, as “around 82 years for the wider area”.',
   outside:'Keep the flag in your data. Dropping estimate flags is one of the quietest ways a comparison becomes less fair.'},
- {c:'Old Mill Metro',t:'Old Mill Metro had 1,950 new businesses last year.',x:'The city’s own region was merged in a boundary change, so a neighbouring region’s figure stands in.',l:'s',u:'q',
-  why:'The value comes from a neighbouring territory because the city’s own region no longer has a series. It is a wider-region stand-in.',
+ {c:'Old Mill Metro',t:'Old Mill Metro had 1,950 new businesses last year.',x:'The city’s own NUTS 2 area was merged in a boundary change, so the figure of a neighbouring NUTS 2 area stands in.',l:'s',u:'q',
+  why:'The value comes from a neighbouring territory because the city’s own NUTS 2 area no longer has a series. It is a stand-in from another area.',
   uwhy:'It can raise a question about entrepreneurship. It cannot describe Old Mill Metro’s own business dynamics.',
   inside:'Ask your national statistics office whether a series for the new boundaries exists. Until then, don’t quote this number as yours.',
   outside:'Boundary changes break time series silently. Document the substitution and avoid reading a trend across the break.'},
- {c:'Harbour City',t:'Turnout in Harbour City in the last European elections was 54%.',x:'Reported for the NUTS 2 region.',l:'r',u:'c',
-  why:'Turnout here is reported for the region, so it is a regional figure.',
+ {c:'Harbour City',t:'Turnout in Harbour City in the last European elections was 54%.',x:'Reported for the NUTS 2 area.',l:'r',u:'c',
+  why:'Turnout here is reported for the NUTS 2 area, so it is a NUTS 2 figure.',
   uwhy:'It can open a conversation about participation. Turnout often differs between a city and its rural surroundings, in either direction.',
-  inside:'Your electoral office almost certainly has turnout by district. Use the regional figure as context and your own data for the city.',
-  outside:'Where official city-level turnout exists, use it. A regional figure is a weaker proxy here than it needs to be.'}
+  inside:'Your electoral office almost certainly has turnout by district. Use the NUTS 2 figure as context and your own data for the city.',
+  outside:'Where official city-level turnout exists, use it. A NUTS 2 figure is a weaker proxy here than it needs to be.'}
 ];
 let S;try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
 S.a=S.a||[];
@@ -229,8 +229,8 @@ function result(){
   const regAsM=M.r.m,weakAsStrong=M.s.m+M.s.r+M.e.m+M.e.r,mAsWeak=M.m.r+M.m.s+M.m.e;
   let ins,watch;
   if(labOk>=11&&useOk>=10){ins='You read evidence the way a careful reviewer does.';watch=role==='inside'?'The harder test is doing it under pressure, when the mayor wants a headline by noon. Keep the four labels on a card by your desk.':'The harder test is your own data. Run the same check on the three figures you cite most.'}
-  else if(regAsM>=2){ins='You trusted regional figures as if they were measured for the city.';watch=role==='inside'?'Regional figures often describe your city and its hinterland together. Ask which part of the region the number really comes from.':'This is an easy slip in comparative work. Code the territory of every value and keep it visible in your tables.'}
-  else if(over>=3&&over>under){ins='You let numbers carry more than they can.';watch=role==='inside'?'In a city this is the instinct that produces headlines you later have to correct. Before anything goes public, ask: measured for which territory and how?':'In research this is how a regional average becomes a city finding in the abstract. Check that every claim in your conclusions matches the weakest label behind it.'}
+  else if(regAsM>=2){ins='You trusted NUTS 2 figures as if they were measured for the city.';watch=role==='inside'?'NUTS 2 figures often describe your city and its hinterland together. Ask which part of that area the number really comes from.':'This is an easy slip in comparative work. Code the territory of every value and keep it visible in your tables.'}
+  else if(over>=3&&over>under){ins='You let numbers carry more than they can.';watch=role==='inside'?'In a city this is the instinct that produces headlines you later have to correct. Before anything goes public, ask: measured for which territory and how?':'In research this is how a NUTS 2 average becomes a city finding in the abstract. Check that every claim in your conclusions matches the weakest label behind it.'}
   else if(weakAsStrong>=2){ins='You gave stand-ins and estimates more credit than they have earned.';watch=role==='inside'?'Modelled and borrowed numbers look as precise as measured ones. Their decimal places are not a sign of accuracy.':'Keep estimate flags in your dataset and test whether your conclusions survive without the estimated values.'}
   else if(under>=3||mAsWeak>=2){ins='You are more cautious than the evidence requires.';watch=role==='inside'?'Caution is a virtue. Strong measured figures deserve to be used. A city that never claims its real strengths lets others tell its story.':'Being too cautious has a cost too: you discard good evidence and weaken real findings. Measured city figures can carry a clear claim.'}
   else{ins='Your instinct is mostly sound, with a few slips.';watch='Look at the table below: the red cells show exactly which kind of figure you misread.'}

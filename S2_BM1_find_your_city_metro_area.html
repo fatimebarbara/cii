@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 2 · Find Your City’s Metro Area · Reading Cities Fairly</title>
+<style>
+:root{
+  --teal-dark:#085041;--teal-mid:#0F6E56;--teal:#1D9E75;--teal-pale:#E1F5EE;--teal-faint:#F0FAF6;
+  --p1:#185FA5;--p2:#534AB7;--p3:#3B6D11;--p4:#D85A30;--p5:#BA7517;--p6:#993556;
+  --ink:#1c2b27;--muted:#5b6b66;--line:#d6e4de;--paper:#fff;
+  --council:#D85A30;--metro:#1D9E75;--wider:#9fb3ad;
+  --serif:Georgia,"Times New Roman",serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--teal-faint);color:var(--ink);font:16px/1.6 var(--sans)}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 60px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-mid);font-weight:600}
+h1{font:400 38px/1.15 var(--serif);color:var(--teal-dark);margin:6px 0 8px}
+h2{font:400 26px/1.25 var(--serif);color:var(--teal-dark);margin:0 0 6px}
+h3{font:600 17px/1.35 var(--sans);margin:0 0 4px}
+.lede{font-size:18px;max-width:700px;margin:0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px;margin:22px 0;box-shadow:0 1px 2px rgba(8,80,65,.05)}
+.step-n{display:inline-block;font:600 12px/1 var(--sans);color:#fff;background:var(--teal-mid);border-radius:20px;padding:5px 10px;margin-bottom:10px;letter-spacing:.06em}
+.muted{color:var(--muted)}.small{font-size:14px}
+.rolebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 0}
+.rolebar span{font-size:14px;color:var(--muted)}
+.seg{display:inline-flex;background:var(--teal-pale);border-radius:30px;padding:4px}
+.seg button{border:0;background:transparent;font:600 14px var(--sans);color:var(--teal-dark);padding:8px 16px;border-radius:24px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--teal-dark);color:#fff}
+.progress{position:sticky;top:0;z-index:5;background:var(--teal-faint);padding:10px 0 8px}
+.bar{height:8px;background:var(--teal-pale);border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal-mid),var(--teal));transition:width .4s}
+.progress small{display:block;margin-top:4px;color:var(--muted);font-size:12px}
+label.lab{display:block;font-weight:600;margin:14px 0 6px}
+input[type=text],input[type=number],textarea{width:100%;font:16px var(--sans);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+textarea{min-height:84px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.three-t{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.terr{border-radius:12px;padding:14px;border:1px solid var(--line);background:#fff;position:relative}
+.terr:before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;border-radius:12px 0 0 12px;background:var(--c)}
+.terr h3{color:var(--c);font-size:15px;padding-left:4px}
+.terr p{font-size:14px;margin:4px 0 0;padding-left:4px}
+.how{background:var(--teal-faint);border-left:4px solid var(--teal);border-radius:0 10px 10px 0;padding:14px 16px;margin-top:14px;font-size:15px}
+.how p{margin:0 0 8px}
+.linkrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.btn{display:inline-block;border:0;border-radius:30px;background:var(--teal-dark);color:#fff;font:600 15px var(--sans);padding:11px 20px;cursor:pointer;text-decoration:none}
+.btn.ghost{background:#fff;color:var(--teal-dark);border:1px solid var(--teal-dark)}
+.btn.small{font-size:13px;padding:8px 14px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--p5);outline-offset:2px}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:15px}
+.check input{width:20px;height:20px;accent-color:var(--teal-mid);margin-top:3px}
+.pop{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.pop label{font-size:14px;font-weight:600;display:block;margin-bottom:6px}
+.pop .sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:0}
+.err{color:var(--p4);font-size:14px;margin-top:8px}
+.viz{display:grid;grid-template-columns:minmax(260px,1fr) 1fr;gap:22px;align-items:center;margin-top:18px}
+svg{width:100%;height:auto;display:block}
+.stats{display:grid;gap:10px}
+.stat{background:var(--teal-faint);border-radius:12px;padding:14px 16px}
+.stat b{display:block;font:400 32px/1.1 var(--serif);color:var(--teal-dark)}
+.stat span{font-size:14px;color:var(--muted)}
+.callout{background:var(--teal-pale);border-radius:12px;padding:14px 16px;margin-top:16px}
+.roleq{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:12px;background:#fff}
+.roleq strong{color:var(--teal-mid)}
+.summary{border:2px solid var(--teal-dark);border-radius:14px;padding:24px;background:#fff}
+.summary dl{display:grid;grid-template-columns:220px 1fr;gap:8px 14px;margin:14px 0 0;font-size:15px}
+.summary dt{color:var(--muted)}.summary dd{margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.privacy{font-size:13px;color:var(--muted);margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--teal-dark);color:#fff;padding:10px 18px;border-radius:24px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.show{opacity:1}
+.tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:#fff6e8;color:var(--p5);border:1px solid #f0d9b5;border-radius:6px;padding:2px 7px}
+@media (max-width:680px){h1{font-size:30px}.three-t,.pop,.two{grid-template-columns:1fr}.viz{grid-template-columns:1fr}.summary dl{grid-template-columns:1fr}.card{padding:18px}}
+@media print{body{background:#fff}.wrap{padding:0}.no-print,.progress{display:none!important}.card{border:0;box-shadow:none;padding:0;margin:0}.summary{border:1px solid #999}.viz{grid-template-columns:260px 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="no-print">
+    <div class="eyebrow">Reading Cities Fairly · Section 2 · Bonus Material 1</div>
+    <h1>Find Your City’s Metro Area</h1>
+    <p class="lede">Three cities hide inside every city name. In this exercise you find all three for your own city, see them drawn to scale and decide which one your numbers really describe.</p>
+    <div class="rolebar">
+      <span>I am working as someone who…</span>
+      <div class="seg" role="group" aria-label="Your role">
+        <button type="button" data-role="inside" aria-pressed="true">works inside a city</button>
+        <button type="button" data-role="outside" aria-pressed="false">studies or assesses cities</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="progress no-print" aria-live="polite"><div class="bar"><i id="pbar"></i></div><small id="ptext">0% complete</small></div>
+
+  <!-- STEP 1 -->
+  <section class="card no-print">
+    <span class="step-n">STEP 1 · NAME YOUR CITY</span>
+    <h2>Which city and which council?</h2>
+    <div class="two">
+      <div><label class="lab" for="city">City</label><input type="text" id="city" placeholder="The city you are using for this course" autocomplete="off"></div>
+      <div><label class="lab" for="council">The council or authority that governs it</label><input type="text" id="council" placeholder="e.g. the municipality, city council or metropolitan authority" autocomplete="off"></div>
+    </div>
+    <p class="small muted" id="cityHint"></p>
+    <div class="three-t">
+      <div class="terr" style="--c:var(--council)"><h3>The city you govern</h3><p>The area inside the council’s boundary. It has a mayor, a budget and an annual report.</p></div>
+      <div class="terr" style="--c:var(--metro)"><h3>The city people live in</h3><p>The metro area: the city plus the places from which many people commute into it, built from NUTS 3 areas. This is what the index calls the city.</p></div>
+      <div class="terr" style="--c:var(--wider)"><h3>The NUTS 2 area</h3><p>A larger administrative unit that much European data is reported for. It can include countryside, towns and sometimes a second city. A data source, not the city.</p></div>
+    </div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="card no-print">
+    <span class="step-n">STEP 2 · FIND THE METRO AREA</span>
+    <h2>How Eurostat draws the city people live in</h2>
+    <div class="how">
+      <p>Eurostat starts from where people live and where they commute. A <strong>functional urban area</strong> is a city plus its <strong>commuting zone</strong>: the surrounding places from which at least 15% of employed residents travel into the city to work.</p>
+      <p>A <strong>metro area</strong> is Eurostat’s version of that functional urban area, built from small statistical units called <strong>NUTS 3 areas</strong>. A NUTS 3 area belongs to it when at least half of its people live in the functional urban area. Only functional urban areas of at least 250,000 people get a metro area.</p>
+      <p><strong>A note on names.</strong> Eurostat’s official name for a metro area is “metropolitan region”. Despite the name, it describes the city as people live in it. It is not one of the large administrative NUTS 2 units.</p>
+      <p class="small muted" style="margin:0">Source: Eurostat, <em>Territorial typologies manual: metropolitan regions</em>. Check the NUTS version your data use: boundaries change every few years.</p>
+    </div>
+    <div class="linkrow">
+      <a class="btn" href="https://ec.europa.eu/eurostat/web/metropolitan-regions" target="_blank" rel="noopener">Eurostat: list of metro areas ↗</a>
+      <a class="btn ghost" href="https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Territorial_typologies_manual_-_metropolitan_regions" target="_blank" rel="noopener">Read the method ↗</a>
+    </div>
+    <label class="lab" for="metroName">Name or code of your city’s metro area</label>
+    <input type="text" id="metroName" placeholder="As Eurostat names it" autocomplete="off">
+    <label class="check"><input type="checkbox" id="noMetro"><span>My city has no metro area. Its functional urban area has fewer than 250,000 people, so the closest units are the NUTS 3 area that contains it and the NUTS 2 area.</span></label>
+    <p class="callout small" id="noMetroNote" style="display:none">That is common for smaller cities and it matters. Most European comparisons will read your city through NUTS 3 or NUTS 2 figures, which may include very different places. Say so whenever your city is compared: the figure is about the larger area your city sits in.</p>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="card no-print">
+    <span class="step-n">STEP 3 · NOTE THREE NUMBERS</span>
+    <h2>How many people live in each?</h2>
+    <p>Use the most recent year you can find, the same year for all three if possible. The council’s own website or the national statistics office usually gives the council population. Eurostat gives the other two.</p>
+    <div class="pop">
+      <div><label for="pc"><span class="sw" style="background:var(--council)"></span>Council area</label><input type="number" id="pc" min="0" inputmode="numeric" placeholder="e.g. 280000"></div>
+      <div id="pmWrap"><label for="pm"><span class="sw" style="background:var(--metro)"></span>Metro area</label><input type="number" id="pm" min="0" inputmode="numeric" placeholder="e.g. 690000"></div>
+      <div><label for="pw"><span class="sw" style="background:var(--wider)"></span>NUTS 2 area</label><input type="number" id="pw" min="0" inputmode="numeric" placeholder="e.g. 1450000"></div>
+    </div>
+    <label class="lab" for="year" style="max-width:220px">Year of the figures</label>
+    <input type="text" id="year" placeholder="e.g. 2024" style="max-width:220px" autocomplete="off">
+    <p class="err" id="err" aria-live="polite"></p>
+    <button type="button" class="btn ghost small" id="demo">Show me an example first</button>
+    <span class="tag" id="demoTag" style="display:none;margin-left:8px">Invented example, not real data</span>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="card no-print">
+    <span class="step-n">STEP 4 · SEE IT TO SCALE</span>
+    <h2>Your three cities, drawn to scale</h2>
+    <p class="small muted">Circle areas follow population. The circles show size only, not the real shape or position of each territory.</p>
+    <div class="viz">
+      <svg id="svg" viewBox="0 0 300 300" role="img" aria-label="Three nested circles showing the population of each territory"></svg>
+      <div class="stats" id="stats"></div>
+    </div>
+    <div class="callout" id="reading" aria-live="polite"></div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="card no-print">
+    <span class="step-n">STEP 5 · ONE QUESTION</span>
+    <h2>Which of these three territories do the numbers your city reports most often describe?</h2>
+    <div class="roleq" id="roleq"></div>
+    <label class="lab">Mostly…</label>
+    <div class="seg" role="group" aria-label="Territory most often described" id="terrPick" style="flex-wrap:wrap">
+      <button type="button" data-t="council" aria-pressed="false">The council area</button>
+      <button type="button" data-t="metro" aria-pressed="false">The metro area</button>
+      <button type="button" data-t="wider" aria-pressed="false">The NUTS 2 area</button>
+      <button type="button" data-t="mixed" aria-pressed="false">A mix</button>
+    </div>
+    <div class="callout" id="terrFb" aria-live="polite" style="display:none"></div>
+    <label class="lab" for="answer">Your answer in two or three sentences</label>
+    <textarea id="answer" placeholder="e.g. Our annual report uses the council area for almost everything. The European comparisons we are judged by use the metro area, so…"></textarea>
+  </section>
+
+  <!-- OUTPUT -->
+  <section class="card">
+    <div class="summary" id="summary">
+      <div class="eyebrow">City Evidence Brief · Page 2</div>
+      <h2 id="sTitle">My city’s three territories</h2>
+      <p class="small muted" id="sSub"></p>
+      <div class="viz" style="margin-top:6px"><svg id="svg2" viewBox="0 0 300 300" aria-hidden="true"></svg><dl id="sList" style="margin:0"></dl></div>
+    </div>
+    <div class="actions no-print">
+      <button type="button" class="btn" id="printBtn">Save as PDF</button>
+      <button type="button" class="btn ghost" id="copyBtn">Copy as text</button>
+      <button type="button" class="btn ghost" id="resetBtn">Start again</button>
+    </div>
+  </section>
+
+  <p class="privacy">Everything you type stays in this browser. Nothing is sent to Dr Hegyi, to LearnWorlds or to anyone else. Save the PDF: it is page 2 of your City Evidence Brief.</p>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+const KEY='rcf_s2_bm1',ROLEKEY='rcf_role';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=n=>Math.round(n).toLocaleString('en-GB');
+let role='inside';try{role=localStorage.getItem(ROLEKEY)||'inside'}catch(e){}
+let S;try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
+// carry the city over from Section 0 if the learner did it
+if(!S.city){try{const b=JSON.parse(localStorage.getItem('rcf_s0_bm1'))||{};if(b.city)S.city=b.city}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}render()}
+
+const ROLEQ={
+ inside:'<strong>If you work inside a city:</strong> which of these territories does your council’s own monitoring use? Which one do the European comparisons you are judged by use? If the answers differ, that alone can explain a gap between your report and theirs.',
+ outside:'<strong>If you study or assess cities:</strong> which territory does the dataset you use most define as “the city”? Is it the same territory for every city you compare, or does it change from one city to the next?'
+};
+const HINT={inside:'Use the council you work for. If you work for a province, county or metropolitan authority, name the main city and its own council here.',outside:'Use the city you chose in Section 0. Name the authority that governs the core city, even if your data describe a larger area.'};
+const TERR_FB={
+ council:{inside:'Your own figures describe the city you govern. That is natural: it is the territory you are accountable for. European comparisons usually read a larger territory, so expect gaps that have nothing to do with performance. Name the territory in every figure you report.',
+          outside:'If your sources describe the council area, check that every city in your comparison is read that way. Council boundaries vary enormously across Europe, from a tight historic centre to a whole urban area.'},
+ metro:{inside:'Your numbers describe the city as people live it, which is also how most European comparisons read it. Your figures will include residents your council does not govern. Be ready to explain which results your council can influence.',
+        outside:'The metro area is the closest common territory across European cities, which is why the City Intelligence Index reads it first. Remember that it is built from NUTS 3 areas, so its edges are approximate.'},
+ wider:{inside:'Your numbers describe a larger area than your city. They may mix your city with countryside, smaller towns or a second city. Treat them as context and look for a metro-area or city figure before you draw conclusions.',
+        outside:'NUTS 2 figures are often the only data available and they can be a good approximation. They are weakest where that area mixes a dynamic city with a very different hinterland. Report the territory in every comparison.'},
+ mixed:{inside:'A mix is a frequent answer and the riskiest one. A report that moves between territories without saying so invites the wrong comparisons. Video 2_2 adds the second question to ask of every number: how sure is it?',
+        outside:'A mix of territories inside one comparison is a frequent source of unfairness between cities. Within any one measure, read every city at the same level. That is the rule the City Intelligence Index follows.'}
+};
+const TNAME={council:'The council area',metro:'The metro area',wider:'The NUTS 2 area',mixed:'A mix of territories'};
+
+function setRole(r){role=r;try{localStorage.setItem(ROLEKEY,r)}catch(e){}$$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===r));render()}
+$$('.rolebar .seg button').forEach(b=>b.onclick=()=>setRole(b.dataset.role));
+
+['city','council','metroName','year','answer'].forEach(id=>$('#'+id).addEventListener('input',e=>{S[id]=e.target.value;if(id!=='answer')S.demo=false;save()}));
+['pc','pm','pw'].forEach(id=>$('#'+id).addEventListener('input',e=>{S[id]=e.target.value===''?'':+e.target.value;S.demo=false;save()}));
+$('#noMetro').onchange=e=>{S.noMetro=e.target.checked;save()};
+$('#terrPick').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.terr=b.dataset.t;save()};
+$('#demo').onclick=()=>{Object.assign(S,{city:'Harbour City',council:'Harbour City Council',metroName:'Harbour City metro area',pc:280000,pm:690000,pw:1450000,year:'2024',noMetro:false,demo:true});save()};
+
+function circles(svg,pc,pm,pw,noM){
+  const vals=[['wider',pw],['metro',noM?0:pm],['council',pc]].filter(v=>v[1]>0);
+  if(!vals.length){svg.innerHTML='<text x="150" y="150" text-anchor="middle" font-size="13" fill="#5b6b66">Enter the populations to see the circles</text>';return}
+  const max=Math.max(...vals.map(v=>v[1])),R=140,cx=150,base=290;
+  const col={wider:'#c9d7d2',metro:'#1D9E75',council:'#D85A30'};
+  let h='';
+  vals.sort((a,b)=>b[1]-a[1]).forEach(([k,v])=>{const r=Math.max(3,R*Math.sqrt(v/max));h+=`<circle cx="${cx}" cy="${base-r}" r="${r}" fill="${col[k]}" fill-opacity="${k==='wider'?0.55:0.8}" stroke="#fff" stroke-width="2"/>`});
+  svg.innerHTML=h}
+
+function errors(){
+  const {pc,pm,pw,noMetro}=S;const e=[];
+  if(pc&&pw&&pc>pw)e.push('The council area has more people than the NUTS 2 area. Check the figures: the NUTS 2 area normally contains the whole council area.');
+  if(!noMetro&&pc&&pm&&pc>pm)e.push('The council area has more people than the metro area. That happens only if the boundaries do not nest; check that both figures describe the same city.');
+  if(!noMetro&&pm&&pw&&pm>pw)e.push('The metro area is larger than the NUTS 2 area. That can happen when a metro area crosses into a neighbouring NUTS 2 area. The comparison below still works. Note it all the same.');
+  return e}
+
+function render(){
+  ['city','council','metroName','year','answer'].forEach(id=>{if(document.activeElement.id!==id)$('#'+id).value=S[id]||''});
+  ['pc','pm','pw'].forEach(id=>{if(document.activeElement.id!==id)$('#'+id).value=S[id]??''});
+  $('#noMetro').checked=!!S.noMetro;$('#noMetroNote').style.display=S.noMetro?'block':'none';
+  $('#pmWrap').style.opacity=S.noMetro?0.35:1;$('#pm').disabled=!!S.noMetro;
+  $('#cityHint').textContent=HINT[role];$('#roleq').innerHTML=ROLEQ[role];
+  $('#demoTag').style.display=S.demo?'inline-block':'none';
+  const er=errors();$('#err').innerHTML=er.join('<br>');
+  const pc=+S.pc||0,pm=S.noMetro?0:(+S.pm||0),pw=+S.pw||0;
+  circles($('#svg'),pc,pm,pw,S.noMetro);circles($('#svg2'),pc,pm,pw,S.noMetro);
+  // stats
+  let st='',read='';
+  if(pc&&pm&&!S.noMetro&&pm>=pc){const out=(pm-pc)/pm,ratio=pm/pc;
+    st+=`<div class="stat"><b>${Math.round(out*100)}%</b><span>of the metro area’s people live outside the council boundary</span></div>`;
+    st+=`<div class="stat"><b>${ratio.toFixed(1)}×</b><span>the metro area is this many times the council area’s population</span></div>`;
+    if(out>=0.6)read=`Most of the people in the city as it is lived — ${fmt(pm-pc)} of them — live outside the city you govern. A European figure for the metro area is largely about them. ${role==='inside'?'When your council reports a result, ask whether it describes the people you serve or the people who use your city.':'A comparison that reads this city by its council area misses most of its urban life.'}`;
+    else if(out>=0.3)read=`A substantial share of the city as it is lived lies outside the council boundary. Figures for the council area and for the metro area can tell different stories here, especially on income, age and education. ${role==='inside'?'Check which one your headline figures use.':'Check which one each source uses before you compare.'}`;
+    else read=`The council area covers most of the city as it is lived. Figures for the council area and the metro area will usually tell a similar story. ${role==='inside'?'Your own figures are a fair guide to European comparisons, as long as you name the territory.':'This city is one where the choice of territory matters less. In a comparison with tightly bounded cities, the opposite is true.'}`}
+  else if(pc&&pw&&(S.noMetro||!pm)){const share=pc/pw;
+    st+=`<div class="stat"><b>${Math.round(share*100)}%</b><span>of the NUTS 2 area’s people live in the council area</span></div>`;
+    read=S.noMetro?`Without a metro area, European figures for your city are usually figures for its NUTS 3 or NUTS 2 area. Your city holds ${Math.round(share*100)}% of its people. ${share<0.35?'The rest of that area may look very different from your city, so treat NUTS 2 figures as context rather than as your city’s result.':'Your city is a large part of that area, so NUTS 2 figures are a reasonable, though imperfect, guide.'}`:'Add the metro area’s population to complete the picture.'}
+  if(pm&&pw&&!S.noMetro&&pw>=pm)st+=`<div class="stat"><b>${Math.round(pm/pw*100)}%</b><span>of the NUTS 2 area’s people live in the metro area</span></div>`;
+  $('#stats').innerHTML=st||'<p class="muted small">The figures appear here once you add the populations.</p>';
+  $('#reading').innerHTML=read||'<span class="muted">Your reading appears here.</span>';
+  // territory
+  $$('#terrPick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===S.terr));
+  if(S.terr){$('#terrFb').style.display='block';$('#terrFb').textContent=TERR_FB[S.terr][role]}else $('#terrFb').style.display='none';
+  // summary
+  $('#sTitle').textContent=S.city?S.city+': three territories':'My city’s three territories';
+  $('#sSub').textContent=(S.demo?'Invented example, not real data · ':'')+(S.year?'Population figures for '+S.year+' · ':'')+'Reading as someone who '+(role==='inside'?'works inside a city':'studies or assesses cities');
+  const rows=[['The city you govern',(esc(S.council)||'–')+(pc?` · ${fmt(pc)} people`:'')],
+    ['The city people live in',S.noMetro?'No metro area (below 250,000)':(esc(S.metroName)||'–')+(pm?` · ${fmt(pm)} people`:'')],
+    ['The NUTS 2 area',pw?fmt(pw)+' people':'–'],
+    ['Living outside the council boundary',pc&&pm&&pm>=pc?Math.round((pm-pc)/pm*100)+'% of the metro area':'–'],
+    ['My numbers mostly describe',S.terr?TNAME[S.terr]:'–'],
+    ['In my words',S.answer?esc(S.answer).replace(/\n/g,'<br>'):'–']];
+  $('#sList').innerHTML=rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('');
+  $('#sList').style.cssText='display:grid;grid-template-columns:1fr;gap:4px;margin:0;font-size:15px';
+  // progress
+  const items=[(S.city||'').trim().length>1,(S.council||'').trim().length>1,S.noMetro||(S.metroName||'').trim().length>1,!!pc,S.noMetro||!!pm,!!pw,!!S.terr,(S.answer||'').trim().length>20];
+  const pct=Math.round(items.filter(Boolean).length/items.length*100);$('#pbar').style.width=pct+'%';$('#ptext').textContent=pct+'% complete'+(pct>=75?' · page 2 of your brief is ready to save':'');
+}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+$('#printBtn').onclick=()=>window.print();
+$('#copyBtn').onclick=()=>{const txt=$('#summary').innerText;(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('Copied')).catch(()=>toast('Select the text and copy it'))};
+$('#resetBtn').onclick=()=>{if(confirm('Clear everything on this page and start again?')){S={};save()}};
+setRole(role);
+})();
+</script>
+</body>
+</html>

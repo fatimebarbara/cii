@@ -150,13 +150,13 @@ const P=[
  {q:'Your city may have less measured evidence than its neighbours. Whose experience is least visible as a result?',i:'Which districts or groups are never surveyed, or too small to show in a survey sample?',o:'Which cities in your sample rest mostly on estimates and stand-ins? Do your conclusions treat them the same as the others?'},
  {q:'Go back to the mission you named in Section 1. Which territory does its evidence describe and how sure is it?',i:'Can your council act on that territory, or does the mission need partners beyond your boundary?',o:'Does your unit of analysis match the unit of decision, the level at which someone can actually act?'}
 ];
-const TER=[['c','Council area'],['m','Metropolitan region'],['w','Wider region']];
-const LAB=[['m','Measured for the city','var(--l1)'],['r','Regional figure','var(--l2)'],['s','Wider-region stand-in','var(--l3)'],['e','Estimate','var(--l4)']];
-const CL=['I know my city’s metropolitan region, or know that it has none.','I can name the label of my three most quoted figures.','I can say what each label can support: a headline, a conversation or a question.','I have saved page 2 of my brief (Find Your City’s Region).'];
+const TER=[['c','Council area'],['m','Metro area (NUTS 3)'],['w','NUTS 2 area']];
+const LAB=[['m','Measured for the city','var(--l1)'],['r','NUTS 2 figure','var(--l2)'],['s','Stand-in from another area','var(--l3)'],['e','Estimate','var(--l4)']];
+const CL=['I know my city’s metro area, or know that it has none.','I can name the label of my three most quoted figures.','I can say what each label can support: a headline, a conversation or a question.','I have saved page 2 of my brief (Find Your City’s Metro Area).'];
 
 // carry-overs from earlier materials
 const bm1=read('rcf_s2_bm1'),bm2=read('rcf_s2_bm2'),s0a=read('rcf_s0_bm1'),s0b=read('rcf_s0_bm2');
-const TNAME={council:'the council area',metro:'the metropolitan region',wider:'the wider region',mixed:'a mix of territories'};
+const TNAME={council:'the council area',metro:'the metro area',wider:'the NUTS 2 area',mixed:'a mix of territories'};
 if(!S.c0Init){const w=[s0b.w1,s0b.w2,s0b.w3].filter(Boolean);const cs=(s0b.cities||[]).map(c=>c&&c.name).filter(Boolean);
   if(w.length||cs.length){S.c0=(w.length?'Strengths: '+w.join(', ')+'. ':'')+(cs.length?'Compared with: '+cs.join(', ')+'.':'')}S.c0Init=1}
 
@@ -183,7 +183,7 @@ function gridReading(){
   if(ter.size>1)t+=`Your key figures describe ${ter.size} different territories. That is normal. It is exactly why each one needs its territory named. A report that mixes them without saying so invites unfair comparisons. `;
   else t+=`All your key figures describe the same kind of territory, which makes them easier to compare with each other. Check that other cities are read the same way. `;
   if(weak)t+=`${weak} of the cells you ticked are stand-ins or estimates. ${role==='inside'?'Keep those out of headlines and use them to ask for better data.':'Flag them in your tables and test whether your findings hold without them.'}`;
-  else if(strong)t+='Your key figures include measured values for the metropolitan region: the strongest ground the index has.';
+  else if(strong)t+='Your key figures include measured values for the metro area: the strongest ground the index has.';
   return t}
 
 function render(){
@@ -194,8 +194,8 @@ function render(){
   $$('#cl input').forEach(i=>i.checked=!!S.cl[i.dataset.c]);
   $('#gridread').innerHTML=gridReading();
   // carry hints
-  $('#carry0').innerHTML=bm1.terr?`From <b>Find Your City’s Region</b>: you said your numbers mostly describe ${TNAME[bm1.terr]}.`:'';
-  $('#carry1').innerHTML=bm1.pc&&bm1.pm&&+bm1.pm>=+bm1.pc?`From <b>Find Your City’s Region</b>: ${Math.round((bm1.pm-bm1.pc)/bm1.pm*100)}% of your metropolitan region’s people live outside the council boundary.`:'';
+  $('#carry0').innerHTML=bm1.terr?`From <b>Find Your City’s Metro Area</b>: you said your numbers mostly describe ${TNAME[bm1.terr]}.`:'';
+  $('#carry1').innerHTML=bm1.pc&&bm1.pm&&+bm1.pm>=+bm1.pc?`From <b>Find Your City’s Metro Area</b>: ${Math.round((bm1.pm-bm1.pc)/bm1.pm*100)}% of your metro area’s people live outside the council boundary.`:'';
   $('#carry2').innerHTML=bm2.instinct?`From the <b>Evidence Label Sorter</b>: “${bm2.instinct}”`:'';
   const city=bm1.city||s0a.city;$('#pTitle').textContent=(city?city+': ':'')+'which territory and how sure?';
   // progress

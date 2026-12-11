@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 1 · Synthesis Reflection · Reading Cities Fairly</title>
+<style>
+:root{
+  --teal-dark:#085041;--teal-mid:#0F6E56;--teal:#1D9E75;--teal-pale:#E1F5EE;--teal-faint:#F0FAF6;
+  --p1:#185FA5;--p2:#534AB7;--p3:#3B6D11;--p4:#D85A30;--p5:#BA7517;--p6:#993556;
+  --copper:#B5653A;--copper-pale:#F6E6DC;
+  --ink:#1c2b27;--muted:#5b6b66;--line:#d6e4de;--paper:#fff;
+  --serif:Georgia,"Times New Roman",serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--teal-faint);color:var(--ink);font:16px/1.6 var(--sans)}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 60px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-mid);font-weight:600}
+h1{font:400 38px/1.15 var(--serif);color:var(--teal-dark);margin:6px 0 8px}
+h2{font:400 26px/1.25 var(--serif);color:var(--teal-dark);margin:0 0 6px}
+.lede{font-size:18px;max-width:700px;margin:0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px;margin:22px 0;box-shadow:0 1px 2px rgba(8,80,65,.05)}
+.muted{color:var(--muted)}.small{font-size:14px}
+.rolebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 0}
+.rolebar span{font-size:14px;color:var(--muted)}
+.seg{display:inline-flex;background:var(--teal-pale);border-radius:30px;padding:4px}
+.seg button{border:0;background:transparent;font:600 14px var(--sans);color:var(--teal-dark);padding:8px 16px;border-radius:24px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--teal-dark);color:#fff}
+.progress{position:sticky;top:0;z-index:5;background:var(--teal-faint);padding:10px 0 8px}
+.bar{height:8px;background:var(--teal-pale);border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal-mid),var(--teal));transition:width .4s}
+.progress small{display:block;margin-top:4px;color:var(--muted);font-size:12px}
+.prompt{border-top:1px solid var(--line);padding:20px 0 6px}
+.prompt:first-of-type{border-top:0;padding-top:4px}
+.pn{font:400 15px var(--serif);color:var(--teal-mid)}
+.prompt h3{font:400 21px/1.35 var(--serif);color:var(--ink);margin:2px 0 10px}
+.hints{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.hint{border-radius:10px;padding:9px 12px;font-size:14px;background:var(--teal-faint);border:1px solid transparent;opacity:.6;transition:opacity .2s}
+.hint.on{opacity:1;border-color:var(--teal);background:#fff}
+.hint strong{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--teal-mid)}
+textarea{width:100%;font:16px var(--sans);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);min-height:88px;resize:vertical}
+select{font:14px var(--sans);padding:7px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);width:100%}
+textarea:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--p5);outline-offset:2px}
+.carry{font-size:13px;color:var(--muted);margin:6px 0 0}
+.carry b{color:var(--teal-dark)}
+.missionbox{background:var(--teal-pale);border-radius:12px;padding:12px 16px;margin:4px 0 14px;font:400 19px/1.4 var(--serif);color:var(--teal-dark)}
+.missionbox:empty{display:none}
+table.dg{width:100%;border-collapse:collapse;margin-top:10px}
+table.dg th,table.dg td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+table.dg th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+.pname{font-weight:600;border-left:5px solid var(--c);padding-left:10px;display:block}
+tr.exposed td{background:var(--copper-pale)}
+.gridread{background:var(--teal-pale);border-radius:12px;padding:14px 16px;margin-top:12px;font-size:15px}
+.cl label{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
+.cl label:first-child{border-top:0}
+.cl input{width:20px;height:20px;accent-color:var(--teal-mid);margin-top:3px;flex:none}
+table.cmp{width:100%;border-collapse:collapse;margin-top:10px}
+table.cmp th,table.cmp td{border-bottom:1px solid var(--line);padding:10px 8px;vertical-align:top;text-align:left}
+table.cmp th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+table.cmp td:first-child{width:32%;font-weight:600}
+table.cmp td:first-child span{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+table.cmp textarea{min-height:64px;font-size:15px}
+.ready{display:none;border:2px solid var(--teal);background:#fff;border-radius:14px;padding:18px 20px;margin-top:18px}
+.ready.on{display:block}
+.ready b{font:400 22px/1.2 var(--serif);color:var(--teal-dark);display:block;margin-bottom:4px}
+.btn{display:inline-block;border:0;border-radius:30px;background:var(--teal-dark);color:#fff;font:600 15px var(--sans);padding:11px 20px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--teal-dark);border:1px solid var(--teal-dark)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.privacy{font-size:13px;color:var(--muted);margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+.print-only{display:none}
+@media (max-width:680px){h1{font-size:30px}.hints{grid-template-columns:1fr}.card{padding:18px}table.dg th,table.dg td{font-size:13px;padding:6px 3px}}
+@media print{body{background:#fff}.wrap{padding:0}.no-print,.progress{display:none!important}.card{border:0;box-shadow:none;padding:0;margin:0 0 18px}.hint{display:none}.hint.on{display:block;opacity:1}textarea{border:1px solid #bbb;min-height:0}.print-only{display:block}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="no-print">
+    <div class="eyebrow">Reading Cities Fairly · Section 1 · Bonus Material 3</div>
+    <h1>Synthesis Reflection</h1>
+    <p class="lede">A mission is a promise. Five questions test whether your city has the capacity to keep it, and turn this section into one question you can take into a meeting this month.</p>
+    <div class="rolebar">
+      <span>Highlight the hints for someone who…</span>
+      <div class="seg" role="group" aria-label="Your role">
+        <button type="button" data-role="inside" aria-pressed="true">works inside a city</button>
+        <button type="button" data-role="outside" aria-pressed="false">studies or assesses cities</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="progress no-print" aria-live="polite"><div class="bar"><i id="pbar"></i></div><small id="ptext">0% complete</small></div>
+
+  <div class="print-only"><div class="eyebrow">Reading Cities Fairly · Section 1</div><h1 id="pTitle">Does the city have the capacity to keep its promise?</h1></div>
+
+  <section class="card">
+    <h2>Five questions</h2>
+    <div class="missionbox" id="missionbox"></div>
+    <div id="prompts"></div>
+  </section>
+
+  <section class="card">
+    <h2>Your mission against the six pillars</h2>
+    <p class="small">Where you completed <strong>Your City’s Mission</strong>, your dependency and evidence choices are carried over. Add who controls each capacity. Rows turn copper where the mission is exposed: a critical capacity with thin evidence or one that the mission’s owner does not control.</p>
+    <table class="dg" id="dg"></table>
+    <div class="gridread" id="gridread" aria-live="polite"></div>
+  </section>
+
+  <section class="card">
+    <h2>What each section has added</h2>
+    <p class="small muted">Your view of your city, section by section. Earlier answers are carried over where you filled them in.</p>
+    <table class="cmp">
+      <thead><tr><th>Section</th><th>In one or two sentences</th></tr></thead>
+      <tbody>
+        <tr><td>Section 0<span>How I saw my city</span></td><td><textarea id="c0" placeholder="My three words and the cities I compared it with"></textarea></td></tr>
+        <tr><td>Section 1<span>The mission and the capacities it needs</span></td><td><textarea id="c1" placeholder="The mission I named and the capacities it depends on"></textarea></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>Ready to move on?</h2>
+    <div class="cl" id="cl"></div>
+    <div class="ready" id="ready"><b>You are ready for Section 2.</b>Next you ask which city the evidence for your mission actually describes, and how sure it is. Save this page with page 1 of your brief.</div>
+    <div class="actions no-print">
+      <button type="button" class="btn" onclick="window.print()">Save as PDF</button>
+      <button type="button" class="btn ghost" id="resetBtn">Start again</button>
+    </div>
+  </section>
+
+  <p class="privacy">Everything you type stays in this browser. Nothing is sent to anyone. Save the PDF to keep it.</p>
+</div>
+
+<script>
+(function(){
+const KEY='rcf_s1_bm3',ROLEKEY='rcf_role';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const read=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return {}}};
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let role='inside';try{role=localStorage.getItem(ROLEKEY)||'inside'}catch(e){}
+let S=read(KEY);S.p=S.p||{};S.dep=S.dep||{};S.ev=S.ev||{};S.ctl=S.ctl||{};S.cl=S.cl||{};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}render()}
+
+const PIL={fou:{n:'Foundational',c:'var(--p1)'},inn:{n:'Innovator',c:'var(--p2)'},int:{n:'Integrator',c:'var(--p3)'},reg:{n:'Regenerative',c:'var(--p4)'},con:{n:'Connected',c:'var(--p5)'},hea:{n:'Healthy Society',c:'var(--p6)'}};
+const PO=['fou','inn','int','reg','con','hea'];
+const DEP=[['crit','Critical'],['some','Some'],['hard','Hardly']];
+const EV=[['none','None'],['anec','Anecdote'],['some','Some data'],['solid','Solid data']];
+const CTL=[['owner','The mission’s owner'],['other','Another department'],['outside','Outside the city government'],['nobody','Nobody clearly']];
+const P=[
+ {q:'Is your city’s mission late because of the plan or because of a capacity?',i:'Think of the last progress report on the mission. What did it blame for delays: the plan, the budget, or something the plan depends on?',o:'Think of the last evaluation you read. Did it explain delays by the design of the plan or by what the city could not yet do?'},
+ {q:'Which pillar does your mission lean on that nobody in charge of it controls?',i:'Name the department or partner that holds that capacity. Do they know the mission depends on them?',o:'Name the level of government or the organisation that holds it. Does your evaluation look at it at all?'},
+ {q:'Foundational and Integrator support almost every mission. What evidence does your city have about either?',i:'Is any of it in your regular reporting, or does it surface only when something goes wrong?',o:'Is either in your dataset, or only the mission’s home pillar?'},
+ {q:'Which challenge from book one does your city talk about least, and why?',i:'Water, environment, transport, health, education, poverty, safety, innovation: is the quiet one unimportant or just uncomfortable?',o:'Is it missing from the data or from the agenda? The two have different causes and different remedies.'},
+ {q:'Write the one question about your mission’s capacity that you will take into a meeting this month.',i:'Who needs to hear it, and in which meeting?',o:'Who could answer it: a city official, a data owner, a colleague?'}
+];
+const CL=['I can state my city’s mission in one sentence.','I know which pillars it depends on most.','I know where its evidence is thin.','I have saved page 1 of my brief (Your City’s Mission).'];
+
+// carry-overs
+const b2=read('rcf_s1_bm2'),b1=read('rcf_s1_bm1'),s0b=read('rcf_s0_bm2'),s0a=read('rcf_s0_bm1');
+const CHN={water:'Water and sanitation',env:'Environmental quality',trans:'Public transport',health:'Health',edu:'Education',pov:'Poverty',safe:'Safety',innov:'Innovation'};
+if(!S.init){
+  PO.forEach(p=>{if(b2.dep&&b2.dep[p])S.dep[p]=b2.dep[p];if(b2.ev&&b2.ev[p])S.ev[p]=b2.ev[p]});
+  const w=[s0b.w1,s0b.w2,s0b.w3].filter(Boolean),cs=(s0b.cities||[]).map(c=>c&&c.name).filter(Boolean);
+  if(w.length||cs.length)S.c0=(w.length?'Strengths: '+w.join(', ')+'. ':'')+(cs.length?'Compared with: '+cs.join(', ')+'.':'');
+  if(b2.mission){const crit=PO.filter(p=>b2.dep&&b2.dep[p]==='crit').map(p=>PIL[p].n);S.c1='Mission: '+b2.mission+(b2.year?' (by '+b2.year+')':'')+'.'+(crit.length?' It depends critically on '+crit.join(', ')+'.':'')}
+  if(b2.question)S.p[4]=b2.question;
+  S.init=1}
+
+function setRole(r){role=r;try{localStorage.setItem(ROLEKEY,r)}catch(e){}$$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===r));render()}
+$$('.rolebar .seg button').forEach(b=>b.onclick=()=>setRole(b.dataset.role));
+
+$('#prompts').innerHTML=P.map((p,i)=>`<div class="prompt"><span class="pn">Question ${i+1}</span><h3>${p.q}</h3>
+ <div class="hints"><div class="hint" data-r="inside"><strong>If you work inside a city</strong>${p.i}</div><div class="hint" data-r="outside"><strong>If you study or assess cities</strong>${p.o}</div></div>
+ <textarea data-p="${i}" aria-label="Your answer to question ${i+1}"></textarea><p class="carry" id="carry${i}"></p></div>`).join('');
+$('#prompts').addEventListener('input',e=>{const t=e.target;if(t.dataset.p===undefined)return;S.p[t.dataset.p]=t.value;save()});
+const opt=(arr,v)=>'<option value="">–</option>'+arr.map(([k,t])=>`<option value="${k}"${k===v?' selected':''}>${t}</option>`).join('');
+function buildGrid(){
+  $('#dg').innerHTML='<thead><tr><th>Pillar</th><th>Mission depends on it</th><th>Evidence</th><th>Who controls it</th></tr></thead><tbody>'+PO.map(p=>`<tr data-row="${p}"><td><span class="pname" style="--c:${PIL[p].c}">${PIL[p].n}</span></td><td><select data-k="dep" data-pp="${p}" aria-label="${PIL[p].n}: dependency">${opt(DEP,S.dep[p])}</select></td><td><select data-k="ev" data-pp="${p}" aria-label="${PIL[p].n}: evidence">${opt(EV,S.ev[p])}</select></td><td><select data-k="ctl" data-pp="${p}" aria-label="${PIL[p].n}: who controls it">${opt(CTL,S.ctl[p])}</select></td></tr>`).join('')+'</tbody>'}
+buildGrid();
+$('#dg').addEventListener('change',e=>{const s=e.target;if(!s.dataset.k)return;S[s.dataset.k][s.dataset.pp]=s.value;save()});
+$('#cl').innerHTML=CL.map((c,i)=>`<label><input type="checkbox" data-c="${i}"><span>${c}</span></label>`).join('');
+$('#cl').addEventListener('change',e=>{const c=e.target.dataset.c;if(c===undefined)return;S.cl[c]=e.target.checked;save()});
+['c0','c1'].forEach(id=>$('#'+id).addEventListener('input',e=>{S[id]=e.target.value;save()}));
+
+const thin=p=>S.ev[p]==='none'||S.ev[p]==='anec';
+const away=p=>S.ctl[p]&&S.ctl[p]!=='owner';
+const exposed=p=>S.dep[p]==='crit'&&(thin(p)||away(p));
+
+function gridReading(){
+  const set=PO.filter(p=>S.dep[p]);if(!set.length)return '<span class="muted">Set at least the dependency for each pillar, or complete Your City’s Mission first.</span>';
+  const crit=PO.filter(p=>S.dep[p]==='crit'),both=crit.filter(p=>thin(p)&&away(p)),ex=crit.filter(exposed);
+  const names=a=>a.map(p=>PIL[p].n).join(', ');
+  let t='';
+  if(!crit.length)return 'No pillar is marked critical. A mission that depends critically on nothing is probably described too loosely: go back to its one sentence.';
+  if(both.length)t+=`<strong>Most exposed: ${names(both)}.</strong> The mission depends on ${both.length>1?'these capacities':'this capacity'} critically, the evidence is thin and the owner does not control ${both.length>1?'them':'it'}. ${role==='inside'?'This is where a delay is most likely to be blamed on the plan when the plan is not the problem.':'This is where an evaluation is most likely to misread a capacity gap as a design failure.'} `;
+  else if(ex.length)t+=`<strong>Exposed: ${names(ex)}.</strong> Each is critical and either thinly evidenced or held by someone other than the mission’s owner. `;
+  else t+='Every critical capacity has evidence and sits with the mission’s owner. That is rare: check that the evidence describes the territory the mission covers (Section 2 asks exactly this). ';
+  const nob=PO.filter(p=>S.ctl[p]==='nobody'&&S.dep[p]!=='hard');
+  if(nob.length)t+=`Nobody clearly controls ${names(nob)}. ${role==='inside'?'Naming an owner may be the cheapest capacity you can add.':'Record this as a governance finding.'}`;
+  return t}
+
+function render(){
+  $$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===role));
+  $$('.hint').forEach(h=>h.classList.toggle('on',h.dataset.r===role));
+  $$('#prompts textarea').forEach(t=>{if(document.activeElement!==t)t.value=S.p[t.dataset.p]||''});
+  ['c0','c1'].forEach(id=>{if(document.activeElement.id!==id)$('#'+id).value=S[id]||''});
+  PO.forEach(p=>{['dep','ev','ctl'].forEach(k=>{const s=document.querySelector(`[data-k="${k}"][data-pp="${p}"]`);if(document.activeElement!==s)s.value=S[k][p]||''});document.querySelector(`[data-row="${p}"]`).classList.toggle('exposed',exposed(p))});
+  $$('#cl input').forEach(i=>i.checked=!!S.cl[i.dataset.c]);
+  $('#gridread').innerHTML=gridReading();
+  $('#missionbox').innerHTML=b2.mission?`${esc(b2.city||'Your city')}: ${esc(b2.mission)}${b2.year?' (by '+esc(b2.year)+')':''}`:'';
+  // carry lines
+  const crit=PO.filter(p=>S.dep[p]==='crit').map(p=>PIL[p].n);
+  $('#carry0').innerHTML=b2.owner?`From <b>Your City’s Mission</b>: ${{one:'one department owns it',several:'several departments own it',partner:'a partnership owns it',nobody:'nobody clearly owns it'}[b2.owner]}${b2.ownerName?' ('+esc(b2.ownerName)+')':''}.`:'';
+  $('#carry1').innerHTML=crit.length?`Critical for your mission: <b>${crit.join(', ')}</b>. Which of these does the owner not control?`:'';
+  const fi=['fou','int'].filter(p=>S.ev[p]).map(p=>`${PIL[p].n}: ${EV.find(e=>e[0]===S.ev[p])[1].toLowerCase()}`);
+  $('#carry2').innerHTML=fi.length?`Your evidence so far: <b>${fi.join(' · ')}</b>.`:'';
+  $('#carry3').innerHTML=b1.pick&&CHN[b1.pick]?`In the Mission-to-Pillar Map you chose <b>${CHN[b1.pick]}</b> as closest to your mission.`:'';
+  $('#carry4').innerHTML=b2.question?'Carried over from <b>Your City’s Mission</b>. Sharpen it if you can.':'';
+  const city=b2.city||s0b.city||s0a.city;$('#pTitle').textContent=(city?city+': ':'')+'does the city have the capacity to keep its promise?';
+  // progress
+  const items=[...P.map((p,i)=>(S.p[i]||'').trim().length>20),PO.every(p=>S.dep[p]&&S.ev[p]),PO.filter(p=>S.dep[p]==='crit').every(p=>S.ctl[p])&&PO.some(p=>S.dep[p]==='crit'),...CL.map((c,i)=>!!S.cl[i]),...['c0','c1'].map(id=>(S[id]||'').trim().length>20)];
+  const pct=Math.round(items.filter(Boolean).length/items.length*100);
+  $('#pbar').style.width=pct+'%';$('#ptext').textContent=pct+'% complete';$('#ready').classList.toggle('on',pct>=75);
+}
+$('#resetBtn').onclick=()=>{if(confirm('Clear your answers on this page?')){S={init:1,p:{},dep:{},ev:{},ctl:{},cl:{}};save()}};
+setRole(role);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 1 · Your City’s Mission · Reading Cities Fairly</title>
+<style>
+:root{
+  --teal-dark:#085041;--teal-mid:#0F6E56;--teal:#1D9E75;--teal-pale:#E1F5EE;--teal-faint:#F0FAF6;
+  --p1:#185FA5;--p2:#534AB7;--p3:#3B6D11;--p4:#D85A30;--p5:#BA7517;--p6:#993556;
+  --copper:#B5653A;--copper-pale:#F6E6DC;
+  --ink:#1c2b27;--muted:#5b6b66;--line:#d6e4de;--paper:#fff;
+  --serif:Georgia,"Times New Roman",serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--teal-faint);color:var(--ink);font:16px/1.6 var(--sans)}
+.wrap{max-width:920px;margin:0 auto;padding:28px 20px 60px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-mid);font-weight:600}
+h1{font:400 38px/1.15 var(--serif);color:var(--teal-dark);margin:6px 0 8px}
+h2{font:400 26px/1.25 var(--serif);color:var(--teal-dark);margin:0 0 6px}
+h3{font:600 17px/1.35 var(--sans);margin:0 0 4px}
+.lede{font-size:18px;max-width:720px;margin:0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px;margin:22px 0;box-shadow:0 1px 2px rgba(8,80,65,.05)}
+.step-n{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-mid);font-weight:600}
+.muted{color:var(--muted)}.small{font-size:14px}
+.rolebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 0}
+.rolebar span{font-size:14px;color:var(--muted)}
+.seg{display:inline-flex;background:var(--teal-pale);border-radius:30px;padding:4px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;font:600 14px var(--sans);color:var(--teal-dark);padding:8px 16px;border-radius:24px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--teal-dark);color:#fff}
+.progress{position:sticky;top:0;z-index:5;background:var(--teal-faint);padding:10px 0 8px}
+.bar{height:8px;background:var(--teal-pale);border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal-mid),var(--teal));transition:width .4s}
+.progress small{display:block;margin-top:4px;color:var(--muted);font-size:12px}
+label.lab{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+input[type=text],input[type=number],textarea,select{width:100%;font:16px var(--sans);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+textarea{min-height:80px;resize:vertical}
+.row2{display:grid;grid-template-columns:3fr 1fr;gap:12px}
+input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--p5);outline-offset:2px}
+.hintline{font-size:14px;color:var(--muted);margin:6px 0 0}
+.choices{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.choice{border:1px solid var(--line);background:#fff;border-radius:24px;padding:8px 14px;font:600 14px var(--sans);color:var(--ink);cursor:pointer}
+.choice[aria-pressed="true"]{background:var(--teal-dark);border-color:var(--teal-dark);color:#fff}
+.fb{background:var(--teal-pale);border-radius:12px;padding:14px 16px;margin-top:12px;font-size:15px}
+.fb:empty{display:none}
+.fb.warn{background:var(--copper-pale)}
+table.dep{width:100%;border-collapse:collapse;margin-top:8px}
+table.dep td,table.dep th{padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:middle;text-align:left}
+table.dep th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+.pname{font-weight:600;border-left:5px solid var(--c);padding-left:10px;display:block}
+.pname small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.mini{display:inline-flex;background:var(--teal-faint);border-radius:20px;padding:3px;flex-wrap:wrap}
+.mini button{border:0;background:transparent;font:600 13px var(--sans);color:var(--teal-dark);padding:6px 11px;border-radius:16px;cursor:pointer}
+.mini button[aria-pressed="true"]{background:var(--teal-mid);color:#fff}
+.sugg{font-size:12px;color:var(--muted);display:block;margin-top:3px}
+.diff{font-size:13px;color:var(--copper);display:block;margin-top:4px}
+.srcin{margin-top:6px;font-size:14px;padding:7px 10px}
+/* profile */
+.prof{display:grid;grid-template-columns:110px repeat(3,1fr);gap:6px;margin-top:12px}
+.prof .ax{font-size:12px;color:var(--muted);display:flex;align-items:center;justify-content:flex-end;text-align:right;padding-right:6px}
+.prof .axb{font-size:12px;color:var(--muted);text-align:center;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.cell{min-height:64px;border-radius:10px;background:var(--teal-faint);padding:6px;display:flex;flex-wrap:wrap;gap:4px;align-content:flex-start}
+.cell.blind{background:var(--copper-pale);outline:2px dashed var(--copper);outline-offset:-2px}
+.cell.cov{background:var(--teal-pale)}
+.cell.over{background:#eef0f7}
+.chip{font:600 12px var(--sans);color:#fff;background:var(--c);border-radius:14px;padding:3px 9px}
+.zlegend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;margin-top:10px;color:var(--muted)}
+.zlegend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:5px}
+.reading{margin-top:14px}
+.reading .z{border-left:5px solid var(--c);padding:8px 12px;margin:8px 0;background:#fff;border-radius:0 10px 10px 0}
+.reading .z b{display:block}
+.btn{display:inline-block;border:0;border-radius:30px;background:var(--teal-dark);color:#fff;font:600 15px var(--sans);padding:11px 20px;cursor:pointer;text-decoration:none}
+.btn.ghost{background:#fff;color:var(--teal-dark);border:1px solid var(--teal-dark)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.demo-flag{display:inline-block;font-size:12px;font-weight:600;background:var(--copper-pale);color:var(--copper);border-radius:20px;padding:3px 10px}
+/* brief page */
+.brief{border:2px solid var(--teal-dark);border-radius:14px;padding:24px;background:#fff}
+.brief h2{margin-bottom:2px}
+.brief .bmeta{font-size:13px;color:var(--muted);margin:0 0 14px}
+.brief table{width:100%;border-collapse:collapse}
+.brief td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
+.brief td:first-child{width:30%;font-weight:600;color:var(--teal-dark)}
+.privacy{font-size:13px;color:var(--muted);margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+@media (max-width:700px){h1{font-size:30px}.card{padding:18px}.row2{grid-template-columns:1fr}.prof{grid-template-columns:70px repeat(3,1fr)}.chip{font-size:11px;padding:2px 6px}table.dep td{display:block;border:0;padding:4px 0}table.dep tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}table.dep thead{display:none}}
+@media print{body{background:#fff}.wrap{padding:0}.no-print,.progress{display:none!important}.card{display:none}.card.print-keep{display:block;border:0;box-shadow:none;padding:0;margin:0}.brief{border:0;padding:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="no-print">
+    <div class="eyebrow">Reading Cities Fairly · Section 1 · Bonus Material 2</div>
+    <h1>Your City’s Mission</h1>
+    <p class="lede">Name the mission your city is carrying now, map the capacities it depends on and see where its evidence is thin. The result is page 1 of your City Evidence Brief.</p>
+    <div class="rolebar">
+      <span>I am working as someone who…</span>
+      <div class="seg" role="group" aria-label="Your role">
+        <button type="button" data-role="inside" aria-pressed="true">works inside a city</button>
+        <button type="button" data-role="outside" aria-pressed="false">studies or assesses cities</button>
+      </div>
+    </div>
+    <div class="actions"><button type="button" class="btn ghost" id="demo">Show me an example</button><span id="demoFlag"></span></div>
+  </div>
+
+  <div class="progress no-print" aria-live="polite"><div class="bar"><i id="pbar"></i></div><small id="ptext">0% complete</small></div>
+
+  <section class="card">
+    <span class="step-n">Step 1 · Name the mission</span>
+    <h2>Which mission is your city carrying now?</h2>
+    <p class="hintline" id="roleHint1"></p>
+    <label class="lab" for="city">City</label>
+    <input type="text" id="city" autocomplete="off" placeholder="The city you are using for this course">
+    <label class="lab" for="ch">Closest grand challenge from book one</label>
+    <select id="ch"></select>
+    <div class="row2">
+      <div><label class="lab" for="mission">The mission in one sentence</label>
+      <input type="text" id="mission" autocomplete="off" placeholder="e.g. Every child walks or cycles to school on clean air and safe streets"></div>
+      <div><label class="lab" for="year">By (year)</label>
+      <input type="number" id="year" min="2025" max="2100" inputmode="numeric" placeholder="2030"></div>
+    </div>
+    <div class="fb" id="missionFb"></div>
+  </section>
+
+  <section class="card">
+    <span class="step-n">Step 2 · Who owns it?</span>
+    <h2>Who is in charge of the whole mission?</h2>
+    <div class="choices" id="owner"></div>
+    <label class="lab" for="ownerName">Name the owner or owners (optional)</label>
+    <input type="text" id="ownerName" autocomplete="off" placeholder="e.g. Department of Mobility, with Education and Environment">
+    <div class="fb" id="ownerFb"></div>
+  </section>
+
+  <section class="card">
+    <span class="step-n">Step 3 · What does it depend on?</span>
+    <h2>How much does the mission need each pillar?</h2>
+    <p class="small">For each pillar, choose how much the mission depends on that capacity. Where you picked a challenge from book one, the suggestion from the Mission-to-Pillar Map is shown. Change it whenever your city’s mission is different.</p>
+    <table class="dep" id="depT"></table>
+  </section>
+
+  <section class="card">
+    <span class="step-n">Step 4 · What evidence do you have?</span>
+    <h2>How do you know the city has each capacity?</h2>
+    <p class="small">For each pillar, choose the best evidence you have that the capacity is there. For pillars the mission depends on critically, name the source.</p>
+    <table class="dep" id="evT"></table>
+  </section>
+
+  <section class="card">
+    <span class="step-n">Step 5 · Capacity profile</span>
+    <h2>Where is the mission exposed?</h2>
+    <p class="small">Each pillar sits where its dependency meets its evidence. The copper cells are blind spots: capacities the mission needs badly and you cannot yet show.</p>
+    <div class="prof" id="prof"></div>
+    <div class="zlegend"><span><i style="background:var(--copper-pale);outline:2px dashed var(--copper)"></i>Blind spot</span><span><i style="background:var(--teal-pale)"></i>Covered</span><span><i style="background:#eef0f7"></i>Over-watched</span></div>
+    <div class="reading" id="reading" aria-live="polite"></div>
+    <label class="lab" for="question">One question to take into your next meeting</label>
+    <textarea id="question" placeholder="Write it in your own words. A suggestion appears below once the profile has a blind spot."></textarea>
+    <p class="hintline" id="qSugg"></p>
+  </section>
+
+  <section class="card print-keep">
+    <div class="brief" id="brief"></div>
+    <div class="actions no-print">
+      <button type="button" class="btn" onclick="window.print()">Save page 1 as PDF</button>
+      <button type="button" class="btn ghost" id="resetBtn">Start again</button>
+    </div>
+  </section>
+
+  <p class="privacy no-print">Everything you type stays in this browser. Nothing is sent to anyone. Save the PDF to keep it. The example uses an invented city, Harbour City: it is invented for training, not real data.</p>
+</div>
+
+<script>
+(function(){
+const KEY='rcf_s1_bm2',ROLEKEY='rcf_role';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const read=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return {}}};
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let role='inside';try{role=localStorage.getItem(ROLEKEY)||'inside'}catch(e){}
+let S=read(KEY);S.dep=S.dep||{};S.ev=S.ev||{};S.src=S.src||{};
+// carry-overs
+const CHK={water:{home:'reg',sup:['int','hea']},env:{home:'reg',sup:['hea','int']},trans:{home:'con',sup:['int','reg','fou']},health:{home:'hea',sup:['fou','int']},edu:{home:'fou',sup:['inn','con']},pov:{home:'fou',sup:['hea','int']},safe:{home:'int',sup:['fou','hea']},innov:{home:'inn',sup:['fou','con','int']}};
+const m1=read('rcf_s1_bm1'),s0a=read('rcf_s0_bm1'),s0b=read('rcf_s0_bm2'),s2=read('rcf_s2_bm1');
+if(!S.init){S.city=S.city||s0b.city||s0a.city||s2.city||'';if(m1.pick){S.ch=m1.pick;if(CHK[m1.pick]){const c=CHK[m1.pick];['fou','inn','int','reg','con','hea'].forEach(p=>S.dep[p]=c.home===p?'crit':c.sup.includes(p)?'some':'hard')}}S.init=1}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}render()}
+
+const PIL={fou:{n:'Foundational',c:'var(--p1)',d:'people can take part: skills, access, trust'},inn:{n:'Innovator',c:'var(--p2)',d:'new knowledge turned into use'},int:{n:'Integrator',c:'var(--p3)',d:'institutions act as one'},reg:{n:'Regenerative',c:'var(--p4)',d:'restoring as well as consuming'},con:{n:'Connected',c:'var(--p5)',d:'links beyond the city'},hea:{n:'Healthy Society',c:'var(--p6)',d:'where results show in people’s lives'}};
+const PO=['fou','inn','int','reg','con','hea'];
+const CH={water:{n:'Water and sanitation',home:'reg',sup:['int','hea']},env:{n:'Environmental quality',home:'reg',sup:['hea','int']},trans:{n:'Public transport',home:'con',sup:['int','reg','fou']},health:{n:'Health',home:'hea',sup:['fou','int']},edu:{n:'Education',home:'fou',sup:['inn','con']},pov:{n:'Poverty',home:'fou',sup:['hea','int']},safe:{n:'Safety',home:'int',sup:['fou','hea']},innov:{n:'Innovation',home:'inn',sup:['fou','con','int']}};
+const DEP=[['crit','Critical'],['some','Some'],['hard','Hardly']];
+const EV=[['none','None'],['anec','Anecdote'],['some','Some data'],['solid','Solid data']];
+const OWN=[['one','One department'],['several','Several departments'],['partner','A partnership with others'],['nobody','Nobody clearly']];
+const DEPN={crit:'critical',some:'some',hard:'hardly'};
+
+function sugg(p){const c=CH[S.ch];if(!c)return null;return c.home===p?'crit':c.sup.includes(p)?'some':'hard'}
+
+function setRole(r){role=r;try{localStorage.setItem(ROLEKEY,r)}catch(e){}$$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===r));render()}
+$$('.rolebar .seg button').forEach(b=>b.onclick=()=>setRole(b.dataset.role));
+
+$('#ch').innerHTML='<option value="">Choose one…</option>'+Object.entries(CH).map(([k,c])=>`<option value="${k}">${c.n}</option>`).join('')+'<option value="other">None of these: my own mission</option>';
+$('#ch').onchange=e=>{S.ch=e.target.value;S.demo=false;
+  // fill suggestions for pillars the learner has not set yet
+  PO.forEach(p=>{if(!S.depTouched||!S.depTouched[p]){const s=sugg(p);if(s)S.dep[p]=s;else delete S.dep[p]}});save()};
+['city','mission','year','ownerName','question'].forEach(id=>$('#'+id).addEventListener('input',e=>{S[id]=e.target.value;S.demo=false;save()}));
+$('#owner').innerHTML=OWN.map(([k,t])=>`<button type="button" class="choice" data-o="${k}">${t}</button>`).join('');
+$$('#owner [data-o]').forEach(b=>b.onclick=()=>{S.owner=b.dataset.o;S.demo=false;save()});
+
+$('#depT').innerHTML='<thead><tr><th>Pillar</th><th>The mission depends on it</th></tr></thead><tbody>'+PO.map(p=>`<tr><td><span class="pname" style="--c:${PIL[p].c}">${PIL[p].n}<small>${PIL[p].d}</small></span></td><td><div class="mini" role="group" aria-label="${PIL[p].n}: dependency">${DEP.map(([k,t])=>`<button type="button" data-d="${p}" data-v="${k}">${t}</button>`).join('')}</div><span class="sugg" id="sg_${p}"></span><span class="diff" id="df_${p}"></span></td></tr>`).join('')+'</tbody>';
+$$('[data-d]').forEach(b=>b.onclick=()=>{S.dep[b.dataset.d]=b.dataset.v;S.depTouched=S.depTouched||{};S.depTouched[b.dataset.d]=1;S.demo=false;save()});
+$('#evT').innerHTML='<thead><tr><th>Pillar</th><th>Best evidence you have</th></tr></thead><tbody>'+PO.map(p=>`<tr><td><span class="pname" style="--c:${PIL[p].c}">${PIL[p].n}<small id="dl_${p}"></small></span></td><td><div class="mini" role="group" aria-label="${PIL[p].n}: evidence">${EV.map(([k,t])=>`<button type="button" data-e="${p}" data-v="${k}">${t}</button>`).join('')}</div><input type="text" class="srcin" data-s="${p}" placeholder="Source: e.g. the annual mobility survey, a council report, a conversation" aria-label="${PIL[p].n}: source"></td></tr>`).join('')+'</tbody>';
+$$('[data-e]').forEach(b=>b.onclick=()=>{S.ev[b.dataset.e]=b.dataset.v;S.demo=false;save()});
+$$('[data-s]').forEach(i=>i.addEventListener('input',e=>{S.src[i.dataset.s]=e.target.value;S.demo=false;save()}));
+
+$('#demo').onclick=()=>{S={init:1,demo:true,city:'Harbour City',ch:'env',mission:'Every child walks or cycles to school on clean air and safe streets',year:'2030',owner:'several',ownerName:'Mobility (school travel), Environment (air monitoring), Public Works (street design)',
+ dep:{fou:'crit',inn:'hard',int:'crit',reg:'crit',con:'hard',hea:'some'},depTouched:{fou:1,int:1},
+ ev:{fou:'anec',inn:'none',int:'none',reg:'solid',con:'some',hea:'some'},
+ src:{fou:'Head teachers say parents worry about traffic; no survey',int:'No joint plan or shared budget yet',reg:'City air monitoring network, published monthly, with readings near most schools'},question:''};save()};
+
+function zone(p){const d=S.dep[p],e=S.ev[p];if(!d||!e)return '';
+  if(d==='crit'&&(e==='none'||e==='anec'))return 'blind';if(d==='crit'&&e==='solid')return 'cov';if(d==='hard'&&(e==='solid'||e==='some'))return 'over';return ''}
+
+function ownerFb(){const o=S.owner;if(!o)return '';
+  const T={
+   one:{i:'One owner makes accountability clear. Check how the pillars the mission depends on outside that department get a say, or the owner will be judged on things it cannot change.',o:'A single owner makes the mission easy to evaluate and easy to misjudge: results that depend on other departments will be credited or blamed to one.'},
+   several:{i:'Several owners can mean shared commitment or nobody in charge. Name who calls them together and how often. If nobody does, Integrator is already a capacity this mission needs.',o:'With several owners, look for the mechanism that joins them: a shared budget, a joint plan, a single report. Its absence is a finding in itself.'},
+   partner:{i:'A partnership brings capacity the city lacks. Check who holds the budget and who reports results, so the mission does not fall between the partners.',o:'Partnership missions are hard to attribute. Decide early whether you evaluate the city, the partnership or the mission as a whole.'},
+   nobody:{i:'A mission nobody clearly owns has no one to notice when a capacity is missing. Naming an owner may be the first capacity it needs.',o:'An ownerless mission is a governance finding before it is a performance finding. Record it: it changes how every later result should be read.'}};
+  return T[o][role==='inside'?'i':'o']}
+
+function render(){
+  $$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===role));
+  $('#roleHint1').textContent=role==='inside'?'Use the mission your city has adopted, in its own words. If there are several, take the one you work closest to.':'Use a mission you study or evaluate. If your work covers several cities, take one city’s mission as the case.';
+  ['city','mission','year','ownerName','question'].forEach(id=>{if(document.activeElement.id!==id)$('#'+id).value=S[id]||''});
+  $('#ch').value=S.ch||'';
+  $('#demoFlag').innerHTML=S.demo?'<span class="demo-flag">Example: Harbour City is invented for training, not real data</span>':'';
+  // mission feedback
+  let mf='';const m=(S.mission||'').trim();
+  if(m){if(!S.year)mf='Add a year. A mission without a date cannot fall behind, which also means nobody can tell whether it is on track.';
+   else if(m.split(/\s+/).length<6)mf='Make it a full sentence that says who benefits and what changes for them. “Clean air” is a topic; “every child walks to school on clean air” is a mission.';
+   else mf=`Clear enough to test. ${role==='inside'?'Keep this wording: it is the sentence your colleagues will recognise.':'Keep the city’s own wording, even if you would phrase it differently. You evaluate their mission, not yours.'}`}
+  $('#missionFb').textContent=mf;
+  $$('#owner [data-o]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.o===S.owner));
+  $('#ownerFb').textContent=ownerFb();
+  // dependency
+  PO.forEach(p=>{
+    $$(`[data-d="${p}"]`).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.dep[p]));
+    const s=sugg(p);$('#sg_'+p).textContent=s?`Map suggests: ${DEPN[s]}`:'';
+    let df='';if(s&&S.dep[p]&&S.dep[p]!==s){
+      if(s==='crit')df='You rate the home pillar lower than the map. Check: is this mission really about something else?';
+      else if(S.dep[p]==='crit')df=`You rate ${PIL[p].n} as critical. That is often right for a real mission: the map shows typical links, your city may lean harder here.`;
+      else if(s==='hard')df='Your mission leans on a pillar the map does not link to this challenge. Keep it if you can say why.';
+      else df='You rate this lower than the map. Fine if your city already has this capacity in place.'}
+    $('#df_'+p).textContent=df;
+    // evidence
+    $$(`[data-e="${p}"]`).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.ev[p]));
+    $('#dl_'+p).textContent=S.dep[p]?'Dependency: '+DEPN[S.dep[p]]:'Dependency not set';
+    const si=document.querySelector(`[data-s="${p}"]`);si.style.display=S.dep[p]==='crit'?'block':'none';if(document.activeElement!==si)si.value=S.src[p]||'';
+  });
+  // profile grid: rows evidence (solid at top), cols dependency hard->crit
+  const rows=['solid','some','anec','none'],cols=['hard','some','crit'];
+  let g='<div></div>'+cols.map(c=>`<div class="axb">${DEP.find(d=>d[0]===c)[1]}</div>`).join('');
+  rows.forEach(r=>{g+=`<div class="ax">${EV.find(e=>e[0]===r)[1]}</div>`;cols.forEach(c=>{
+    const cls=c==='crit'&&(r==='none'||r==='anec')?'blind':c==='crit'&&r==='solid'?'cov':c==='hard'&&(r==='solid'||r==='some')?'over':'';
+    g+=`<div class="cell ${cls}">${PO.filter(p=>S.dep[p]===c&&S.ev[p]===r).map(p=>`<span class="chip" style="--c:${PIL[p].c}">${PIL[p].n}</span>`).join('')}</div>`})});
+  $('#prof').innerHTML=g+'<div></div><div class="axb" style="grid-column:2/5;text-transform:none;letter-spacing:0;font-weight:400">How much the mission depends on it →</div>';
+  const blind=PO.filter(p=>zone(p)==='blind'),cov=PO.filter(p=>zone(p)==='cov'),over=PO.filter(p=>zone(p)==='over');
+  const names=a=>a.map(p=>PIL[p].n).join(', ');
+  const done=PO.every(p=>S.dep[p]&&S.ev[p]);
+  let rd='';
+  if(!done)rd='<p class="small muted">Set a dependency and an evidence level for all six pillars to see the reading.</p>';
+  else{
+    if(blind.length)rd+=`<div class="z" style="--c:var(--copper)"><b>Blind spots: ${names(blind)}</b>${role==='inside'?'Before the next progress report, ask who can show that the city has this capacity. If nobody can, the report should say so: the mission may be waiting for it.':'Your evaluation design must add evidence here. Without it, a delay will be blamed on the plan when it may be a missing capacity.'}</div>`;
+    else rd+=`<div class="z" style="--c:var(--teal)"><b>No blind spots</b>${role==='inside'?'Every critical capacity has some evidence behind it. Check that the evidence is recent and describes the territory the mission covers.':'Each critical capacity has evidence. Test whether it describes the same territory and period as the mission’s targets.'}</div>`;
+    if(cov.length)rd+=`<div class="z" style="--c:var(--teal-mid)"><b>Covered: ${names(cov)}</b>${role==='inside'?'These are your strongest ground. Use them to show what the mission already stands on.':'These can carry findings. Say which source each rests on.'}</div>`;
+    if(over.length)rd+=`<div class="z" style="--c:#6b74a8"><b>Over-watched: ${names(over)}</b>${role==='inside'?'You measure these well although the mission barely depends on them. Ask whether some of that effort could move to a blind spot.':'Well measured and weakly relevant: be careful not to let the easy data drive the evaluation.'}</div>`;
+    const crit=PO.filter(p=>S.dep[p]==='crit');
+    if(crit.includes('fou')||crit.includes('int'))rd+=`<p class="small">You marked ${['fou','int'].filter(p=>crit.includes(p)).map(p=>PIL[p].n).join(' and ')} as critical. These two support almost every mission in book one and they rarely own one.</p>`;
+    else rd+='<p class="small">Neither Foundational nor Integrator is critical in your map. That is unusual: check again whether the mission needs residents to take part and departments to act together.</p>';
+  }
+  $('#reading').innerHTML=rd;
+  $('#qSugg').textContent=blind.length?`Suggestion: “What would show us that the city has the ${PIL[blind[0]].n.toLowerCase()} capacity this mission needs, and who could tell us by the next progress report?”`:'';
+  // brief
+  const city=S.city||'My city';
+  const ownT=S.owner?OWN.find(o=>o[0]===S.owner)[1]+(S.ownerName?': '+esc(S.ownerName):''):'–';
+  const depT=PO.filter(p=>S.dep[p]).sort((a,b)=>['crit','some','hard'].indexOf(S.dep[a])-['crit','some','hard'].indexOf(S.dep[b])).map(p=>`${PIL[p].n} (${DEPN[S.dep[p]]})`).join(' · ')||'–';
+  const evT=PO.filter(p=>S.dep[p]==='crit').map(p=>`${PIL[p].n}: ${S.ev[p]?EV.find(e=>e[0]===S.ev[p])[1].toLowerCase():'not set'}${S.src[p]?' ('+esc(S.src[p])+')':''}`).join('<br>')||'–';
+  $('#brief').innerHTML=`<div class="eyebrow">City Evidence Brief · page 1</div><h2>1. Our mission and the capacities it needs</h2>
+   <p class="bmeta">${esc(city)} · ${role==='inside'?'written from inside the city':'written by an outside reader'}${S.demo?' · <strong>Example: invented for training, not real data</strong>':''}</p>
+   <table>
+   <tr><td>Mission</td><td>${S.mission?esc(S.mission)+(S.year?' (by '+esc(S.year)+')':''):'–'}${S.ch&&CH[S.ch]?'<br><span class="small muted">Grand challenge: '+CH[S.ch].n+'</span>':''}</td></tr>
+   <tr><td>Who owns it</td><td>${ownT}</td></tr>
+   <tr><td>Depends on</td><td>${depT}</td></tr>
+   <tr><td>Evidence for the critical capacities</td><td>${evT}</td></tr>
+   <tr><td>Blind spots</td><td>${done?(blind.length?names(blind):'None found'):'–'}</td></tr>
+   <tr><td>My question for the next meeting</td><td>${S.question?esc(S.question):'–'}</td></tr>
+   </table>`;
+  // progress
+  const items=[!!(S.city||'').trim(),(S.mission||'').trim().length>15,!!S.year,!!S.owner,...PO.map(p=>!!S.dep[p]),...PO.map(p=>!!S.ev[p]),(S.question||'').trim().length>20];
+  const pct=Math.round(items.filter(Boolean).length/items.length*100);
+  $('#pbar').style.width=pct+'%';$('#ptext').textContent=pct+'% complete'+(pct>=75?' · page 1 of your brief is ready to save':'');
+}
+$('#resetBtn').onclick=()=>{if(confirm('Clear your answers on this page?')){S={init:1,dep:{},ev:{},src:{}};save()}};
+setRole(role);
+})();
+</script>
+</body>
+</html>

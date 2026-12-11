@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 1 · Mission-to-Pillar Map · Reading Cities Fairly</title>
+<style>
+:root{
+  --teal-dark:#085041;--teal-mid:#0F6E56;--teal:#1D9E75;--teal-pale:#E1F5EE;--teal-faint:#F0FAF6;
+  --p1:#185FA5;--p2:#534AB7;--p3:#3B6D11;--p4:#D85A30;--p5:#BA7517;--p6:#993556;
+  --ink:#1c2b27;--muted:#5b6b66;--line:#d6e4de;--paper:#fff;
+  --serif:Georgia,"Times New Roman",serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--teal-faint);color:var(--ink);font:16px/1.6 var(--sans)}
+.wrap{max-width:960px;margin:0 auto;padding:28px 20px 60px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-mid);font-weight:600}
+h1{font:400 38px/1.15 var(--serif);color:var(--teal-dark);margin:6px 0 8px}
+h2{font:400 26px/1.25 var(--serif);color:var(--teal-dark);margin:0 0 6px}
+h3{font:600 17px/1.35 var(--sans);margin:0 0 4px}
+.lede{font-size:18px;max-width:720px;margin:0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px;margin:22px 0;box-shadow:0 1px 2px rgba(8,80,65,.05)}
+.muted{color:var(--muted)}.small{font-size:14px}
+.rolebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 0}
+.rolebar span{font-size:14px;color:var(--muted)}
+.seg{display:inline-flex;background:var(--teal-pale);border-radius:30px;padding:4px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;font:600 14px var(--sans);color:var(--teal-dark);padding:8px 16px;border-radius:24px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--teal-dark);color:#fff}
+button:focus-visible,select:focus-visible{outline:3px solid var(--p5);outline-offset:2px}
+.viewbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;margin-bottom:14px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.tiles.six{grid-template-columns:repeat(3,1fr)}
+.tile{border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px 12px 10px;text-align:left;cursor:pointer;font:600 15px/1.3 var(--sans);color:var(--ink);border-top:5px solid var(--c,var(--teal))}
+.tile small{display:block;font-weight:400;font-size:12px;color:var(--muted);margin-top:3px}
+.tile[aria-pressed="true"]{background:var(--teal-pale);border-color:var(--c,var(--teal))}
+.tile:hover{background:var(--teal-faint)}
+.mapwrap{margin:18px 0 0}
+svg.net{width:100%;height:auto;display:block}
+svg.net text{font-family:var(--sans)}
+.detail{margin-top:18px;border-top:1px solid var(--line);padding-top:18px}
+.detail h3.big{font:400 24px/1.25 var(--serif);color:var(--teal-dark);margin:0 0 4px}
+.chap{font-size:13px;color:var(--muted);margin:0 0 12px}
+.dep{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px dashed var(--line)}
+.dep:first-of-type{border-top:0}
+.pill{flex:none;display:inline-block;min-width:140px;font:600 13px var(--sans);color:#fff;background:var(--c);border-radius:20px;padding:4px 12px;text-align:center}
+.pill.home{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--c)}
+.dep p{margin:0;font-size:15px}
+.dep em{font-style:normal;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);display:block}
+.ask{background:var(--teal-pale);border-radius:12px;padding:14px 16px;margin:14px 0 0}
+.ask b{display:block;font:400 19px/1.35 var(--serif);color:var(--teal-dark)}
+.hints{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.hint{border-radius:10px;padding:9px 12px;font-size:14px;background:var(--teal-faint);border:1px solid transparent;opacity:.6;transition:opacity .2s}
+.hint.on{opacity:1;border-color:var(--teal);background:#fff}
+.hint strong{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--teal-mid)}
+.bars{margin-top:8px}
+.brow{display:grid;grid-template-columns:150px 1fr 40px;gap:10px;align-items:center;margin:6px 0;font-size:14px}
+.btrack{height:14px;background:var(--teal-faint);border-radius:8px;overflow:hidden;display:flex}
+.btrack i{display:block;height:100%}
+.brow b{text-align:right}
+.legend{font-size:13px;color:var(--muted);display:flex;gap:16px;flex-wrap:wrap;margin-top:6px}
+.legend span::before{content:"";display:inline-block;width:22px;height:0;border-top:4px solid var(--teal-dark);vertical-align:middle;margin-right:6px}
+.legend span.thin::before{border-top:2px dashed var(--teal-dark)}
+.picker{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+select{font:16px var(--sans);padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);max-width:100%}
+.fb{background:var(--teal-pale);border-radius:12px;padding:14px 16px;margin-top:12px;font-size:15px}
+.fb:empty{display:none}
+.note{font-size:13px;color:var(--muted);margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+.badge{display:inline-block;font-size:12px;font-weight:600;color:var(--teal-dark);background:var(--teal-pale);border-radius:20px;padding:2px 10px;margin-left:6px}
+@media (max-width:760px){h1{font-size:30px}.tiles{grid-template-columns:repeat(2,1fr)}.tiles.six{grid-template-columns:repeat(2,1fr)}.hints{grid-template-columns:1fr}.card{padding:18px}.pill{min-width:0}.dep{flex-direction:column;gap:4px}.brow{grid-template-columns:110px 1fr 30px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">Reading Cities Fairly · Section 1 · Bonus Material 1</div>
+  <h1>Mission-to-Pillar Map</h1>
+  <p class="lede">Every grand challenge in <em>The Future of Cities</em> comes back in this course as a capacity. Trace each one in both directions: which pillars a mission needs, and which missions lean on each pillar.</p>
+  <div class="rolebar">
+    <span>Show me the reading for someone who…</span>
+    <div class="seg" role="group" aria-label="Your role">
+      <button type="button" data-role="inside" aria-pressed="true">works inside a city</button>
+      <button type="button" data-role="outside" aria-pressed="false">studies or assesses cities</button>
+    </div>
+  </div>
+
+  <section class="card">
+    <div class="viewbar">
+      <h2 id="viewTitle">From challenge to pillars</h2>
+      <div class="seg" role="group" aria-label="Choose a view">
+        <button type="button" data-view="c" aria-pressed="true">From a challenge</button>
+        <button type="button" data-view="p" aria-pressed="false">From a pillar</button>
+      </div>
+    </div>
+    <p class="small muted" id="viewHelp"></p>
+    <div class="tiles" id="tiles"></div>
+    <div class="mapwrap"><svg class="net" id="net" viewBox="0 0 900 430" role="img" aria-label="Lines from the eight grand challenges to the six pillars"></svg>
+      <div class="legend"><span>home pillar</span><span class="thin">also depends on</span></div>
+    </div>
+    <div class="detail" id="detail" aria-live="polite"></div>
+  </section>
+
+  <section class="card">
+    <h2>How often each pillar is needed</h2>
+    <p class="small">Count every mission that leans on a pillar, as its home or as support. The dark part of each bar is where the pillar is home; the light part is where it supports another mission.</p>
+    <div class="bars" id="bars"></div>
+    <div class="fb" id="barsRead"></div>
+  </section>
+
+  <section class="card">
+    <h2>Your city’s mission</h2>
+    <p class="small">Which of the eight challenges is closest to the mission your city is carrying now (or the mission you study)? Your choice is passed to the next tool, <strong>Your City’s Mission</strong>, where you write it in your own words.</p>
+    <div class="picker">
+      <label for="pick" class="small"><strong>Closest challenge</strong></label>
+      <select id="pick"><option value="">Choose one…</option></select>
+    </div>
+    <div class="fb" id="pickFb"></div>
+  </section>
+
+  <p class="note">This map is a teaching frame built from the chapters of <em>The Future of Cities</em> (2025). Chapter numbers refer to that book. The links show which capacities a mission usually needs. They are not results of the City Intelligence Index and they say nothing about any real city. Everything you choose stays in this browser.</p>
+</div>
+
+<script>
+(function(){
+const KEY='rcf_s1_bm1',ROLEKEY='rcf_role';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let role='inside';try{role=localStorage.getItem(ROLEKEY)||'inside'}catch(e){}
+let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+S.view=S.view||'c';S.sel=S.sel||'water';S.psel=S.psel||'int';
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}render()}
+
+const PIL={
+ fou:{n:'Foundational',c:'var(--p1)',hex:'#185FA5',gives:'people who can take part: skills, access and trust in institutions'},
+ inn:{n:'Innovator',c:'var(--p2)',hex:'#534AB7',gives:'new knowledge turned into something the city can use'},
+ int:{n:'Integrator',c:'var(--p3)',hex:'#3B6D11',gives:'institutions that act as one: departments, levels of government and partners'},
+ reg:{n:'Regenerative',c:'var(--p4)',hex:'#D85A30',gives:'a city that restores as well as consumes: air, water, energy, resilience'},
+ con:{n:'Connected',c:'var(--p5)',hex:'#BA7517',gives:'links to people, ideas and places beyond the city'},
+ hea:{n:'Healthy Society',c:'var(--p6)',hex:'#993556',gives:'the place where results show in people’s lives'}
+};
+const PORDER=['fou','inn','int','reg','con','hea'];
+const CH=[
+ {id:'water',n:'Water and sanitation',ch:'08',home:'reg',sup:{int:'Utilities, planning and neighbouring municipalities manage one water system together. No single department owns it.',hea:'Clean water is a health result. If it slips, it shows here first.'},
+  why:'Water is the clearest case of a resource the city must restore as well as use.',
+  q:'Who in your city would notice first if water quality slipped, and would they tell anyone?',
+  i:'Find out which body owns water quality and how often it reports to the council. If the answer is “once a year”, the mission depends on a capacity nobody watches.',
+  o:'Check whether your water measures describe the city or the whole catchment. Many water outcomes are set upstream, outside the city’s reach.'},
+ {id:'env',n:'Environmental quality',ch:'09',home:'reg',sup:{hea:'Polluted air and noise show up in asthma, heart disease and sleep.',int:'Enforcement, transport and planning must act together. One department alone cannot clean the air.'},
+  why:'The environment is the city’s shared ground. Its quality is restored or lost every day.',
+  q:'Which department is responsible for the air near schools and does it have the data?',
+  i:'List the three departments whose decisions change the air near schools. If they never meet, the mission depends on a coordination that does not exist yet.',
+  o:'Pair every environmental measure with a health outcome. A mission judged on emissions alone misses who breathes the air.'},
+ {id:'trans',n:'Public transport',ch:'10',home:'con',sup:{int:'Transport, housing and land use must be planned together, or new lines serve empty places.',reg:'Transport is a large share of a city’s emissions.',fou:'A tram line is an education and jobs policy for the people it reaches.'},
+  why:'Transport links people to the city and the city to its wider area.',
+  q:'Which neighbourhoods are furthest, in travel time, from the city’s main jobs?',
+  i:'Ask for travel times, not kilometres of track. The mission is about access, so measure who gets where in under 45 minutes.',
+  o:'Compare access by income group, not only network size. Two cities with the same network can serve very different people.'},
+ {id:'health',n:'Health',ch:'12',home:'hea',sup:{fou:'People who cannot read the letter from the hospital, or do not trust it, will not use the care that exists.',int:'Health is made in housing, transport and schools as much as in clinics.'},
+  why:'Health is where every other capacity finally shows.',
+  q:'Which group in your city uses care least, compared with its need?',
+  i:'The health department cannot deliver this mission alone. Name the two departments outside health whose decisions change life expectancy most.',
+  o:'Treat health outcomes as the accountability layer: read them alongside Foundational and Integrator evidence before attributing a change to health policy.'},
+ {id:'edu',n:'Education',ch:'13',home:'fou',sup:{inn:'Skills feed the knowledge economy and keep new firms in the city.',con:'Students and staff from elsewhere bring ideas and links.'},
+  why:'Education is the ground floor of taking part in city life.',
+  q:'Where does your city lose young people between school and work?',
+  i:'Follow one year group from school to work. Where they drop out of sight is where the mission needs a capacity nobody owns.',
+  o:'Separate attainment from transition. A city can have good schools and still lose its young people at the step into work.'},
+ {id:'pov',n:'Poverty',ch:'14',home:'fou',sup:{hea:'Poverty shortens lives. Its results show in health years later.',int:'A family in difficulty meets many services. The mission fails if each acts alone.'},
+  why:'Poverty decides who can take part in the city at all.',
+  q:'How many offices does a struggling family have to visit to get help?',
+  i:'Map the journey of one household through your services. Every extra office is a sign that Integrator capacity is missing.',
+  o:'Look beyond income measures. A poverty mission is also judged by trust, access to services and health, which sit in other pillars.'},
+ {id:'safe',n:'Safety',ch:'15',home:'int',sup:{fou:'People report problems to institutions they trust. Without trust, safety data goes quiet.',hea:'Feeling safe is part of wellbeing and of mental health.'},
+  why:'Safety depends on police, services, planners and residents acting together.',
+  q:'Do residents report problems to the city, or have they stopped?',
+  i:'A fall in reported incidents can mean fewer problems or less trust. Before celebrating, ask which one it is.',
+  o:'Combine recorded crime with surveys of feeling safe. Recorded figures depend on who reports, which is a Foundational question.'},
+ {id:'innov',n:'Innovation',ch:'16',home:'inn',sup:{fou:'Skills decide whether new ideas can be used.',con:'Openness to talent and ideas from elsewhere.',int:'Public procurement and rules that let new ideas in.'},
+  why:'Innovation is the city’s capacity to make and use new knowledge.',
+  q:'What happened to the last good idea that came from outside the city hall?',
+  i:'Trace one idea from a pilot to a service. Where it stopped tells you which capacity the innovation mission lacks.',
+  o:'Read innovation outputs with their translation: patents and research funding say little until something changes in the city.'}
+];
+const P_INSIGHT={
+ fou:'Foundational is the floor. Many missions fail quietly here, because people who lack skills, access or trust do not use what the city builds.',
+ inn:'Innovator is home to few missions but it decides whether a city can try something new when the old plan stops working.',
+ int:'Integrator supports more missions than any other pillar. Missions are owned by one department, while their success depends on many.',
+ reg:'Regenerative is home to the environmental missions and supports transport. It is where a city restores what it uses.',
+ con:'Connected supports missions that need people, ideas or links from outside the city: transport, education and innovation.',
+ hea:'Healthy Society is where results show. Many missions end here, years later, which is why it is often the last place a failure becomes visible.'
+};
+const PROLE={
+ fou:{i:'Ask whether your regular reporting includes any measure of who takes part and who trusts the city. If not, your missions rest on a floor nobody checks.',o:'Include participation and trust measures in every mission evaluation, not only in education or poverty studies.'},
+ inn:{i:'Ask how a good idea from a pilot becomes a city service, and who decides.',o:'Separate knowledge production from its use in the city. The second is the capacity a mission needs.'},
+ int:{i:'Pick your city’s biggest mission. Count the departments it depends on and how often they plan together.',o:'Treat coordination as a variable, not as background. Many “failed” missions are coordination failures.'},
+ reg:{i:'Check whether climate and environment appear in missions owned by other departments, such as transport and housing.',o:'Separate what a city faces (heat, floods) from what it does about them. Only the second is capacity.'},
+ con:{i:'Ask where your city learns from other cities, and whether that learning reaches the people who run the mission.',o:'Network membership is not the same as learning. Look for evidence that something travelled.'},
+ hea:{i:'Expect health results to arrive late. Report what is moving in the capacities underneath while you wait.',o:'Use health outcomes to hold the other pillars to account, not to judge health policy alone.'}
+};
+
+function links(){const L=[];CH.forEach(c=>{L.push({c:c.id,p:c.home,home:true});Object.keys(c.sup).forEach(p=>L.push({c:c.id,p,home:false}))});return L}
+const LINKS=links();
+const count=p=>LINKS.filter(l=>l.p===p).length,homeCount=p=>LINKS.filter(l=>l.p===p&&l.home).length;
+
+function setRole(r){role=r;try{localStorage.setItem(ROLEKEY,r)}catch(e){}$$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===r));render()}
+$$('.rolebar .seg button').forEach(b=>b.onclick=()=>setRole(b.dataset.role));
+$$('[data-view]').forEach(b=>b.onclick=()=>{S.view=b.dataset.view;save()});
+
+// picker
+$('#pick').innerHTML+=CH.map(c=>`<option value="${c.id}">${c.n}</option>`).join('')+'<option value="other">None of these: my city’s mission is different</option>';
+$('#pick').onchange=e=>{S.pick=e.target.value;save()};
+
+function drawNet(){
+  const W=900,H=430,lx=200,rx=700,cy=i=>32+i*52,py=i=>45+i*68;
+  const ci=Object.fromEntries(CH.map((c,i)=>[c.id,i])),pi=Object.fromEntries(PORDER.map((p,i)=>[p,i]));
+  let h='';
+  LINKS.forEach(l=>{
+    const active=S.view==='c'?l.c===S.sel:l.p===S.psel;
+    const x1=lx,y1=cy(ci[l.c]),x2=rx,y2=py(pi[l.p]);
+    const col=PIL[l.p].hex;
+    h+=`<path d="M${x1} ${y1} C ${x1+200} ${y1}, ${x2-200} ${y2}, ${x2} ${y2}" fill="none" stroke="${active?col:'#c9d7d2'}" stroke-width="${l.home?(active?5:3):(active?2.5:1.2)}" ${l.home?'':'stroke-dasharray="6 5"'} opacity="${active?1:.55}"/>`});
+  CH.forEach((c,i)=>{const on=S.view==='c'&&c.id===S.sel;
+    h+=`<g style="cursor:pointer" data-c="${c.id}"><rect x="10" y="${cy(i)-18}" width="${lx-10}" height="36" rx="18" fill="${on?'#085041':'#fff'}" stroke="#d6e4de"/><text x="${(lx+10)/2}" y="${cy(i)+5}" text-anchor="middle" font-size="14" font-weight="600" fill="${on?'#fff':'#1c2b27'}">${c.n}</text></g>`});
+  PORDER.forEach((p,i)=>{const on=S.view==='p'&&p===S.psel;
+    h+=`<g style="cursor:pointer" data-p="${p}"><rect x="${rx}" y="${py(i)-20}" width="190" height="40" rx="20" fill="${on?PIL[p].hex:'#fff'}" stroke="${PIL[p].hex}" stroke-width="2"/><text x="${rx+95}" y="${py(i)+5}" text-anchor="middle" font-size="14" font-weight="600" fill="${on?'#fff':PIL[p].hex}">${PIL[p].n} · ${count(p)}</text></g>`});
+  $('#net').innerHTML=h;
+  $$('#net [data-c]').forEach(g=>g.onclick=()=>{S.view='c';S.sel=g.dataset.c;save()});
+  $$('#net [data-p]').forEach(g=>g.onclick=()=>{S.view='p';S.psel=g.dataset.p;save()});
+}
+
+function hints(i,o){return `<div class="hints"><div class="hint ${role==='inside'?'on':''}"><strong>If you work inside a city</strong>${i}</div><div class="hint ${role==='outside'?'on':''}"><strong>If you study or assess cities</strong>${o}</div></div>`}
+
+function render(){
+  $$('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===S.view));
+  $$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===role));
+  if(S.view==='c'){
+    $('#viewTitle').textContent='From challenge to pillars';
+    $('#viewHelp').textContent='Choose a grand challenge from book one. The map shows its home pillar and the pillars it also depends on.';
+    $('#tiles').className='tiles';
+    $('#tiles').innerHTML=CH.map(c=>`<button type="button" class="tile" style="--c:${PIL[c.home].c}" data-t="${c.id}" aria-pressed="${c.id===S.sel}">${c.n}<small>Chapter ${c.ch} · ${PIL[c.home].n}</small></button>`).join('');
+    $$('#tiles [data-t]').forEach(b=>b.onclick=()=>{S.sel=b.dataset.t;save()});
+    const c=CH.find(x=>x.id===S.sel);const n=1+Object.keys(c.sup).length;
+    $('#detail').innerHTML=`<h3 class="big">${c.n}</h3><p class="chap"><em>The Future of Cities</em>, chapter ${c.ch} · this mission leans on ${n} of the six pillars</p>
+     <div class="dep"><span class="pill home" style="--c:${PIL[c.home].c}">${PIL[c.home].n}</span><p><em>Home pillar</em>${c.why}</p></div>
+     ${Object.entries(c.sup).map(([p,t])=>`<div class="dep"><span class="pill" style="--c:${PIL[p].c}">${PIL[p].n}</span><p><em>Also depends on</em>${t}</p></div>`).join('')}
+     <div class="ask"><span class="small muted">One question for your own city</span><b>${c.q}</b></div>${hints(c.i,c.o)}`;
+  }else{
+    $('#viewTitle').textContent='From pillar to challenges';
+    $('#viewHelp').textContent='Choose a pillar. The map shows every mission from book one that leans on it, as home or as support.';
+    $('#tiles').className='tiles six';
+    $('#tiles').innerHTML=PORDER.map(p=>`<button type="button" class="tile" style="--c:${PIL[p].c}" data-t="${p}" aria-pressed="${p===S.psel}">${PIL[p].n}<small>needed by ${count(p)} of 8 missions</small></button>`).join('');
+    $$('#tiles [data-t]').forEach(b=>b.onclick=()=>{S.psel=b.dataset.t;save()});
+    const p=S.psel,home=CH.filter(c=>c.home===p),sup=CH.filter(c=>c.sup[p]);
+    $('#detail').innerHTML=`<h3 class="big">${PIL[p].n}<span class="badge">${count(p)} of 8 missions</span></h3><p class="chap">What it gives a mission: ${PIL[p].gives}.</p>
+     ${home.length?`<div class="dep"><span class="pill home" style="--c:${PIL[p].c}">Home to</span><p>${home.map(c=>`<strong>${c.n}</strong> (ch. ${c.ch})`).join(', ')}</p></div>`:''}
+     ${sup.length?sup.map(c=>`<div class="dep"><span class="pill" style="--c:${PIL[c.home].c}">${c.n}</span><p><em>Supports this mission</em>${c.sup[p]}</p></div>`).join(''):'<p class="small muted">It is not a supporting pillar for any other mission in this map.</p>'}
+     <div class="ask"><span class="small muted">What this shows</span><b>${P_INSIGHT[p]}</b></div>${hints(PROLE[p].i,PROLE[p].o)}`;
+  }
+  drawNet();
+  // bars
+  const max=Math.max(...PORDER.map(count));
+  $('#bars').innerHTML=PORDER.slice().sort((a,b)=>count(b)-count(a)).map(p=>{const h=homeCount(p),s=count(p)-h;
+    return `<div class="brow"><span>${PIL[p].n}</span><div class="btrack" title="${h} as home, ${s} as support"><i style="width:${h/8*100}%;background:${PIL[p].hex}"></i><i style="width:${s/8*100}%;background:${PIL[p].hex};opacity:.35"></i></div><b>${count(p)}</b></div>`}).join('');
+  $('#barsRead').innerHTML=`<strong>Integrator</strong> and <strong>Foundational</strong> are needed by more missions than any other pillar, yet they are home to only three of the eight. They rarely make headlines and almost every mission depends on them. ${role==='inside'?'When a mission stalls, look at these two before you rewrite the plan.':'When you evaluate a mission, measure these two even if the mission does not name them.'}`;
+  // picker
+  $('#pick').value=S.pick||'';
+  if(S.pick&&S.pick!=='other'){const c=CH.find(x=>x.id===S.pick);
+    $('#pickFb').innerHTML=`Your mission is closest to <strong>${c.n}</strong>. Its home is ${PIL[c.home].n} and it also leans on ${Object.keys(c.sup).map(p=>PIL[p].n).join(' and ')}. The next tool starts from these suggestions; you can change them.`}
+  else if(S.pick==='other')$('#pickFb').innerHTML='Good: real missions rarely fit one chapter. In the next tool you write your mission in your own words and choose its pillars yourself.';
+  else $('#pickFb').innerHTML='';
+}
+setRole(role);
+})();
+</script>
+</body>
+</html>

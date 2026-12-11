@@ -159,6 +159,8 @@ const bm1=read('rcf_s2_bm1'),bm2=read('rcf_s2_bm2'),s0a=read('rcf_s0_bm1'),s0b=r
 const TNAME={council:'the council area',metro:'the metro area',wider:'the NUTS 2 area',mixed:'a mix of territories'};
 if(!S.c0Init){const w=[s0b.w1,s0b.w2,s0b.w3].filter(Boolean);const cs=(s0b.cities||[]).map(c=>c&&c.name).filter(Boolean);
   if(w.length||cs.length){S.c0=(w.length?'Strengths: '+w.join(', ')+'. ':'')+(cs.length?'Compared with: '+cs.join(', ')+'.':'')}S.c0Init=1}
+const s1=read('rcf_s1_bm2');
+if(!S.c1Init){if(s1.mission&&!S.c1)S.c1='Mission: '+s1.mission+(s1.year?' (by '+s1.year+')':'')+'.';S.c1Init=1}
 
 function setRole(r){role=r;try{localStorage.setItem(ROLEKEY,r)}catch(e){}$$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===r));render()}
 $$('.rolebar .seg button').forEach(b=>b.onclick=()=>setRole(b.dataset.role));
@@ -196,6 +198,7 @@ function render(){
   // carry hints
   $('#carry0').innerHTML=bm1.terr?`From <b>Find Your City’s Metro Area</b>: you said your numbers mostly describe ${TNAME[bm1.terr]}.`:'';
   $('#carry1').innerHTML=bm1.pc&&bm1.pm&&+bm1.pm>=+bm1.pc?`From <b>Find Your City’s Metro Area</b>: ${Math.round((bm1.pm-bm1.pc)/bm1.pm*100)}% of your metro area’s people live outside the council boundary.`:'';
+  $('#carry4').innerHTML=s1.mission?`From <b>Your City’s Mission</b>: “${String(s1.mission).replace(/[<>&]/g,'')}”${s1.year?' (by '+String(s1.year).replace(/[<>&]/g,'')+')':''}.`:'';
   $('#carry2').innerHTML=bm2.instinct?`From the <b>Evidence Label Sorter</b>: “${bm2.instinct}”`:'';
   const city=bm1.city||s0a.city;$('#pTitle').textContent=(city?city+': ':'')+'which territory and how sure?';
   // progress
@@ -203,7 +206,7 @@ function render(){
   const pct=Math.round(items.filter(Boolean).length/items.length*100);
   $('#pbar').style.width=pct+'%';$('#ptext').textContent=pct+'% complete';$('#ready').classList.toggle('on',pct>=75);
 }
-$('#resetBtn').onclick=()=>{if(confirm('Clear your answers on this page?')){S={p:{},g:{},cl:{},c0Init:1};save()}};
+$('#resetBtn').onclick=()=>{if(confirm('Clear your answers on this page?')){S={p:{},g:{},cl:{},c0Init:1,c1Init:1};save()}};
 setRole(role);
 })();
 </script>

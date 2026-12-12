@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 6 · Pillar Lens: Regenerative · Reading Cities Fairly</title>
+<style>
+:root{
+  --teal-dark:#085041;--teal-mid:#0F6E56;--teal:#1D9E75;--teal-pale:#E1F5EE;--teal-faint:#F0FAF6;
+  --p1:#185FA5;--p2:#534AB7;--p3:#3B6D11;--p4:#D85A30;--p5:#BA7517;--p6:#993556;--copper:#B5653A;
+  --ink:#1c2b27;--muted:#5b6b66;--line:#d6e4de;--paper:#fff;
+  --pc:#185FA5;--pc-pale:#E6EFF8;
+  --serif:Georgia,"Times New Roman",serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--teal-faint);color:var(--ink);font:16px/1.6 var(--sans)}
+.wrap{max-width:880px;margin:0 auto;padding:28px 20px 60px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-mid);font-weight:600}
+h1{font:400 38px/1.15 var(--serif);color:var(--teal-dark);margin:6px 0 8px}
+h1 .pq{display:block;font-size:22px;color:var(--pc);margin-top:6px}
+h2{font:400 26px/1.25 var(--serif);color:var(--teal-dark);margin:0 0 8px}
+h3{font:600 17px/1.35 var(--sans);margin:0 0 4px}
+.lede{font-size:18px;max-width:720px;margin:0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px;margin:22px 0;box-shadow:0 1px 2px rgba(8,80,65,.05)}
+.muted{color:var(--muted)}.small{font-size:14px}
+.rolebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 0}
+.rolebar span{font-size:14px;color:var(--muted)}
+.seg{display:inline-flex;background:var(--teal-pale);border-radius:30px;padding:4px}
+.seg button{border:0;background:transparent;font:600 14px var(--sans);color:var(--teal-dark);padding:8px 16px;border-radius:24px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--teal-dark);color:#fff}
+.bridge{border-left:5px solid var(--pc);background:var(--pc-pale);border-radius:0 12px 12px 0;padding:12px 16px;margin-top:18px;font-size:15px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:2px solid var(--line);margin:-6px 0 20px}
+.tabs button{border:0;background:transparent;font:600 14px var(--sans);color:var(--muted);padding:10px 12px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;display:flex;gap:8px;align-items:center}
+.tabs button i{font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--line);color:var(--ink);font-size:12px;line-height:22px;text-align:center}
+.tabs button[aria-selected="true"]{color:var(--pc);border-bottom-color:var(--pc)}
+.tabs button[aria-selected="true"] i{background:var(--pc);color:#fff}
+.tabs button.seen i{background:var(--pc-pale);color:var(--pc)}
+.dims{display:grid;gap:10px}
+.dim{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+.dim button{all:unset;box-sizing:border-box;display:flex;gap:12px;align-items:center;width:100%;padding:14px 16px;cursor:pointer}
+.dim button:focus-visible{outline:3px solid var(--p5)}
+.dim .n{flex:0 0 30px;height:30px;border-radius:8px;background:var(--pc);color:#fff;font:600 15px/30px var(--sans);text-align:center}
+.dim .t{flex:1;font-weight:600}
+.dim .ar{color:var(--muted);transition:transform .2s}
+.dim.open .ar{transform:rotate(90deg)}
+.dim .body{display:none;padding:0 16px 14px 58px;font-size:15px}
+.dim.open .body{display:block}
+.list{margin:0;padding-left:20px}.list li{margin:6px 0}
+.traps{display:grid;gap:12px}
+.trap{border:1px solid var(--line);border-radius:12px;background:#fff;padding:16px 18px}
+.trap h3{display:flex;gap:10px;align-items:baseline}
+.trap h3 small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--copper)}
+.trap .q{font:400 18px/1.4 var(--serif);margin:6px 0 10px}
+.trap .reveal{border:1px solid var(--copper);background:#fff;color:var(--copper);border-radius:20px;font:600 13px var(--sans);padding:6px 14px;cursor:pointer}
+.trap .ans{display:none;background:#fbf1ea;border-radius:10px;padding:10px 12px;margin-top:10px;font-size:15px}
+.trap.open .ans{display:block}.trap.open .reveal{display:none}
+table.pr{width:100%;border-collapse:collapse;font-size:15px}
+table.pr th,table.pr td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+table.pr th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+table.pr td:first-child{font-weight:600;width:30%}
+.rl{background:var(--teal-faint);border-radius:10px;padding:10px 12px;margin-top:16px;font-size:15px}
+.rl strong{color:var(--teal-mid)}
+.nav{display:flex;justify-content:space-between;margin-top:20px;gap:10px}
+.btn{display:inline-block;border:0;border-radius:30px;background:var(--teal-dark);color:#fff;font:600 15px var(--sans);padding:11px 20px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--teal-dark);border:1px solid var(--teal-dark)}
+button:focus-visible{outline:3px solid var(--p5);outline-offset:2px}
+.privacy{font-size:13px;color:var(--muted);margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+@media (max-width:680px){h1{font-size:30px}.card{padding:18px}.dim .body{padding-left:16px}table.pr td:first-child{width:auto}}
+@media print{body{background:#fff}.no-print{display:none!important}.card{border:0;box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow" id="eyebrow"></div>
+  <h1 id="title"></h1>
+  <p class="lede" id="lede"></p>
+  <div class="rolebar no-print">
+    <span>Show me the notes for someone who…</span>
+    <div class="seg" role="group" aria-label="Your role">
+      <button type="button" data-role="inside" aria-pressed="true">works inside a city</button>
+      <button type="button" data-role="outside" aria-pressed="false">studies or assesses cities</button>
+    </div>
+  </div>
+  <div class="bridge" id="bridge"></div>
+
+  <section class="card">
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div id="panel" role="tabpanel"></div>
+    <div class="nav no-print"><button class="btn ghost" id="prev">Back</button><button class="btn" id="next">Next</button></div>
+  </section>
+
+  <p class="privacy">Nothing you click here is sent anywhere. This page describes the method of the City Intelligence Index. It shows no city’s results.</p>
+</div>
+
+<script>
+/* ===== Pillar content: the only part that changes between Sections 3 and 8 ===== */
+const PILLAR={
+  key:'reg',section:6,name:'Regenerative',question:'What the city faces, what it does',colour:'#D85A30',pale:'#FBEDE7',
+  lede:'The Regenerative pillar asks whether a city is restoring as well as consuming. Its evidence mixes what a city faces with what it does. Five tabs show what the evidence is made of, what it can see, what it cannot see, how to read its data and which everyday practices sit behind it.',
+  bridge:'From Section 1: Regenerative supports several of the city missions. Here is what its evidence is made of and what it keeps apart.',
+  dimsIntro:'One of them, climate exposure, is shown beside the score and never counted in it.',
+  whyLabel:'Why it matters',
+  trapsTitle:'Reading rules',
+  dims:[
+    {t:'Air and environmental quality',b:'Fine particles. Nitrogen dioxide. Ozone.',why:'The air people breathe every day.'},
+    {t:'Climate exposure and resilience',b:'Cooling needs in hot weather. Days of extreme rain. Drought. Burned area. Shown as context only.',why:'Tells you what a city faces. It does not tell you what the city does.'},
+    {t:'Land use and nature',b:'Built-up land. Woodland. Grassland.',why:'Shows how much land is sealed and how much is left to nature.'},
+    {t:'Energy and emissions',b:'Greenhouse gas emissions from buildings per inhabitant.',why:'Heating and cooling buildings is the part of emissions most open to city and regional choices.'},
+    {t:'Circular economy and sustainable mobility',b:'Passenger cars per 1,000 inhabitants. Emissions from road transport. Emissions from waste.',why:'Shows the carbon cost of moving and of throwing away.'}
+  ],
+  see:['The air people breathe, from a Europe-wide modelling service.','How much land is built up and how much is woodland or grassland, from a field survey across the EU.','Emissions from the sources closest to city choices: buildings, road transport and waste.','How many cars people own.','How these changed between 2020 and 2024 on one shared scale.'],
+  cannot:['How much of the electricity a city uses comes from renewable sources. No regional figure exists for both years.','How much waste is recycled. Regional waste tables are not published for most regions.','How people travel: on foot, by bike, by public transport or by car. No regional figure covers both years.','Whether the city is prepared for its main climate risk.','Whether projects are judged on their environmental effect.'],
+  traps:[
+    {h:'A hazard is context',q:'A region has twice as many very hot days as its country. Is the city doing badly on this pillar?',a:'Not on this evidence. Heat, extreme rain, drought and wildfires describe where a city is. The index shows them as context and does not score them. What the city does about them is a matter of practice.'},
+    {h:'Counted at the plant',q:'A region’s emissions from power generation are three times the national average. Does it waste energy?',a:'Not necessarily. Emissions are counted where the power station stands, while the electricity may be used across the country. That is why the index does not score them. Emissions from industry are left out for the same reason.'},
+    {h:'The boundary moves the land',q:'One city region has 5% woodland, another 30%. Is the second greener?',a:'Perhaps only on the map. A region drawn tightly around a built-up city has little woodland. One that includes the countryside has much more. Compare regions of the same shape, or look at green space inside the built-up area.'},
+    {h:'A total and its parts',q:'Why does the index not score total emissions per inhabitant?',a:'Because it already scores parts of that total. Counting both would count the same emissions twice. The total also carries the plant effect from rule 2.'},
+    {h:'Weather moves the year',q:'Extreme rain days fell by half between two years. Did the city adapt?',a:'The weather changed. Hazard figures are averaged over three years to steady them. Most of the change from one period to the next is still weather. This is one reason they are not scored.'}
+  ],
+  practice:[
+    {q:'How prepared is the city for its main climate risk?',can:'What the city faces: heat, rain, drought, fire.',cannot:'Whether a plan exists, is tested or is funded.'},
+    {q:'How are major projects judged on their environmental effect?',can:'Results over time: built-up land, emissions from buildings.',cannot:'Whether any single project had to meet a bar.'},
+    {q:'How does the city track its environmental condition?',can:'Air quality and emissions from European services.',cannot:'Whether the city’s own data is up to date or triggers action.'}
+  ],
+  roles:{
+    dims:{inside:'When your city is compared with others on climate, check that heat and rain are shown apart from results.',outside:'Report climate exposure in its own column, never averaged into a result.'},
+    see:{inside:'Emissions from buildings are the figure most open to your own decisions. Know your trend.',outside:'The scored emissions are the ones closest to city choices. Read them before the total.'},
+    cannot:{inside:'If you track renewables, recycling or how people travel, your own data fills a gap no European figure covers.',outside:'Do not read the absence of a renewable figure as an absence of effort.'},
+    traps:{inside:'Before a ranking of “dirty regions” reaches the press, ask where the power stations are.',outside:'Check every emissions and land figure for a plant or a boundary effect before you compare.'},
+    practice:{inside:'Your self-check answers are what your city does. The hazard figures are what it faces. Keep both.',outside:'A hot region with a tested plan may be further ahead than a mild one with none.'}
+  }
+};
+/* ===== Template ===== */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KEY='rcf_s'+PILLAR.section+'_bm1',ROLEKEY='rcf_role';
+let role='inside';try{role=localStorage.getItem(ROLEKEY)||'inside'}catch(e){}
+let S={tab:0,seen:[0],openDims:[],openTraps:[]};try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+document.documentElement.style.setProperty('--pc',PILLAR.colour);document.documentElement.style.setProperty('--pc-pale',PILLAR.pale);
+$('#eyebrow').textContent=`Reading Cities Fairly · Section ${PILLAR.section} · Bonus Material 1`;
+$('#title').innerHTML=`Pillar Lens: ${PILLAR.name}<span class="pq">${esc(PILLAR.question)}</span>`;
+$('#lede').textContent=PILLAR.lede;$('#bridge').textContent=PILLAR.bridge;
+const TABS=[['dims','The five dimensions'],['see','What it can see'],['cannot','What it cannot see'],['traps',PILLAR.trapsTitle||'The traps in its data'],['practice','The practice behind it']];
+function rl(k){return `<div class="rl"><strong>${role==='inside'?'If you work inside a city':'If you study or assess cities'}:</strong> ${esc(PILLAR.roles[k][role])}</div>`}
+function panel(){
+  const k=TABS[S.tab][0];let h='';
+  if(k==='dims'){h=`<h2>The five dimensions</h2><p class="small muted">The index reads the ${PILLAR.name} pillar through five dimensions. ${esc(PILLAR.dimsIntro)} Open one to see the kind of measures behind it.</p><div class="dims">`+PILLAR.dims.map((d,i)=>`<div class="dim ${S.openDims.includes(i)?'open':''}"><button type="button" data-dim="${i}" aria-expanded="${S.openDims.includes(i)}"><span class="n">${i+1}</span><span class="t">${esc(d.t)}${d.full?` <span class="small muted" style="font-weight:400">(${esc(d.full)})</span>`:''}</span><span class="ar">›</span></button><div class="body"><p style="margin:0 0 6px"><b>Measures of this kind:</b> ${esc(d.b)}</p><p class="muted" style="margin:0"><b>${esc(PILLAR.whyLabel)}:</b> ${esc(d.why)}</p></div></div>`).join('')+'</div>'}
+  if(k==='see')h=`<h2>What it can see</h2><ul class="list">${PILLAR.see.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+  if(k==='cannot')h=`<h2>What it cannot see</h2><ul class="list">${PILLAR.cannot.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+  if(k==='traps')h=`<h2>${esc(PILLAR.trapsTitle||'The traps in its data')}</h2><p class="small muted">Answer each question in your head, then reveal.</p><div class="traps">`+PILLAR.traps.map((t,i)=>`<div class="trap ${S.openTraps.includes(i)?'open':''}"><h3><small>${PILLAR.trapsTitle?'Rule':'Trap'} ${i+1}</small>${esc(t.h)}</h3><p class="q">${esc(t.q)}</p><button type="button" class="reveal" data-trap="${i}">Reveal</button><div class="ans">${esc(t.a)}</div></div>`).join('')+'</div>';
+  if(k==='practice')h=`<h2>The practice behind it</h2><p class="small muted">The free self-check asks three questions about ${PILLAR.name} practice. Public data can tell you something about each, never everything.</p><table class="pr"><thead><tr><th>Self-check question</th><th>What public data can tell you</th><th>What it cannot</th></tr></thead><tbody>`+PILLAR.practice.map(p=>`<tr><td>${esc(p.q)}</td><td>${esc(p.can)}</td><td>${esc(p.cannot)}</td></tr>`).join('')+'</tbody></table>';
+  $('#panel').innerHTML=h+rl(k);
+  $$('[data-dim]').forEach(b=>b.onclick=()=>{const i=+b.dataset.dim;S.openDims=S.openDims.includes(i)?S.openDims.filter(x=>x!==i):[...S.openDims,i];save();panel()});
+  $$('[data-trap]').forEach(b=>b.onclick=()=>{S.openTraps.push(+b.dataset.trap);save();panel()});
+}
+function draw(){
+  $('#tabs').innerHTML=TABS.map((t,i)=>`<button type="button" role="tab" aria-selected="${S.tab===i}" class="${S.seen.includes(i)?'seen':''}" data-tab="${i}"><i>${i+1}</i>${t[1]}</button>`).join('');
+  $$('[data-tab]').forEach(b=>b.onclick=()=>go(+b.dataset.tab));
+  $('#prev').style.visibility=S.tab===0?'hidden':'visible';
+  $('#next').textContent=S.tab===TABS.length-1?'Back to the start':'Next: '+TABS[S.tab+1][1];
+  panel();
+}
+function go(i){S.tab=i;if(!S.seen.includes(i))S.seen.push(i);save();draw()}
+$('#prev').onclick=()=>go(Math.max(0,S.tab-1));
+$('#next').onclick=()=>go(S.tab===TABS.length-1?0:S.tab+1);
+function setRole(r){role=r;try{localStorage.setItem(ROLEKEY,r)}catch(e){}$$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===r));draw()}
+$$('.rolebar .seg button').forEach(b=>b.onclick=()=>setRole(b.dataset.role));
+$$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===role));
+draw();
+</script>
+</body>
+</html>

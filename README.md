@@ -12,5 +12,6 @@ Each page is self-contained and is embedded in the course on LearnWorlds. Nothin
 | 3 · Foundational: Can People Take Part? | `S3_BM1_pillar_lens_foundational.html` · `S3_BM2_your_city_foundational.html` · `QUIZ_S3_foundational.html` (quiz) |
 | 4 · Innovator: Where Is Knowledge Counted? | `S4_BM1_pillar_lens_innovator.html` · `S4_BM2_your_city_innovator.html` · `QUIZ_S4_innovator.html` (quiz) |
 | 5 · Integrator: What Leaves No Trace? | `S5_BM1_pillar_lens_integrator.html` · `S5_BM2_your_city_integrator.html` · `QUIZ_S5_integrator.html` (quiz) |
+| 6 · Regenerative: What the City Faces, What It Does | `S6_BM1_pillar_lens_regenerative.html` · `S6_BM2_your_city_regenerative.html` · `QUIZ_S6_regenerative.html` (quiz) |
 
 © Dr Fatime Barbara Hegyi. All rights reserved.

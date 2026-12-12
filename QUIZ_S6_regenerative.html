@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 6 · Quiz · Reading Cities Fairly</title>
+<style>
+:root{
+  --teal-dark:#085041;--teal-mid:#0F6E56;--teal:#1D9E75;--teal-pale:#E1F5EE;--teal-faint:#F0FAF6;
+  --p1:#185FA5;--p2:#534AB7;--p3:#3B6D11;--p4:#D85A30;--p5:#BA7517;--p6:#993556;
+  --copper:#B5653A;
+  --ink:#1c2b27;--muted:#5b6b66;--line:#d6e4de;--paper:#fff;
+  --l1:#0F6E56;--l2:#185FA5;--l3:#BA7517;--l4:#993556;
+  --serif:Georgia,"Times New Roman",serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--teal-faint);color:var(--ink);font:16px/1.6 var(--sans)}
+.wrap{max-width:860px;margin:0 auto;padding:28px 20px 60px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-mid);font-weight:600}
+h1{font:400 38px/1.15 var(--serif);color:var(--teal-dark);margin:6px 0 8px}
+h2{font:400 26px/1.25 var(--serif);color:var(--teal-dark);margin:0 0 6px}
+h3{font:600 17px/1.35 var(--sans);margin:0 0 4px}
+.lede{font-size:18px;max-width:700px;margin:0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px;margin:22px 0;box-shadow:0 1px 2px rgba(8,80,65,.05)}
+.muted{color:var(--muted)}.small{font-size:14px}
+.rolebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 0}
+.rolebar span{font-size:14px;color:var(--muted)}
+.seg{display:inline-flex;background:var(--teal-pale);border-radius:30px;padding:4px}
+.seg button{border:0;background:transparent;font:600 14px var(--sans);color:var(--teal-dark);padding:8px 16px;border-radius:24px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--teal-dark);color:#fff}
+.tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:#fff6e8;color:var(--p5);border:1px solid #f0d9b5;border-radius:6px;padding:2px 7px}
+/* progress */
+.prog{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:18px}
+.prog .part{display:flex;flex-direction:column;gap:5px}
+.prog .part small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.prog .dots{display:flex;gap:5px}
+.prog .dots button{width:26px;height:8px;border-radius:4px;border:0;background:var(--line);padding:0;cursor:pointer}
+.prog .dots button.done{background:var(--teal)}
+.prog .dots button.now{outline:2px solid var(--teal-dark);outline-offset:2px}
+.qhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.qnum{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-mid);font-weight:600}
+.qtype{font-size:12px;color:var(--muted)}
+.stem{font:400 22px/1.4 var(--serif);margin:10px 0 6px;color:var(--ink)}
+.ctx{background:var(--teal-faint);border-radius:10px;padding:12px 14px;margin:12px 0 4px;font-size:15px}
+.hint{font-size:14px;color:var(--muted);margin:6px 0 0}
+/* answers */
+.opts{display:grid;gap:8px;margin-top:14px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:11px 14px;font:15px/1.45 var(--sans);cursor:pointer;width:100%}
+.opt:hover:not(:disabled){border-color:var(--teal-mid)}
+.opt:disabled{cursor:default}
+.opt .mk{flex:0 0 18px;height:18px;border-radius:50%;border:2px solid var(--muted);margin-top:2px}
+.opt.multi .mk{border-radius:4px}
+.opt.sel{border-color:var(--teal-dark);background:var(--teal-faint)}
+.opt.sel .mk{background:var(--teal-dark);border-color:var(--teal-dark)}
+.opt.right{border-color:var(--teal);background:var(--teal-pale)}
+.opt.right .mk{background:var(--teal);border-color:var(--teal)}
+.opt.wrong{border-color:var(--p4);background:#fdeee8}
+.opt.wrong .mk{background:var(--p4);border-color:var(--p4)}
+.opt.faded{opacity:.55}
+.rows{display:grid;gap:10px;margin-top:14px}
+.row{display:grid;grid-template-columns:1fr 230px;gap:12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
+.row.right{border-color:var(--teal);background:var(--teal-pale)}
+.row.wrong{border-color:var(--p4);background:#fdeee8}
+.row .was{display:block;font-size:12px;color:var(--p4);margin-top:3px}
+select,textarea{font:15px var(--sans);border:1px solid #b9cfc6;border-radius:8px;padding:8px;width:100%;background:#fff;color:var(--ink)}
+textarea{min-height:110px;line-height:1.5}
+.slider{margin-top:18px}
+.slider input[type=range]{width:100%;accent-color:var(--teal-dark)}
+.slider .val{font:400 40px/1 var(--serif);color:var(--teal-dark)}
+.btn{display:inline-block;border:0;border-radius:30px;background:var(--teal-dark);color:#fff;font:600 15px var(--sans);padding:11px 20px;cursor:pointer}
+.btn:disabled{opacity:.35;cursor:default}
+.btn.ghost{background:#fff;color:var(--teal-dark);border:1px solid var(--teal-dark)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--p5);outline-offset:2px}
+/* feedback */
+.fb{margin-top:18px;border-radius:12px;background:#fff;border:1px solid var(--line);border-left:6px solid var(--teal);padding:16px 18px}
+.fb.miss{border-left-color:var(--p5)}
+.verdict{font:400 20px/1.3 var(--serif);color:var(--teal-dark);margin:0 0 6px}
+.fb.miss .verdict{color:#8a5a12}
+.fb p{margin:0 0 8px}
+.aha{margin-top:12px;background:#fff8ec;border-radius:10px;padding:12px 14px;border:1px solid #f0d9b5}
+.aha small{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--p5);font-weight:700;margin-bottom:2px}
+.aha b{font:400 19px/1.35 var(--serif);color:var(--ink)}
+.rl{background:var(--teal-faint);border-radius:10px;padding:10px 12px;margin-top:10px;font-size:15px}
+.rl strong{color:var(--teal-mid)}
+.vis{margin:14px 0 4px;text-align:center}
+.vis svg{max-width:100%;height:auto}
+.vis figcaption{font-size:13px;color:var(--muted)}
+.model{background:var(--teal-faint);border-radius:10px;padding:12px 14px;margin-top:10px}
+.checks label{display:flex;gap:8px;align-items:flex-start;margin:6px 0;cursor:pointer}
+.checks input{margin-top:5px;accent-color:var(--teal-dark)}
+.mine{border-left:4px solid var(--teal-mid);padding:6px 12px;margin:10px 0;font-style:italic;background:#fff}
+/* end */
+.big{font:400 44px/1 var(--serif);color:var(--teal-dark)}
+.keeps{list-style:none;margin:14px 0 0;padding:0;counter-reset:k}
+.keeps li{position:relative;padding:10px 12px 10px 44px;border-bottom:1px solid var(--line)}
+.keeps li:before{counter-increment:k;content:counter(k);position:absolute;left:8px;top:10px;width:24px;height:24px;border-radius:50%;background:var(--teal-pale);color:var(--teal-dark);font:600 13px/24px var(--sans);text-align:center}
+.keeps li.second:before{background:#fff1dc;color:#8a5a12}
+.keeps li span{display:block;font-size:13px;color:var(--muted)}
+.legend{font-size:13px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin:0 4px 0 10px}
+.privacy{font-size:13px;color:var(--muted);margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+.printonly{display:none}
+@media (max-width:680px){h1{font-size:30px}.card{padding:18px}.stem{font-size:19px}.row{grid-template-columns:1fr}.opts.two{grid-template-columns:1fr}}
+@media print{body{background:#fff}.wrap{padding:0}.no-print{display:none!important}.card{border:0;box-shadow:none;padding:0;margin:0}.printonly{display:block}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="no-print">
+    <div class="eyebrow">Reading Cities Fairly · Section 6 · Quiz</div>
+    <h1>Regenerative: What the City Faces, What It Does</h1>
+    <p class="lede">This quiz asks how to keep what a city faces apart from what it does. 8 questions, one about your own city. Every answer opens an explanation, so a miss teaches as much as a hit. Several answers turn on one question: is this exposure or performance?</p>
+    <div class="rolebar">
+      <span>Explain it to me as someone who…</span>
+      <div class="seg" role="group" aria-label="Your role">
+        <button type="button" data-role="inside" aria-pressed="true">works inside a city</button>
+        <button type="button" data-role="outside" aria-pressed="false">studies or assesses cities</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="card" id="play">
+    <div class="prog no-print" id="prog"></div>
+    <div id="stage"></div>
+  </section>
+
+  <p class="privacy no-print">Your answers stay in this browser. Nothing is sent to anyone. <span class="tag">Invented for training, not real data</span> Harbour City, Mossbank, Brookfield and Old Mill Metro are invented. The Paris figures come from the City of Paris and Grist.</p>
+</div>
+
+<script>
+const KEY='rcf_s6_quiz',ROLEKEY='rcf_role';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let role='inside';try{role=localStorage.getItem(ROLEKEY)||'inside'}catch(e){}
+let S={i:-1,a:{},open:'',checks:[]};
+try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&o.a)S=Object.assign(S,o)}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+const DIMS=['Air and environmental quality','Climate exposure and resilience','Land use and nature','Energy and emissions','Circular economy and sustainable mobility'];
+const PARTS={A:'Part A · See the pillar',B:'Part B · Read the evidence',C:'Part C · Judge'};
+
+/* ---------- visuals ---------- */
+const VIS={
+  A2:()=>{let d='';const cols=20;for(let i=0;i<80;i++){const x=16+(i%cols)*24,y=20+Math.floor(i/cols)*24;d+=`<circle cx="${x}" cy="${y}" r="8" fill="#D85A30" opacity="${0.55+0.45*((i*37)%10)/10}"/>`}
+   const s=`<svg viewBox="0 0 500 140" role="img" aria-label="More than 80 organisations took part">${d}
+   <text x="16" y="128" font-family="Helvetica Neue,Arial" font-size="13" fill="#5b6b66">80 dots: more than 80 organisations took part, by the city’s count. Source: City of Paris (2024)</text></svg>`;
+   return `<figure class="vis">${s}</figure>`}
+};
+
+/* ---------- questions ---------- */
+const Q=[
+{id:'A1',part:'A',type:'tf',kind:'True or false',
+ stem:'A city has many very hot days every summer.',
+ q:'True or false: it scores lower on the Regenerative pillar because of the heat.',answer:false,
+ fb:'<p><b>False.</b> Heat, extreme rain, drought and wildfires are shown as context beside the pillar and never enter the score.</p><p>They describe where a city is. What the city does about them is a matter of practice, which the self-check asks about.</p>',
+ keep:'A hot city is not a failing city.',
+ roles:{inside:'When your city is compared on climate, ask whether heat is shown apart from results.',outside:'Keep exposure in its own column.'}},
+
+{id:'A2',part:'A',type:'slider',kind:'Estimate',min:0,max:200,start:20,unit:'',tol:15,
+ stem:'In October 2023 Paris rehearsed a 50 °C heatwave with schools, care staff, residents, the state and the transport, energy and phone operators.',
+ q:'Go with your instinct: how many organisations took part?',answer:80,
+ fb:'<p><b>More than 80 organisations, by the city’s count.</b> The exercise showed what the heat plan still lacked, including places of refuge and protection for people sleeping in the street.</p><p>No public indicator records a rehearsal like this. It is the kind of practice the self-check asks about.</p>',
+ vis:'A2',
+ keep:'Preparing for a hazard is practice. The hazard itself is context.',
+ roles:{inside:'Which crisis has your city never rehearsed with every service that would have to act?',outside:'Ask cities for their last exercise report. It says more about preparedness than any heat figure.'}},
+
+{id:'A3',part:'A',type:'mc',kind:'Multiple choice',
+ stem:'The index measures greenhouse gas emissions from power generation for every region.',
+ q:'Why does it not score them?',
+ opts:['Power stations are a national responsibility.','They are counted where the plant stands, not where the electricity is used.','The figures are too old.','Power emissions are already falling everywhere.'],answer:1,
+ fb:'<p><b>They are counted where the plant stands, not where the electricity is used.</b> A city that buys its power from another region looks clean and the region with the plant looks dirty.</p><p>Responsibility, the age of the data and trends are not the reason. The index scores emissions closer to city choices instead: buildings, road transport and waste.</p>',
+ keep:'Emissions are counted where the chimney is, not where the power is used.',
+ roles:{inside:'If your region hosts a power station, expect high emissions figures. Explain them before others do.',outside:'Check where the plants are before you rank regions on total emissions.'}},
+
+{id:'B1',part:'B',type:'match',kind:'Match and sort',
+ stem:'Five figures from the Regenerative pillar.',
+ q:'Which dimension does each belong to?',
+ rows:[
+  {t:'Ozone exposure',a:[0]},
+  {t:'Days of extreme rain',a:[1]},
+  {t:'Woodland, % of area',a:[2]},
+  {t:'Emissions from buildings per inhabitant',a:[3]},
+  {t:'Passenger cars per 1,000 inhabitants',a:[4]}],
+ choices:DIMS,
+ fb:'<p><b>Ozone is Air and environmental quality. Extreme rain days are Climate exposure and resilience, shown as context only. Woodland is Land use and nature. Emissions from buildings are Energy and emissions. Car ownership is Circular economy and sustainable mobility.</b></p><p>One of the five dimensions informs the reading without entering the score.</p>',
+ keep:'Four dimensions are scored. The fifth tells you what the city faces.',
+ roles:{inside:'When you report on this pillar, keep the climate exposure dimension visibly apart.',outside:'Never average exposure and results into one figure.'}},
+
+{id:'B2',part:'B',type:'mc',kind:'Multiple choice',
+ stem:'The region around Mossbank is drawn tightly around the built-up city and has 5% woodland. The region around Brookfield includes the city and its forested countryside and has 30% woodland.',
+ q:'What is the fairest reading?',
+ opts:['Brookfield is six times greener than Mossbank.','Much of the difference comes from where the boundary is drawn. Compare green space inside the built-up area before judging.','Mossbank has cut down its trees.','Woodland share is meaningless for cities.'],answer:1,
+ fb:'<p><b>Much of the difference comes from where the boundary is drawn.</b> A region drawn tightly around a city has little woodland. One that includes the countryside has much more. Green space or tree cover inside the built-up area compares like with like.</p><p>Calling Brookfield six times greener, or blaming Mossbank, goes beyond the evidence. Dismissing the figure throws away a useful measure.</p>',
+ keep:'The line on the map can move the land.',
+ roles:{inside:'When your region is compared on woodland, check whether the other regions are drawn the same way.',outside:'Group regions by shape before comparing land shares.'}},
+
+{id:'B3',part:'B',type:'mc',kind:'Multiple choice',
+ stem:'Old Mill Metro hosts a large gas power station that supplies much of the country. Its emissions from power generation per inhabitant are three times the national average.',
+ q:'What is the fairest reading?',
+ opts:['Old Mill Metro wastes energy.','The emissions are counted where the plant stands. The electricity is used across the country. Look at emissions from buildings and road transport to judge the city.','The city should close the plant.','National emissions figures are wrong.'],answer:1,
+ fb:'<p><b>Emissions are counted where the power station stands,</b> so Old Mill Metro carries the emissions of electricity used across the country. This is why the index does not score them.</p><p>Emissions from buildings and road transport are closer to what the city decides. The other readings blame the city for a location effect or go beyond the evidence.</p>',
+ keep:'Ask where the chimney is before you blame the city beneath it.',
+ roles:{inside:'Separate the plant’s emissions from the city’s own in every public report.',outside:'Use emissions from buildings, transport and waste to compare cities.'}},
+
+{id:'C1',part:'C',type:'mc',kind:'Judgement',
+ stem:'Harbour City lies in the hottest region of its country. Its team answers “Tested, funded and updated after each event” for climate risk preparedness.',
+ q:'What is the fairest reading?',
+ opts:['The answer cannot be right in such a hot place.','The heat is what the city faces and the answer is what it does. Ask for the evidence: the last exercise report and the budget line.','The heat proves the plan is not working.','The answer proves the city is safe from heat.'],answer:1,
+ fb:'<p><b>Exposure and practice are different questions.</b> A hot region can have a well-tested plan and a mild one can have none. The fair next step is to ask for the records behind the answer: the report of the last exercise and the budget line that funds the plan.</p><p>Treating the heat as proof of failure, or the answer as proof of safety, both go beyond the evidence.</p>',
+ keep:'What a city faces and what it does are two columns, not one.',
+ roles:{inside:'Keep the exercise report where an outsider could find it.',outside:'Ask for the report before you weigh the answer.'}},
+
+{id:'C2',part:'C',type:'open',kind:'Your city',
+ stem:'Now your own city.',
+ q:'In two columns: name one hazard your city faces and one thing it does about it. Which public figure, if any, shows each?',
+ keep:'A hazard is a reason to look closer, not a mark against a city.'}
+];
+const SCORED=Q.filter(q=>q.type!=='open');
+
+/* ---------- role ---------- */
+function setRole(r){role=r;try{localStorage.setItem(ROLEKEY,r)}catch(e){}$$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===r));draw()}
+$$('.rolebar .seg button').forEach(b=>b.onclick=()=>setRole(b.dataset.role));
+
+/* ---------- checking ---------- */
+function grade(q,v){
+  if(q.type==='tf')return v===q.answer?1:0;
+  if(q.type==='mc')return v===q.answer?1:0;
+  if(q.type==='slider')return Math.abs(v-q.answer)<=q.tol?1:0;
+  if(q.type==='multi'){const hit=q.opts.every((_,k)=>v.includes(k)===q.answer.includes(k));if(hit)return 1;const good=v.filter(k=>q.answer.includes(k)).length,bad=v.length-good;return good>=2&&bad===0?.5:0}
+  if(q.type==='match'){const n=q.rows.filter((r,k)=>r.a.includes(+v[k])).length;return n===q.rows.length?1:(n>=q.rows.length-1?.5:0)}
+  return 1;
+}
+
+/* ---------- drawing ---------- */
+let draft=null;
+function prog(){
+  let h='';['A','B','C'].forEach(p=>{h+=`<div class="part"><small>${PARTS[p]}</small><div class="dots">`+Q.map((q,k)=>q.part!==p?'':`<button type="button" aria-label="Question ${k+1}" class="${S.a[q.id]?'done':''} ${S.i===k?'now':''}" data-go="${k}"></button>`).join('')+'</div></div>'});
+  $('#prog').innerHTML=h;$('#prog').style.display=S.i<0?'none':'flex';
+  $$('#prog [data-go]').forEach(b=>b.onclick=()=>{S.i=+b.dataset.go;draft=null;save();draw()});
+}
+function intro(){
+  const n=Object.keys(S.a).length;
+  return `<h2>Before you start</h2>
+  <p>Answer each question, then read the explanation. Each one ends with a line worth keeping and a note for your role. At the end you get all eight lines on one page.</p>
+  <p class="small muted">There is no pass mark. A miss shows where your instinct and the evidence part ways, which is the most useful thing a quiz can tell you.</p>
+  <div class="actions"><button class="btn" id="go">${n?'Continue where I left off':'Start the quiz'}</button>${n?'<button class="btn ghost" id="reset">Start again</button>':''}</div>`;
+}
+function fbBlock(q,v){
+  const g=grade(q,v);
+  const verdict=g===1?(q.type==='slider'?'Close. Your instinct was well calibrated.':'Yes, you saw it.'):g===.5?'Partly. Look at what you missed.':(q.type==='slider'?`Your guess: ${v}${q.unit}. The answer is ${q.answer}${q.unit}.`:'Not quite. This one is worth a second look.');
+  return `<div class="fb ${g===1?'':'miss'}"><p class="verdict">${verdict}</p>${q.fb}${q.vis?VIS[q.vis]():''}
+   <div class="aha"><small>Keep this</small><b>${esc(q.keep)}</b></div>
+   <div class="rl"><strong>${role==='inside'?'If you work inside a city':'If you study or assess cities'}:</strong> ${esc(q.roles[role])}</div></div>`;
+}
+function qView(k){
+  const q=Q[k],done=S.a[q.id],v=done?done.v:draft;
+  let h=`<div class="qhead"><span class="qnum">Question ${k+1} of ${Q.length}</span><span class="qtype">${q.kind}</span></div>
+  <p class="stem">${esc(q.stem)}</p><p style="font-weight:600;margin:10px 0 0">${esc(q.q)}</p>`;
+  if(q.type==='tf'){
+    h+='<div class="opts two">'+[true,false].map(b=>{let c='opt';if(done){c+=b===q.answer?' right':(v===b?' wrong':' faded')}else if(v===b)c+=' sel';return `<button type="button" class="${c}" data-v="${b}" ${done?'disabled':''}><span class="mk"></span>${b?'True':'False'}</button>`}).join('')+'</div>';
+  }
+  if(q.type==='mc'){
+    h+='<div class="opts">'+q.opts.map((o,j)=>{let c='opt';if(done){c+=j===q.answer?' right':(v===j?' wrong':' faded')}else if(v===j)c+=' sel';return `<button type="button" class="${c}" data-v="${j}" ${done?'disabled':''}><span class="mk"></span>${esc(o)}</button>`}).join('')+'</div>';
+  }
+  if(q.type==='multi'){
+    const cur=v||[];
+    h+='<p class="hint">Choose every option that applies, then check.</p><div class="opts">'+q.opts.map((o,j)=>{let c='opt multi';const on=cur.includes(j),ok=q.answer.includes(j);if(done){c+=ok?' right':(on?' wrong':' faded')}else if(on)c+=' sel';return `<button type="button" class="${c}" data-m="${j}" aria-pressed="${on}" ${done?'disabled':''}><span class="mk"></span>${esc(o)}${done&&ok&&!on?' <em class="small">(missed)</em>':''}</button>`}).join('')+'</div>';
+  }
+  if(q.type==='match'){
+    const cur=v||q.rows.map(()=> '');
+    h+='<div class="rows">'+q.rows.map((r,j)=>{let c='row';const ok=r.a.includes(+cur[j])&&cur[j]!=='';if(done)c+=ok?' right':' wrong';
+      const sel=`<select data-r="${j}" ${done?'disabled':''} aria-label="Label for item ${j+1}"><option value="">Choose…</option>${q.choices.map((ch,x)=>`<option value="${x}" ${String(cur[j])===String(x)?'selected':''}>${esc(ch)}</option>`).join('')}</select>`;
+      return `<div class="${c}"><div>${esc(r.t)}${done&&!ok?`<span class="was">Fits better: ${r.a.map(x=>esc(q.choices[x])).join(' or ')}</span>`:''}</div>${sel}</div>`}).join('')+'</div>';
+  }
+  if(q.type==='slider'){
+    const cur=v==null?q.start:v;
+    h+=`<div class="slider"><div class="val" id="sv">${cur}${q.unit}</div><input type="range" min="${q.min}" max="${q.max}" step="1" value="${cur}" id="sl" ${done?'disabled':''} aria-label="Your estimate"><div class="small muted" style="display:flex;justify-content:space-between"><span>${q.min}</span><span>${q.max}</span></div></div>`;
+  }
+  if(q.type==='open'){
+    const mission=(()=>{try{const m=JSON.parse(localStorage.getItem('rcf_s6_bm2')||'null');return m&&m.face&&m.face.risk?m.face.risk:''}catch(e){return''}})();
+    h+=`${mission?`<div class="ctx small"><b>The main climate risk you chose in Your City on This Pillar:</b> ${esc(mission)}<br>Start from it, or pick another.</div>`:''}
+    <p class="hint">Two short columns are enough: one hazard, one practice and the figure that shows each, if any.</p>
+    <textarea id="open" placeholder="Faces… Does… Which figure shows each…">${esc(S.open||'')}</textarea>`;
+    if(done){
+      h+=`<div class="fb"><p class="verdict">Compare yours with this example</p>
+      <div class="model"><p><b>Invented example:</b> Harbour City</p><p><b>Faces:</b> summer heat. Cooling degree days are well above the country’s.</p><p style="margin:0"><b>Does:</b> a heat plan rehearsed last year with schools and care homes. No public figure shows the rehearsal. The exercise report does.</p></div>
+      <p style="margin-top:12px"><b>Three tests for your own answer:</b></p>
+      <div class="checks">${['I named one hazard and one practice.','I kept them in separate columns.','I said which figure, if any, shows each.'].map((t,j)=>`<label><input type="checkbox" data-c="${j}" ${S.checks[j]?'checked':''}> ${t}</label>`).join('')}</div>
+      <div class="aha"><small>Keep this</small><b>${esc(q.keep)}</b></div>
+      <div class="rl"><strong>${role==='inside'?'If you work inside a city':'If you study or assess cities'}:</strong> ${role==='inside'?'Add this to page 6 of your City Evidence Brief, under what the city faces and what it does.':'Ask the cities in your next study for both columns.'}</div></div>`;
+    }
+  }
+  if(done&&q.type!=='open')h+=fbBlock(q,v);
+  const ready=q.type==='open'?(S.open||'').trim().length>20:(q.type==='multi'?(v||[]).length>0:q.type==='match'?(v||[]).every(x=>x!==''&&x!=null):v!=null);
+  const checkBtn=(q.type==='multi'||q.type==='match'||q.type==='slider'||q.type==='open')&&!done;
+  h+=`<div class="actions">${k>0?'<button class="btn ghost" id="prev">Back</button>':''}
+   ${checkBtn?`<button class="btn" id="check" ${ready||q.type==='slider'?'':'disabled'}>${q.type==='slider'?'Lock in my guess':q.type==='open'?'Show me the example':'Check my answer'}</button>`:''}
+   ${done?`<button class="btn" id="next">${k===Q.length-1?'See what you take away':'Next question'}</button>`:''}</div>`;
+  return h;
+}
+function endView(){
+  const pts=SCORED.reduce((s,q)=>s+(S.a[q.id]?grade(q,S.a[q.id].v):0),0);
+  const straight=SCORED.filter(q=>S.a[q.id]&&grade(q,S.a[q.id].v)===1).length;
+  const second=SCORED.filter(q=>S.a[q.id]&&grade(q,S.a[q.id].v)<1);
+  const msg=straight>=6?'You read this pillar’s evidence carefully. The real test is the meeting where a heat map or a power station is read as a verdict on the city.':straight>=4?'Your instinct is mostly sound. The lines marked in amber show where it still pulls the other way. They are the ones worth rereading.':'Several answers surprised you, which is the point of this section. The amber lines below are the ones to keep close.';
+  return `<div class="eyebrow">Section 6 · What you take away</div>
+  <h2>Exposure or performance?</h2>
+  <p class="printonly small muted">Reading Cities Fairly · Section 6 quiz · ${new Date().toLocaleDateString('en-GB')}</p>
+  <p><span class="big">${straight}</span> <span class="muted">of ${SCORED.length} seen straight away</span></p>
+  <p>${msg}</p>
+  <ol class="keeps">${Q.map(q=>{const a=S.a[q.id];const sec=q.type!=='open'&&a&&grade(q,a.v)<1;return `<li class="${sec?'second':''}">${esc(q.keep)}<span>${q.id} · ${esc(q.kind)}${sec?' · worth a second look':''}</span></li>`}).join('')}</ol>
+  <p class="legend no-print"><i style="background:#E1F5EE"></i>seen straight away<i style="background:#fff1dc"></i>worth a second look</p>
+  ${S.open?`<h3 style="margin-top:18px">What my city faces and what it does</h3><div class="mine">${esc(S.open)}</div>`:''}
+  <div class="rl"><strong>${role==='inside'?'On Monday morning':'In your next study'}:</strong> ${role==='inside'?'in your next climate update, put what the city faces and what it does in two columns.':'report exposure apart from performance.'}</div>
+  <div class="actions no-print"><button class="btn" id="print">Save as PDF</button>${second.length?`<button class="btn ghost" id="review">Reread the amber questions</button>`:''}<button class="btn ghost" id="reset">Start again</button></div>`;
+}
+function draw(){
+  prog();
+  const st=$('#stage');
+  if(S.i<0){st.innerHTML=intro()}
+  else if(S.i>=Q.length){st.innerHTML=endView()}
+  else st.innerHTML=qView(S.i);
+  bind();
+}
+function answer(v){const q=Q[S.i];S.a[q.id]={v};draft=null;save();draw();}
+function bind(){
+  const g=$('#go');if(g)g.onclick=()=>{const first=Q.findIndex(q=>!S.a[q.id]);S.i=first<0?Q.length:first;save();draw()};
+  $$('#reset').forEach(b=>b.onclick=()=>{S={i:0,a:{},open:'',checks:[]};draft=null;save();draw()});
+  const p=$('#print');if(p)p.onclick=()=>window.print();
+  const rv=$('#review');if(rv)rv.onclick=()=>{S.i=Q.findIndex(q=>q.type!=='open'&&S.a[q.id]&&grade(q,S.a[q.id].v)<1);save();draw()};
+  if(S.i<0||S.i>=Q.length)return;
+  const q=Q[S.i];
+  $$('.opt[data-v]').forEach(b=>b.onclick=()=>{const raw=b.dataset.v;answer(q.type==='tf'?raw==='true':+raw)});
+  $$('.opt[data-m]').forEach(b=>b.onclick=()=>{const j=+b.dataset.m;draft=draft||[];draft=draft.includes(j)?draft.filter(x=>x!==j):[...draft,j];draw()});
+  $$('select[data-r]').forEach(s=>s.onchange=()=>{draft=draft||q.rows.map(()=> '');draft[+s.dataset.r]=s.value;draw()});
+  const sl=$('#sl');if(sl){if(draft==null&&!S.a[q.id])draft=+sl.value;sl.oninput=()=>{draft=+sl.value;$('#sv').textContent=draft+Q[S.i].unit}}
+  const op=$('#open');if(op)op.oninput=()=>{S.open=op.value;save();const c=$('#check');if(c)c.disabled=op.value.trim().length<=20};
+  $$('.checks input').forEach(c=>c.onchange=()=>{S.checks[+c.dataset.c]=c.checked;save()});
+  const ck=$('#check');if(ck)ck.onclick=()=>{if(q.type==='open'){S.a[q.id]={v:S.open};save();draw()}else answer(draft)};
+  const nx=$('#next');if(nx)nx.onclick=()=>{S.i++;draft=null;save();draw();window.scrollTo({top:0,behavior:'smooth'})};
+  const pv=$('#prev');if(pv)pv.onclick=()=>{S.i--;draft=null;save();draw()};
+}
+$$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===role));
+draw();
+</script>
+</body>
+</html>

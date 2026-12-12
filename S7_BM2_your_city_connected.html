@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 7 · Your City on This Pillar: Connected · Reading Cities Fairly</title>
+<style>
+:root{
+  --teal-dark:#085041;--teal-mid:#0F6E56;--teal:#1D9E75;--teal-pale:#E1F5EE;--teal-faint:#F0FAF6;
+  --p1:#185FA5;--p2:#534AB7;--p3:#3B6D11;--p4:#D85A30;--p5:#BA7517;--p6:#993556;--copper:#B5653A;
+  --ink:#1c2b27;--muted:#5b6b66;--line:#d6e4de;--paper:#fff;
+  --pc:#BA7517;--pc-pale:#F8F0E3;
+  --l1:#0F6E56;--l2:#185FA5;--l3:#BA7517;--l4:#993556;
+  --serif:Georgia,"Times New Roman",serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--teal-faint);color:var(--ink);font:16px/1.6 var(--sans)}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 60px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-mid);font-weight:600}
+h1{font:400 38px/1.15 var(--serif);color:var(--teal-dark);margin:6px 0 8px}
+h2{font:400 24px/1.25 var(--serif);color:var(--teal-dark);margin:0 0 6px}
+h3{font:600 16px/1.35 var(--sans);margin:0 0 4px}
+.lede{font-size:18px;max-width:720px;margin:0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:24px;margin:20px 0;box-shadow:0 1px 2px rgba(8,80,65,.05)}
+.step{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--pc);font-weight:700}
+.muted{color:var(--muted)}.small{font-size:14px}
+.rolebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 0}
+.rolebar span{font-size:14px;color:var(--muted)}
+.seg{display:inline-flex;background:var(--teal-pale);border-radius:30px;padding:4px}
+.seg button{border:0;background:transparent;font:600 14px var(--sans);color:var(--teal-dark);padding:8px 16px;border-radius:24px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--teal-dark);color:#fff}
+.tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:#fff6e8;color:var(--p5);border:1px solid #f0d9b5;border-radius:6px;padding:2px 7px}
+.bar{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin:16px 0 4px}.bar i{display:block;height:100%;background:var(--pc);width:0;transition:width .3s}
+.mission{border-left:5px solid var(--pc);background:var(--pc-pale);border-radius:0 12px 12px 0;padding:12px 16px;margin-top:16px;font-size:15px}
+.city{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px}
+input[type=text],input[type=number],select,textarea{font:15px var(--sans);border:1px solid #b9cfc6;border-radius:8px;padding:8px 10px;background:#fff;color:var(--ink)}
+input[type=number]{width:100%}
+textarea{width:100%;min-height:80px;line-height:1.5}
+.pq{border-top:1px solid var(--line);padding:14px 0}
+.pq:first-of-type{border-top:0}
+.lv{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.lv button{border:2px solid var(--line);background:#fff;border-radius:10px;padding:8px 6px;font:600 13px/1.25 var(--sans);color:var(--ink);cursor:pointer}
+.lv button[aria-pressed="true"]{border-color:var(--pc);background:var(--pc);color:#fff}
+.fig{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:12px;background:#fff}
+.fig .hd{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.fig .hd a{font-size:13px;color:var(--pc)}
+.fig .row{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:10px;margin-top:10px}
+.fig label{font-size:12px;color:var(--muted);display:block;margin-bottom:3px}
+.read{margin-top:10px;font-size:14px;font-weight:600;border-radius:8px;padding:6px 10px;display:inline-block}
+.read.b{background:var(--teal-pale);color:var(--teal-dark)}.read.a{background:#f1f4f3;color:var(--muted)}.read.w{background:#fbe9df;color:var(--copper)}
+.grid{display:grid;grid-template-columns:110px 1fr 1fr;grid-template-rows:auto 1fr 1fr;gap:8px;margin-top:14px}
+.grid .ax{font-size:12px;color:var(--muted);text-align:center;align-self:center}
+.grid .cell{border:2px dashed var(--line);border-radius:12px;padding:12px;font-size:14px;min-height:96px;color:var(--muted)}
+.grid .cell b{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
+.grid .cell.on{border:3px solid var(--pc);background:var(--pc-pale);color:var(--ink)}
+.reading{margin-top:16px;border-radius:12px;padding:14px 16px;background:#fff8ec;border:1px solid #f0d9b5}
+.reading b{font:400 19px/1.35 var(--serif)}
+.rl{background:var(--teal-faint);border-radius:10px;padding:10px 12px;margin-top:10px;font-size:15px}
+.rl strong{color:var(--teal-mid)}
+.btn{display:inline-block;border:0;border-radius:30px;background:var(--teal-dark);color:#fff;font:600 15px var(--sans);padding:11px 20px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--teal-dark);border:1px solid var(--teal-dark)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--p5);outline-offset:2px}
+.lo{margin-top:18px;border:2px dashed var(--copper);border-radius:12px;padding:16px 18px;background:#fffaf6}.lo .tagc{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--copper)}.lo .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.lo label{font-size:12px;color:var(--muted);display:block;margin-bottom:3px}.lo .cm{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.lo .cm button{border:2px solid var(--line);background:#fff;border-radius:20px;padding:6px 12px;font:600 13px var(--sans);cursor:pointer;color:var(--ink)}.lo .cm button[aria-pressed="true"]{border-color:var(--copper);background:var(--copper);color:#fff}.lo .msg{margin-top:10px;background:#fbf1ea;border-radius:10px;padding:10px 12px;font-size:15px}
+.privacy{font-size:13px;color:var(--muted);margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+#brief{display:none}
+@media (max-width:680px){h1{font-size:30px}.card{padding:18px}.lv{grid-template-columns:1fr 1fr}.fig .row{grid-template-columns:1fr 1fr}.fig .row>div:last-child{grid-column:1/-1}.grid{grid-template-columns:70px 1fr 1fr}}
+@media print{
+  body{background:#fff;font-size:12.5px}.wrap{padding:0}.screen{display:none!important}
+  #brief{display:block}#brief h1{font-size:26px}#brief table{width:100%;border-collapse:collapse;margin:8px 0}#brief td,#brief th{border:1px solid #ccc;padding:5px 7px;text-align:left;vertical-align:top}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="screen">
+  <div class="eyebrow">Reading Cities Fairly · Section 7 · Bonus Material 2</div>
+  <h1>Your City on This Pillar: Connected</h1>
+  <p class="lede">Set how your city works against what public data shows. You bring your self-check answers and four public figures. The tool shows where practice and evidence agree, where they part ways and what to ask next. For this pillar you also check whether your city moved more than its country. The result is page 7 of your City Evidence Brief.</p>
+  <div class="rolebar">
+    <span>Give me readings as someone who…</span>
+    <div class="seg" role="group" aria-label="Your role">
+      <button type="button" data-role="inside" aria-pressed="true">works inside a city</button>
+      <button type="button" data-role="outside" aria-pressed="false">studies or assesses cities</button>
+    </div>
+  </div>
+  <div class="bar" aria-hidden="true"><i id="barI"></i></div><div class="small muted" id="barT"></div>
+  <div class="mission" id="mission" style="display:none"></div>
+
+  <section class="card">
+    <div class="step">Step 1 · Your practice</div>
+    <h2>Your self-check answers for Connected</h2>
+    <p class="small">Open the PDF you saved in Section 0 and copy your level for the three Connected questions. If you did not take the self-check, answer now for the city you know best.</p>
+    <div class="city"><label for="city" class="small muted">City</label><input type="text" id="city" placeholder="Your city" style="flex:1;min-width:200px"><button type="button" class="btn ghost" id="demo">Show me an example</button><span id="demoTag"></span></div>
+    <div id="practice"></div>
+  </section>
+
+  <section class="card">
+    <div class="step">Step 2 · Your evidence</div>
+    <h2>Four public figures</h2>
+    <p class="small">Two figures come from Eurostat and describe your NUTS 2 region: compare them with your country. Use 2019 or 2023 or later for tourism, not 2020 or 2021. Two come from the EU city survey (<i>Quality of Life in European Cities</i>, 2023), which asked residents of the core city in 83 cities: compare them with the EU average. If your city is not in the survey, choose <b>Not covered for my city</b>.</p>
+    <div id="figs"></div>
+    <div class="lo" id="leftout"></div>
+  </section>
+
+  <section class="card">
+    <div class="step">Step 3 · Practice against evidence</div>
+    <h2>Where your city sits</h2>
+    <div class="grid" id="grid"></div>
+    <div id="reading"></div>
+  </section>
+
+  <section class="card">
+    <div class="step">Step 4 · Three short reflections</div>
+    <h2>What did you notice?</h2>
+    <div id="refl"></div>
+  </section>
+
+  <section class="card">
+    <div class="step">Step 5 · Your brief page</div>
+    <h2>One question for the next meeting</h2>
+    <p class="small" id="qHint"></p>
+    <textarea id="question" placeholder="The question I will ask…"></textarea>
+    <div class="actions"><button type="button" class="btn" id="print">Save page 7 as PDF</button><button type="button" class="btn ghost" id="reset">Clear my answers</button></div>
+  </section>
+  <p class="privacy">Everything you enter stays in this browser. Nothing is sent to anyone. This tool uses only public figures you look up yourself and shows no City Intelligence Index results.</p>
+ </div>
+ <div id="brief"></div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const read=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')||{}}catch(e){return{}}};
+const KEY='rcf_s7_bm2',ROLEKEY='rcf_role';
+let role='inside';try{role=localStorage.getItem(ROLEKEY)||'inside'}catch(e){}
+let S=read(KEY);S.lv=S.lv||{};S.f=S.f||{};S.r=S.r||{};S.sh=S.sh||{};
+const s0=read('rcf_s0_bm2'),s1=read('rcf_s1_bm2');
+if(!S.city)S.city=s1.city||s0.city||'';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}draw()};
+
+const LEVELS=['Not yet','Emerging','Established','Embedded'];
+const PQ=[
+ {id:'C1',q:'Can the city’s main data systems, for example mobility, social services and environment, be combined for one analysis?'},
+ {id:'C2',q:'How does the city use other cities’ experience?'},
+ {id:'C3',q:'How does the city draw on the skills and networks of residents with roots in other countries?'}];
+const QOL='https://ec.europa.eu/regional_policy/information-sources/maps/quality-of-life_en';
+const NC='Not covered for my city';
+const LABELS=['Measured for the city','NUTS 2 figure','Stand-in from another area','Estimate',NC];
+const FIGS=[
+ {id:'tour',n:'Share of tourism nights spent by visitors from abroad',unit:'%',hi:true,tol:3,code:'tour_occ_nin2',src:'Eurostat',cmp:'Your country',dim:'People flows · divide nights by non-residents by all nights'},
+ {id:'noneu',n:'Non-EU citizens, % of the population aged 15 and over',unit:'%',hi:true,tol:1,code:'lfst_r_lfsd2pwn',src:'Eurostat',cmp:'Your country',dim:'People flows · a stock: who lives here now'},
+ {id:'pt',n:'Residents satisfied with public transport in their city',unit:'%',hi:true,tol:3,url:QOL,src:'EU city survey',cmp:'EU average',dim:'Transport connectivity'},
+ {id:'mig',n:'Residents who say their city is a good place to live for migrants from other countries',unit:'%',hi:true,tol:3,url:QOL,src:'EU city survey',cmp:'EU average',dim:'Digital connectivity and openness · how welcoming residents find their city'}];
+const link=c=>`https://ec.europa.eu/eurostat/databrowser/view/${c}/default/table?lang=en`;
+const furl=f=>f.url||link(f.code);
+
+function readingOf(f){const v=S.f[f.id]||{};if(v.l===NC)return 'x';if(v.c===''||v.c==null||v.n===''||v.n==null)return null;const d=(+v.c)-(+v.n);if(Math.abs(d)<=(f.tol??1))return 'a';return (d>0)===f.hi?'b':'w'}
+const RTXT={b:'Better than the comparison',a:'Around the comparison',w:'Worse than the comparison'};
+function practiceScore(){const v=PQ.map(p=>S.lv[p.id]).filter(x=>x!=null);return v.length===3?v.reduce((a,b)=>a+b,0)/3:null}
+function covered(){return FIGS.filter(f=>readingOf(f)!=='x').length}
+function evidenceScore(){const r=FIGS.map(readingOf);if(r.some(x=>!x))return null;const k=r.filter(x=>x!=='x');if(k.length<2)return null;return k.reduce((a,x)=>a+(x==='b'?1:x==='w'?-1:0),0)}
+function box(){const p=practiceScore(),e=evidenceScore();if(p==null||e==null)return null;const ps=p>=2.5,es=e>=1;return ps&&!es?'pa':!ps&&es?'ea':ps&&es?'bs':'bw'}
+const BOX={
+ pa:{t:'Practice ahead of evidence',q:'Which practice would residents or visitors notice first?',
+   inside:'Your practice is stronger than the figures. Openness figures move slowly and history sets many of them. Ask which practice a resident born abroad or a visitor would notice first.',
+   outside:'Practice reads stronger than the figures. Test two explanations: the practice is recent, or the figures reflect history and geography more than today’s choices.'},
+ ea:{t:'Evidence ahead of practice',q:'What does the city itself do with these links?',
+   inside:'The figures look open while the practice is thin. A capital, an airport or a university can make a city look connected. Ask what the city itself does with these links.',
+   outside:'Open figures with weak practice suggest the links belong to others: a hub airport, a university, national migration. Check before crediting the city.'},
+ bs:{t:'Both strong',q:'Which link depends on one institution?',
+   inside:'Practice and evidence agree. The risk is that the city’s links rest on one partner city, one university or one person. Ask what is written down and budgeted.',
+   outside:'Practice and evidence agree. Check that the survey figures cover the city and that tourism figures are not from a pandemic year.'},
+ bw:{t:'Both weak',q:'Which one link would you start with: a peer city, a residents’ network or a shared data standard?',
+   inside:'Practice and evidence agree that this pillar is thin. Choose the one practice from the self-check that your team could improve this year and link it to one figure.',
+   outside:'Both sources point the same way, which makes the finding robust. Name the dimension where the gap is widest. It is where a study would add most.'}};
+const REFL=[
+ {id:'r1',q:'What surprised you when you set practice against evidence?',h:{inside:'Think of what your team would have guessed before you looked.',outside:'Think of what your usual dataset would have shown on its own.'}},
+ {id:'r2',q:'Which of your four figures is least sure and why?',h:{inside:'Look at its label and at how far its territory is from the city you govern.',outside:'Look at its label and at whether it is a stand-in for some cities in your sample.'}},
+ {id:'r3',q:'Which residents’ international links does the city not yet use?',h:{inside:'Think of diaspora networks, foreign students and international staff at local firms.',outside:'Think of which residents a figure on people born abroad counts but never asks.'}}];
+
+function rl(t){return `<div class="rl"><strong>${role==='inside'?'If you work inside a city':'If you study or assess cities'}:</strong> ${t}</div>`}
+function progress(){let n=0,tot=3+FIGS.length+REFL.length+1;PQ.forEach(p=>{if(S.lv[p.id]!=null)n++});FIGS.forEach(f=>{const g=readingOf(f);if(g==='x'||(g&&(S.f[f.id]||{}).l))n++});REFL.forEach(r=>{if((S.r[r.id]||'').trim().length>20)n++});if((S.question||'').trim().length>20)n++;return Math.round(n/tot*100)}
+
+function draw(){
+  $$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===role));
+  const pc=progress();$('#barI').style.width=pc+'%';$('#barT').textContent=pc+'% complete';
+  const dep=(s1.dep||{}).con;
+  if(s1.mission&&(dep==='crit'||dep==='some')){$('#mission').style.display='block';$('#mission').innerHTML=`<b>Your mission leans on this pillar.</b> In Section 1 you rated Connected as ${dep==='crit'?'critical':'somewhat important'} for: “${esc(s1.mission)}”`}
+  if(document.activeElement!==$('#city'))$('#city').value=S.city||'';
+  $('#demoTag').innerHTML=S.demo?'<span class="tag">Invented for training, not real data</span>':'';
+  $('#practice').innerHTML=PQ.map(p=>`<div class="pq"><h3>${esc(p.q)}</h3><div class="lv" role="group" aria-label="${esc(p.q)}">${LEVELS.map((l,i)=>`<button type="button" data-lv="${p.id}" data-v="${i+1}" aria-pressed="${S.lv[p.id]===i+1}">${l}</button>`).join('')}</div></div>`).join('');
+  $('#figs').innerHTML=FIGS.map(f=>{const v=S.f[f.id]||{},r=readingOf(f);return `<div class="fig"><div class="hd"><h3>${esc(f.n)}</h3><a href="${furl(f)}" target="_blank" rel="noopener">Open ${f.src==='Eurostat'?'':'the '}${esc(f.src)} ↗</a></div><div class="small muted">${esc(f.dim)} · ${f.hi?'Higher is better':'Lower is better'}</div>
+   <div class="row"><div><label for="c_${f.id}">Your city (${f.unit})</label><input type="number" step="0.1" id="c_${f.id}" data-f="${f.id}" data-k="c" value="${esc(v.c)}"></div><div><label for="n_${f.id}">${esc(f.cmp)} (${f.unit})</label><input type="number" step="0.1" id="n_${f.id}" data-f="${f.id}" data-k="n" value="${esc(v.n)}"></div><div><label for="l_${f.id}">Label</label><select id="l_${f.id}" data-f="${f.id}" data-k="l"><option value="">Choose the label…</option>${LABELS.map(l=>`<option ${v.l===l?'selected':''}>${l}</option>`).join('')}</select></div></div>
+   ${r==='x'?`<span class="read a">Not covered: left out of the reading</span>`:r?`<span class="read ${r}">${RTXT[r]}${f.cmp==='EU average'?' (EU average)':''}</span>`:''}${v.l&&v.l!=='Measured for the city'&&v.l!==NC?`<span class="small muted" style="margin-left:8px">Read it as describing a wider area than your city.</span>`:''}</div>`}).join('');
+  const sh=S.sh,num=x=>x!==''&&x!=null&&!isNaN(+x);
+  const shift=(num(sh.c0)&&num(sh.c1)&&num(sh.n0)&&num(sh.n1))?((+sh.c1-+sh.c0)-(+sh.n1-+sh.n0)):null;
+  const shK=shift==null?null:Math.abs(shift)<=3?'same':shift>0?'more':'less';
+  const shMsg={same:'About the same rise as the country: a shared shift. No evidence yet that a local policy worked.',more:'Your region moved more than the country. Now ask what the city did that similar cities did not.',less:'Your region moved less than the country. Ask what held it back.'};
+  $('#leftout').innerHTML=`<div class="tagc">Did your city move more than the country?</div><h3 style="margin-top:4px">A change everyone shares is not yet a local success</h3><p class="small" style="margin:4px 0 0">Look up the share of people who bought online in the last 12 months, for your region and your country, in 2019 and in the latest year. This block does not count in your reading below. It goes onto your brief page.</p>
+   <div class="row"><div><label for="sh_c0">Region, 2019 (%)</label><input type="number" step="0.1" id="sh_c0" data-sh="c0" value="${esc(sh.c0)}"></div><div><label for="sh_c1">Region, latest year (%)</label><input type="number" step="0.1" id="sh_c1" data-sh="c1" value="${esc(sh.c1)}"></div></div>
+   <div class="row"><div><label for="sh_n0">Country, 2019 (%)</label><input type="number" step="0.1" id="sh_n0" data-sh="n0" value="${esc(sh.n0)}"></div><div><label for="sh_n1">Country, latest year (%)</label><input type="number" step="0.1" id="sh_n1" data-sh="n1" value="${esc(sh.n1)}"></div></div>
+   <p class="small muted" style="margin:6px 0 0"><a href="${link('isoc_r_blt12_i')}" target="_blank" rel="noopener">Open Eurostat ↗</a> Choose individuals who bought or ordered goods or services online in the last 12 months.</p>
+   ${shK?`<p style="margin:10px 0 0"><b>Region: ${(+sh.c1-+sh.c0>=0?'+':'')}${(+sh.c1-+sh.c0).toFixed(1)} points · Country: ${(+sh.n1-+sh.n0>=0?'+':'')}${(+sh.n1-+sh.n0).toFixed(1)} points.</b> ${shMsg[shK]}</p>`:''}`;
+  const bx=box();
+  const cell=(k,label)=>`<div class="cell ${bx===k?'on':''}"><b>${BOX[k].t}</b>${BOX[k].q}</div>`;
+  $('#grid').innerHTML=`<div></div><div class="ax">Evidence weaker than the comparison</div><div class="ax">Evidence as good as or better than the comparison</div>
+   <div class="ax">Practice Established or Embedded</div>${cell('pa')}${cell('bs')}
+   <div class="ax">Practice Not yet or Emerging</div>${cell('bw')}${cell('ea')}`;
+  const silent=covered()<2;
+  $('#reading').innerHTML=silent&&FIGS.every(f=>readingOf(f))?`<div class="reading"><b>For ${esc(S.city||'your city')} too few figures are covered for a reading.</b><p style="margin:6px 0 0">Your self-check answers are the evidence for now. Look for local figures on visitors, residents and transport.</p></div>`:bx?`<div class="reading"><b>${esc(S.city||'Your city')}: ${BOX[bx].t.toLowerCase()}.</b><p style="margin:6px 0 0">${BOX[bx].q}</p></div>${rl(BOX[bx][role])}`:`<p class="small muted" style="margin-top:12px">Complete steps 1 and 2 to see where your city sits. Practice counts as strong when your three answers average Established or above. Evidence counts as strong when more figures are better than the comparison than worse. Figures marked Not covered are left out; at least two are needed.</p>`;
+  $('#refl').innerHTML=REFL.map(r=>`<div class="pq"><h3>${esc(r.q)}</h3><p class="small muted" style="margin:0 0 6px">${esc(r.h[role])}</p><textarea data-r="${r.id}">${esc(S.r[r.id]||'')}</textarea></div>`).join('');
+  $('#qHint').textContent=bx?(role==='inside'?'Suggested: ':'Suggested for your study: ')+(role==='inside'?{pa:'“Which of our practices would a resident born abroad notice first?”',ea:'“What does the city itself do with the links the airport and the university bring?”',bs:'“Which of our international links rests on one partner or one person?”',bw:'“Which one link do we start with this year: a peer city, a residents’ network or a shared data standard?”'}[bx]:{pa:'“Are the figures lagging behind recent practice?”',ea:'“Whose links are these: the city’s, the university’s or the airport’s?”',bs:'“Do the survey figures cover the city and are the tourism figures free of pandemic years?”',bw:'“Which evidence would show what the city does with its links?”'}[bx]):(role==='inside'?'What to ask your international relations or data team.':'What your study should add to see the city’s own links.');
+  if(document.activeElement!==$('#question'))$('#question').value=S.question||'';
+  brief();bind();
+}
+function bind(){
+  $$('[data-lv]').forEach(b=>b.onclick=()=>{S.lv[b.dataset.lv]=+b.dataset.v;S.demo=false;save()});
+  $$('[data-f]').forEach(el=>el.onchange=()=>{const f=el.dataset.f;S.f[f]=S.f[f]||{};S.f[f][el.dataset.k]=el.value;S.demo=false;save()});
+  $$('[data-sh]').forEach(el=>el.onchange=()=>{S.sh[el.dataset.sh]=el.value;S.demo=false;save()});
+  $$('[data-r]').forEach(t=>t.oninput=()=>{S.r[t.dataset.r]=t.value;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}const pc=progress();$('#barI').style.width=pc+'%';$('#barT').textContent=pc+'% complete';brief()});
+}
+$('#city').oninput=e=>{S.city=e.target.value;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}brief()};
+$('#question').oninput=e=>{S.question=e.target.value;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}const pc=progress();$('#barI').style.width=pc+'%';$('#barT').textContent=pc+'% complete';brief()};
+$('#demo').onclick=()=>{S={...S,city:'Harbour City',demo:true,lv:{C1:2,C2:3,C3:2},
+  f:{tour:{c:'58',n:'44',l:'NUTS 2 figure'},noneu:{c:'9.5',n:'6.2',l:'NUTS 2 figure'},pt:{c:'61',n:'64',l:'Measured for the city'},mig:{c:'55',n:'57',l:'Measured for the city'}},
+  sh:{c0:'68',c1:'78',n0:'62',n1:'72'},
+  r:{r1:'Visitors from abroad and non-EU residents are above the country, yet residents rate transport and the welcome for migrants a little below the EU average.',r2:'Non-EU citizens: it is a stock built over decades and says little about how welcome people feel today.',r3:'International students at the university, who leave after graduating without any link to the city.'},
+  question:'What does the city itself do with the links the airport and the university bring?'};save()};
+$('#reset').onclick=()=>{if(confirm('Clear everything you entered on this page?')){S={lv:{},f:{},r:{},sh:{},city:s1.city||s0.city||''};save()}};
+$('#print').onclick=()=>{brief();window.print()};
+function brief(){
+  const bx=box();
+  $('#brief').innerHTML=`<div style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#0F6E56">City Evidence Brief · page 7 · ${esc(S.city||'')}${S.demo?' · Invented for training, not real data':''}</div>
+  <h1>7. Connected: where is openness counted?</h1>
+  <h3>Practice (self-check)</h3><table><tbody>${PQ.map(p=>`<tr><td>${esc(p.q)}</td><td style="width:22%">${S.lv[p.id]?LEVELS[S.lv[p.id]-1]:'—'}</td></tr>`).join('')}</tbody></table>
+  <h3>Evidence (public figures)</h3><table><thead><tr><th>Figure</th><th>City</th><th>Comparison</th><th>Label</th><th>Reading</th></tr></thead><tbody>${FIGS.map(f=>{const v=S.f[f.id]||{},r=readingOf(f);return `<tr><td>${esc(f.n)}</td><td>${esc(v.c)}</td><td>${esc(v.n)}</td><td>${esc(v.l||'')}</td><td>${r==='x'?'Not covered':r?RTXT[r]:''}</td></tr>`}).join('')}</tbody></table>
+  <h3>Did my city move more than the country?</h3><p>${(()=>{const s=S.sh,ok=['c0','c1','n0','n1'].every(k=>s[k]!==''&&s[k]!=null);if(!ok)return 'Not filled in.';const dc=+s.c1-+s.c0,dn=+s.n1-+s.n0,d=dc-dn;return `Online buying, 2019 to latest year: region ${dc>=0?'+':''}${dc.toFixed(1)} points, country ${dn>=0?'+':''}${dn.toFixed(1)} points. `+(Math.abs(d)<=3?'A shared shift.':d>0?'The region moved more than the country.':'The region moved less than the country.')})()}</p>
+  <h3>Practice against evidence</h3><p>${bx?`<b>${BOX[bx].t}.</b> ${BOX[bx].q}`:'Not yet complete.'}</p>
+  <h3>Reflections</h3>${REFL.map(r=>`<p><b>${esc(r.q)}</b><br>${esc(S.r[r.id]||'')}</p>`).join('')}
+  <h3>One question for the next meeting</h3><p>${esc(S.question||'')}</p>
+  <p style="font-size:10px;color:#666">Reading Cities Fairly · Section 7 · Figures looked up by the learner from public sources. No City Intelligence Index results are shown.</p>`;
+}
+function setRole(r){role=r;try{localStorage.setItem(ROLEKEY,r)}catch(e){}draw()}
+$$('.rolebar .seg button').forEach(b=>b.onclick=()=>setRole(b.dataset.role));
+draw();
+</script>
+</body>
+</html>

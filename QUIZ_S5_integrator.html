@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 5 · Quiz · Reading Cities Fairly</title>
+<style>
+:root{
+  --teal-dark:#085041;--teal-mid:#0F6E56;--teal:#1D9E75;--teal-pale:#E1F5EE;--teal-faint:#F0FAF6;
+  --p1:#185FA5;--p2:#534AB7;--p3:#3B6D11;--p4:#D85A30;--p5:#BA7517;--p6:#993556;
+  --copper:#B5653A;
+  --ink:#1c2b27;--muted:#5b6b66;--line:#d6e4de;--paper:#fff;
+  --l1:#0F6E56;--l2:#185FA5;--l3:#BA7517;--l4:#993556;
+  --serif:Georgia,"Times New Roman",serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--teal-faint);color:var(--ink);font:16px/1.6 var(--sans)}
+.wrap{max-width:860px;margin:0 auto;padding:28px 20px 60px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-mid);font-weight:600}
+h1{font:400 38px/1.15 var(--serif);color:var(--teal-dark);margin:6px 0 8px}
+h2{font:400 26px/1.25 var(--serif);color:var(--teal-dark);margin:0 0 6px}
+h3{font:600 17px/1.35 var(--sans);margin:0 0 4px}
+.lede{font-size:18px;max-width:700px;margin:0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px;margin:22px 0;box-shadow:0 1px 2px rgba(8,80,65,.05)}
+.muted{color:var(--muted)}.small{font-size:14px}
+.rolebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 0}
+.rolebar span{font-size:14px;color:var(--muted)}
+.seg{display:inline-flex;background:var(--teal-pale);border-radius:30px;padding:4px}
+.seg button{border:0;background:transparent;font:600 14px var(--sans);color:var(--teal-dark);padding:8px 16px;border-radius:24px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--teal-dark);color:#fff}
+.tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:#fff6e8;color:var(--p5);border:1px solid #f0d9b5;border-radius:6px;padding:2px 7px}
+/* progress */
+.prog{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:18px}
+.prog .part{display:flex;flex-direction:column;gap:5px}
+.prog .part small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.prog .dots{display:flex;gap:5px}
+.prog .dots button{width:26px;height:8px;border-radius:4px;border:0;background:var(--line);padding:0;cursor:pointer}
+.prog .dots button.done{background:var(--teal)}
+.prog .dots button.now{outline:2px solid var(--teal-dark);outline-offset:2px}
+.qhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.qnum{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-mid);font-weight:600}
+.qtype{font-size:12px;color:var(--muted)}
+.stem{font:400 22px/1.4 var(--serif);margin:10px 0 6px;color:var(--ink)}
+.ctx{background:var(--teal-faint);border-radius:10px;padding:12px 14px;margin:12px 0 4px;font-size:15px}
+.hint{font-size:14px;color:var(--muted);margin:6px 0 0}
+/* answers */
+.opts{display:grid;gap:8px;margin-top:14px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:11px 14px;font:15px/1.45 var(--sans);cursor:pointer;width:100%}
+.opt:hover:not(:disabled){border-color:var(--teal-mid)}
+.opt:disabled{cursor:default}
+.opt .mk{flex:0 0 18px;height:18px;border-radius:50%;border:2px solid var(--muted);margin-top:2px}
+.opt.multi .mk{border-radius:4px}
+.opt.sel{border-color:var(--teal-dark);background:var(--teal-faint)}
+.opt.sel .mk{background:var(--teal-dark);border-color:var(--teal-dark)}
+.opt.right{border-color:var(--teal);background:var(--teal-pale)}
+.opt.right .mk{background:var(--teal);border-color:var(--teal)}
+.opt.wrong{border-color:var(--p4);background:#fdeee8}
+.opt.wrong .mk{background:var(--p4);border-color:var(--p4)}
+.opt.faded{opacity:.55}
+.rows{display:grid;gap:10px;margin-top:14px}
+.row{display:grid;grid-template-columns:1fr 230px;gap:12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
+.row.right{border-color:var(--teal);background:var(--teal-pale)}
+.row.wrong{border-color:var(--p4);background:#fdeee8}
+.row .was{display:block;font-size:12px;color:var(--p4);margin-top:3px}
+select,textarea{font:15px var(--sans);border:1px solid #b9cfc6;border-radius:8px;padding:8px;width:100%;background:#fff;color:var(--ink)}
+textarea{min-height:110px;line-height:1.5}
+.slider{margin-top:18px}
+.slider input[type=range]{width:100%;accent-color:var(--teal-dark)}
+.slider .val{font:400 40px/1 var(--serif);color:var(--teal-dark)}
+.btn{display:inline-block;border:0;border-radius:30px;background:var(--teal-dark);color:#fff;font:600 15px var(--sans);padding:11px 20px;cursor:pointer}
+.btn:disabled{opacity:.35;cursor:default}
+.btn.ghost{background:#fff;color:var(--teal-dark);border:1px solid var(--teal-dark)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--p5);outline-offset:2px}
+/* feedback */
+.fb{margin-top:18px;border-radius:12px;background:#fff;border:1px solid var(--line);border-left:6px solid var(--teal);padding:16px 18px}
+.fb.miss{border-left-color:var(--p5)}
+.verdict{font:400 20px/1.3 var(--serif);color:var(--teal-dark);margin:0 0 6px}
+.fb.miss .verdict{color:#8a5a12}
+.fb p{margin:0 0 8px}
+.aha{margin-top:12px;background:#fff8ec;border-radius:10px;padding:12px 14px;border:1px solid #f0d9b5}
+.aha small{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--p5);font-weight:700;margin-bottom:2px}
+.aha b{font:400 19px/1.35 var(--serif);color:var(--ink)}
+.rl{background:var(--teal-faint);border-radius:10px;padding:10px 12px;margin-top:10px;font-size:15px}
+.rl strong{color:var(--teal-mid)}
+.vis{margin:14px 0 4px;text-align:center}
+.vis svg{max-width:100%;height:auto}
+.vis figcaption{font-size:13px;color:var(--muted)}
+.model{background:var(--teal-faint);border-radius:10px;padding:12px 14px;margin-top:10px}
+.checks label{display:flex;gap:8px;align-items:flex-start;margin:6px 0;cursor:pointer}
+.checks input{margin-top:5px;accent-color:var(--teal-dark)}
+.mine{border-left:4px solid var(--teal-mid);padding:6px 12px;margin:10px 0;font-style:italic;background:#fff}
+/* end */
+.big{font:400 44px/1 var(--serif);color:var(--teal-dark)}
+.keeps{list-style:none;margin:14px 0 0;padding:0;counter-reset:k}
+.keeps li{position:relative;padding:10px 12px 10px 44px;border-bottom:1px solid var(--line)}
+.keeps li:before{counter-increment:k;content:counter(k);position:absolute;left:8px;top:10px;width:24px;height:24px;border-radius:50%;background:var(--teal-pale);color:var(--teal-dark);font:600 13px/24px var(--sans);text-align:center}
+.keeps li.second:before{background:#fff1dc;color:#8a5a12}
+.keeps li span{display:block;font-size:13px;color:var(--muted)}
+.legend{font-size:13px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin:0 4px 0 10px}
+.privacy{font-size:13px;color:var(--muted);margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+.printonly{display:none}
+@media (max-width:680px){h1{font-size:30px}.card{padding:18px}.stem{font-size:19px}.row{grid-template-columns:1fr}.opts.two{grid-template-columns:1fr}}
+@media print{body{background:#fff}.wrap{padding:0}.no-print{display:none!important}.card{border:0;box-shadow:none;padding:0;margin:0}.printonly{display:block}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="no-print">
+    <div class="eyebrow">Reading Cities Fairly · Section 5 · Quiz</div>
+    <h1>Integrator: What Leaves No Trace?</h1>
+    <p class="lede">This quiz asks what the Integrator data can see and what it leaves out. 8 questions, one about your own city. Every answer opens an explanation, so a miss teaches as much as a hit. Several answers turn on whether the data is silent or says no.</p>
+    <div class="rolebar">
+      <span>Explain it to me as someone who…</span>
+      <div class="seg" role="group" aria-label="Your role">
+        <button type="button" data-role="inside" aria-pressed="true">works inside a city</button>
+        <button type="button" data-role="outside" aria-pressed="false">studies or assesses cities</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="card" id="play">
+    <div class="prog no-print" id="prog"></div>
+    <div id="stage"></div>
+  </section>
+
+  <p class="privacy no-print">Your answers stay in this browser. Nothing is sent to anyone. <span class="tag">Invented for training, not real data</span> Harbour City and Old Mill Metro are invented. The Copenhagen figures come from the city’s own reports and Yale e360.</p>
+</div>
+
+<script>
+const KEY='rcf_s5_quiz',ROLEKEY='rcf_role';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let role='inside';try{role=localStorage.getItem(ROLEKEY)||'inside'}catch(e){}
+let S={i:-1,a:{},open:'',checks:[]};
+try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&o.a)S=Object.assign(S,o)}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+const DIMS=['Quality of government','Public services','Safety','Coordination and cooperation','Transparency and accountability'];
+const PARTS={A:'Part A · See the pillar',B:'Part B · Read the evidence',C:'Part C · Judge'};
+
+/* ---------- visuals ---------- */
+const VIS={
+  A2:()=>{let d='';const cols=30;for(let i=0;i<300;i++){const x=14+(i%cols)*16.5,y=18+Math.floor(i/cols)*13;d+=`<circle cx="${x}" cy="${y}" r="5" fill="${i<130?'#3B6D11':'#d6e4de'}"/>`}
+   const s=`<svg viewBox="0 0 520 175" role="img" aria-label="About 300 planned projects; about 170 cancelled in 2024">${d}
+   <text x="14" y="160" font-family="Helvetica Neue,Arial" font-size="13" fill="#5b6b66">Dark: about 130 kept · Light: about 170 projects and studies cancelled, December 2024. Illustrative; sources: City of Copenhagen, Yale e360</text></svg>`;
+   return `<figure class="vis">${s}</figure>`}
+};
+
+/* ---------- questions ---------- */
+const Q=[
+{id:'A1',part:'A',type:'tf',kind:'True or false',
+ stem:'No public data on coordination exists for a city.',
+ q:'True or false: the city is poorly coordinated.',answer:false,
+ fb:'<p><b>False.</b> Most of the coordination dimension has no measure that covers cities in both years, so for most cities the data is silent.</p><p>Silence is a gap in the evidence. It says nothing about whether departments work together.</p>',
+ keep:'A missing measure is not a weak city.',
+ roles:{inside:'If your city coordinates well, the only record may be the one you keep.',outside:'Report gaps as gaps. Do not fill them with the other dimensions.'}},
+
+{id:'A2',part:'A',type:'slider',kind:'Estimate',min:0,max:300,start:50,unit:'',tol:25,
+ stem:'After a flood in 2011 Copenhagen planned about 300 projects to manage heavy rain. In 2024, after a change in national rules, the city council cancelled some of them.',
+ q:'Go with your instinct: how many projects and studies were cancelled?',answer:170,
+ fb:'<p><b>About 170 projects and studies.</b> The plan was agreed with the city’s water utility and with Frederiksberg, the neighbouring municipality. Then national rules changed how it could be paid for.</p><p>The joint plan, the agreement with a neighbour and the rule that undid much of it: none of this appears in any public indicator.</p>',
+ vis:'A2',
+ keep:'Coordination between levels of government can make or undo a plan and leave no trace in the data.',
+ roles:{inside:'Which of your plans depends on a rule set at another level? Who watches that rule?',outside:'When a city plan stalls, check what changed at regional or national level before you judge the city.'}},
+
+{id:'A3',part:'A',type:'mc',kind:'Multiple choice',
+ stem:'Four things a city does.',
+ q:'Which one leaves a record in public data that can be compared across cities?',
+ opts:['Whether departments share budgets on a problem.','How many offers the city’s public tenders receive.','Whether evidence changes a policy.','How the city works with the national government.'],answer:1,
+ fb:'<p><b>How many offers the city’s public tenders receive.</b> Every public tender published at EU level records it, so procurement is one of the few Integrator windows close to the city’s own administration.</p><p>Shared budgets, the use of evidence and work with the national government leave no comparable public record. They are exactly what the self-check asks about.</p>',
+ keep:'Procurement is one of the few places where the city’s own administration leaves a public trace.',
+ roles:{inside:'Your procurement records are public evidence about you. Know what they show before others do.',outside:'Procurement data is close to the city. Use it, with its limits.'}},
+
+{id:'B1',part:'B',type:'match',kind:'Match and sort',
+ stem:'Five figures from the Integrator pillar.',
+ q:'Which dimension does each belong to?',
+ rows:[
+  {t:'A Europe-wide survey score on the quality and impartiality of public services',a:[0]},
+  {t:'Children in early childhood education',a:[1]},
+  {t:'Road deaths',a:[2]},
+  {t:'Buying together with other public bodies',a:[3]},
+  {t:'Contracts awarded without a call for competition',a:[4]}],
+ choices:DIMS,
+ fb:'<p><b>The survey score is Quality of government. Early childhood education is a Public service. Road deaths are Safety. Joint buying is one of the two windows on Coordination and cooperation. Contracts without a call for competition are Transparency and accountability.</b></p><p>Only the coordination dimension is this thin: two measures where the others have five.</p>',
+ keep:'Four dimensions are well measured. The one at the heart of the pillar is not.',
+ roles:{inside:'Which of your city’s joint efforts would show up in any of these figures?',outside:'Weigh the coordination dimension by its evidence, not by its label.'}},
+
+{id:'B2',part:'B',type:'mc',kind:'Multiple choice',
+ stem:'In Old Mill Metro the share of local public tenders that received a single offer rose from 20% to 35%.',
+ q:'What is the fairest reading?',
+ opts:['Corruption has increased.','It is a warning light. Check market size, tender design and deadlines and look at contracts awarded without a call before drawing a conclusion.','It means nothing. Ignore it.','Firms are no longer interested in the city.'],answer:1,
+ fb:'<p><b>A rising single-offer share is a warning light.</b> It can mean tenders written for one supplier. It can also mean a small market, specialised services or short deadlines.</p><p>Reading it as proof of corruption goes beyond the evidence. Ignoring it misses a real signal. Checking why is the fair response.</p>',
+ keep:'A single offer is a warning light, not a verdict.',
+ roles:{inside:'Ask your procurement team for the tenders with one offer and the reason for each.',outside:'Pair single-offer shares with no-call shares and market size before ranking anyone.'}},
+
+{id:'B3',part:'B',type:'mc',kind:'Multiple choice',
+ stem:'In a survey, the share of Harbour City residents who say they were assaulted in the past year rose from 2% to 4%.',
+ q:'What is the fairest reading?',
+ opts:['Violence in Harbour City has doubled.','Few people in any sample have been assaulted, so small numbers move a lot. Check deaths from assault over three years and police records before concluding.','The survey is wrong and should be dropped.','Residents now report more because they trust the police.'],answer:1,
+ fb:'<p><b>Only a small share of any sample has been assaulted,</b> so a change from 2% to 4% may rest on a handful of answers. These items are flagged for small samples.</p><p>Deaths from assault averaged over three years and police records help show whether the change is real. Dropping the survey throws away evidence. The other readings go beyond it.</p>',
+ keep:'When few people in a sample have something to report, small numbers move a lot.',
+ roles:{inside:'Before announcing a rise or a fall in crime, check it against a second source.',outside:'Report sample-based victimisation figures with their flag.'}},
+
+{id:'C1',part:'C',type:'mc',kind:'Judgement',
+ stem:'A city’s team answers “Shared goals, data and budgets on key issues” (Embedded) for how departments handle problems that cross their borders. Public data on coordination for the city is almost empty.',
+ q:'What is the fairest reading?',
+ opts:['The self-check is wrong, because the data does not confirm it.','The data can neither confirm nor contradict the answer. Ask what records would show the shared goals, data and budgets.','The city is well coordinated, because the self-check says so.','Coordination cannot be assessed, so drop the question.'],answer:1,
+ fb:'<p><b>Where public data is silent, it can neither confirm nor contradict a self-check answer.</b> The fair next step is to ask for the records that would show the practice: joint budget lines, shared data, minutes of joint teams.</p><p>Treating silence as a no, or the self-check as proof, both go beyond the evidence.</p>',
+ keep:'Where the data is silent, ask for the record that would speak.',
+ roles:{inside:'Name one document that would prove your answer to an outsider.',outside:'Ask cities for that document. It is better evidence than any proxy.'}},
+
+{id:'C2',part:'C',type:'open',kind:'Your city',
+ stem:'Now your own city.',
+ q:'Name one piece of coordination in your city this year, success or failure, that no public dataset records. What simple record would make it visible next year?',
+ keep:'For coordination, the evidence I keep may be the only evidence there is.'}
+];
+const SCORED=Q.filter(q=>q.type!=='open');
+
+/* ---------- role ---------- */
+function setRole(r){role=r;try{localStorage.setItem(ROLEKEY,r)}catch(e){}$$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===r));draw()}
+$$('.rolebar .seg button').forEach(b=>b.onclick=()=>setRole(b.dataset.role));
+
+/* ---------- checking ---------- */
+function grade(q,v){
+  if(q.type==='tf')return v===q.answer?1:0;
+  if(q.type==='mc')return v===q.answer?1:0;
+  if(q.type==='slider')return Math.abs(v-q.answer)<=q.tol?1:0;
+  if(q.type==='multi'){const hit=q.opts.every((_,k)=>v.includes(k)===q.answer.includes(k));if(hit)return 1;const good=v.filter(k=>q.answer.includes(k)).length,bad=v.length-good;return good>=2&&bad===0?.5:0}
+  if(q.type==='match'){const n=q.rows.filter((r,k)=>r.a.includes(+v[k])).length;return n===q.rows.length?1:(n>=q.rows.length-1?.5:0)}
+  return 1;
+}
+
+/* ---------- drawing ---------- */
+let draft=null;
+function prog(){
+  let h='';['A','B','C'].forEach(p=>{h+=`<div class="part"><small>${PARTS[p]}</small><div class="dots">`+Q.map((q,k)=>q.part!==p?'':`<button type="button" aria-label="Question ${k+1}" class="${S.a[q.id]?'done':''} ${S.i===k?'now':''}" data-go="${k}"></button>`).join('')+'</div></div>'});
+  $('#prog').innerHTML=h;$('#prog').style.display=S.i<0?'none':'flex';
+  $$('#prog [data-go]').forEach(b=>b.onclick=()=>{S.i=+b.dataset.go;draft=null;save();draw()});
+}
+function intro(){
+  const n=Object.keys(S.a).length;
+  return `<h2>Before you start</h2>
+  <p>Answer each question, then read the explanation. Each one ends with a line worth keeping and a note for your role. At the end you get all eight lines on one page.</p>
+  <p class="small muted">There is no pass mark. A miss shows where your instinct and the evidence part ways, which is the most useful thing a quiz can tell you.</p>
+  <div class="actions"><button class="btn" id="go">${n?'Continue where I left off':'Start the quiz'}</button>${n?'<button class="btn ghost" id="reset">Start again</button>':''}</div>`;
+}
+function fbBlock(q,v){
+  const g=grade(q,v);
+  const verdict=g===1?(q.type==='slider'?'Close. Your instinct was well calibrated.':'Yes, you saw it.'):g===.5?'Partly. Look at what you missed.':(q.type==='slider'?`Your guess: ${v}${q.unit}. The answer is ${q.answer}${q.unit}.`:'Not quite. This one is worth a second look.');
+  return `<div class="fb ${g===1?'':'miss'}"><p class="verdict">${verdict}</p>${q.fb}${q.vis?VIS[q.vis]():''}
+   <div class="aha"><small>Keep this</small><b>${esc(q.keep)}</b></div>
+   <div class="rl"><strong>${role==='inside'?'If you work inside a city':'If you study or assess cities'}:</strong> ${esc(q.roles[role])}</div></div>`;
+}
+function qView(k){
+  const q=Q[k],done=S.a[q.id],v=done?done.v:draft;
+  let h=`<div class="qhead"><span class="qnum">Question ${k+1} of ${Q.length}</span><span class="qtype">${q.kind}</span></div>
+  <p class="stem">${esc(q.stem)}</p><p style="font-weight:600;margin:10px 0 0">${esc(q.q)}</p>`;
+  if(q.type==='tf'){
+    h+='<div class="opts two">'+[true,false].map(b=>{let c='opt';if(done){c+=b===q.answer?' right':(v===b?' wrong':' faded')}else if(v===b)c+=' sel';return `<button type="button" class="${c}" data-v="${b}" ${done?'disabled':''}><span class="mk"></span>${b?'True':'False'}</button>`}).join('')+'</div>';
+  }
+  if(q.type==='mc'){
+    h+='<div class="opts">'+q.opts.map((o,j)=>{let c='opt';if(done){c+=j===q.answer?' right':(v===j?' wrong':' faded')}else if(v===j)c+=' sel';return `<button type="button" class="${c}" data-v="${j}" ${done?'disabled':''}><span class="mk"></span>${esc(o)}</button>`}).join('')+'</div>';
+  }
+  if(q.type==='multi'){
+    const cur=v||[];
+    h+='<p class="hint">Choose every option that applies, then check.</p><div class="opts">'+q.opts.map((o,j)=>{let c='opt multi';const on=cur.includes(j),ok=q.answer.includes(j);if(done){c+=ok?' right':(on?' wrong':' faded')}else if(on)c+=' sel';return `<button type="button" class="${c}" data-m="${j}" aria-pressed="${on}" ${done?'disabled':''}><span class="mk"></span>${esc(o)}${done&&ok&&!on?' <em class="small">(missed)</em>':''}</button>`}).join('')+'</div>';
+  }
+  if(q.type==='match'){
+    const cur=v||q.rows.map(()=> '');
+    h+='<div class="rows">'+q.rows.map((r,j)=>{let c='row';const ok=r.a.includes(+cur[j])&&cur[j]!=='';if(done)c+=ok?' right':' wrong';
+      const sel=`<select data-r="${j}" ${done?'disabled':''} aria-label="Label for item ${j+1}"><option value="">Choose…</option>${q.choices.map((ch,x)=>`<option value="${x}" ${String(cur[j])===String(x)?'selected':''}>${esc(ch)}</option>`).join('')}</select>`;
+      return `<div class="${c}"><div>${esc(r.t)}${done&&!ok?`<span class="was">Fits better: ${r.a.map(x=>esc(q.choices[x])).join(' or ')}</span>`:''}</div>${sel}</div>`}).join('')+'</div>';
+  }
+  if(q.type==='slider'){
+    const cur=v==null?q.start:v;
+    h+=`<div class="slider"><div class="val" id="sv">${cur}${q.unit}</div><input type="range" min="${q.min}" max="${q.max}" step="1" value="${cur}" id="sl" ${done?'disabled':''} aria-label="Your estimate"><div class="small muted" style="display:flex;justify-content:space-between"><span>${q.min}</span><span>${q.max}</span></div></div>`;
+  }
+  if(q.type==='open'){
+    const mission=(()=>{try{const m=JSON.parse(localStorage.getItem('rcf_s5_bm2')||'null');return m&&m.own&&m.own.a?m.own.a:''}catch(e){return''}})();
+    h+=`${mission?`<div class="ctx small"><b>The coordination you wrote down in Your City on This Pillar:</b> ${esc(mission)}<br>Start from it, or pick another.</div>`:''}
+    <p class="hint">Three short sentences are enough: who worked together, on what and the record that would make it visible.</p>
+    <textarea id="open" placeholder="Who worked together… On what… With what result… The record that would make it visible…">${esc(S.open||'')}</textarea>`;
+    if(done){
+      h+=`<div class="fb"><p class="verdict">Compare yours with this example</p>
+      <div class="model"><p><b>Invented example:</b> Harbour City’s housing and health departments ran one joint team on damp homes.</p><p>It reached 300 households and cut repeat inspections. No dataset records it.</p><p style="margin:0"><b>The record that would make it visible:</b> a one-page yearly note to the council: who worked together, on what, with what result.</p></div>
+      <p style="margin-top:12px"><b>Three tests for your own answer:</b></p>
+      <div class="checks">${['I named who worked together.','I named a result, even a small one.','My record could be kept by one person in an hour a year.'].map((t,j)=>`<label><input type="checkbox" data-c="${j}" ${S.checks[j]?'checked':''}> ${t}</label>`).join('')}</div>
+      <div class="aha"><small>Keep this</small><b>${esc(q.keep)}</b></div>
+      <div class="rl"><strong>${role==='inside'?'If you work inside a city':'If you study or assess cities'}:</strong> ${role==='inside'?'Add this to page 5 of your City Evidence Brief, under Evidence only I hold.':'Ask the cities in your next study for records like this one.'}</div></div>`;
+    }
+  }
+  if(done&&q.type!=='open')h+=fbBlock(q,v);
+  const ready=q.type==='open'?(S.open||'').trim().length>20:(q.type==='multi'?(v||[]).length>0:q.type==='match'?(v||[]).every(x=>x!==''&&x!=null):v!=null);
+  const checkBtn=(q.type==='multi'||q.type==='match'||q.type==='slider'||q.type==='open')&&!done;
+  h+=`<div class="actions">${k>0?'<button class="btn ghost" id="prev">Back</button>':''}
+   ${checkBtn?`<button class="btn" id="check" ${ready||q.type==='slider'?'':'disabled'}>${q.type==='slider'?'Lock in my guess':q.type==='open'?'Show me the example':'Check my answer'}</button>`:''}
+   ${done?`<button class="btn" id="next">${k===Q.length-1?'See what you take away':'Next question'}</button>`:''}</div>`;
+  return h;
+}
+function endView(){
+  const pts=SCORED.reduce((s,q)=>s+(S.a[q.id]?grade(q,S.a[q.id].v):0),0);
+  const straight=SCORED.filter(q=>S.a[q.id]&&grade(q,S.a[q.id].v)===1).length;
+  const second=SCORED.filter(q=>S.a[q.id]&&grade(q,S.a[q.id].v)<1);
+  const msg=straight>=6?'You read this pillar’s evidence carefully. The real test is the meeting where a single-offer figure or an empty column is read as a verdict.':straight>=4?'Your instinct is mostly sound. The lines marked in amber show where it still pulls the other way. They are the ones worth rereading.':'Several answers surprised you, which is the point of this section. The amber lines below are the ones to keep close.';
+  return `<div class="eyebrow">Section 5 · What you take away</div>
+  <h2>Is the data silent or does it say no?</h2>
+  <p class="printonly small muted">Reading Cities Fairly · Section 5 quiz · ${new Date().toLocaleDateString('en-GB')}</p>
+  <p><span class="big">${straight}</span> <span class="muted">of ${SCORED.length} seen straight away</span></p>
+  <p>${msg}</p>
+  <ol class="keeps">${Q.map(q=>{const a=S.a[q.id];const sec=q.type!=='open'&&a&&grade(q,a.v)<1;return `<li class="${sec?'second':''}">${esc(q.keep)}<span>${q.id} · ${esc(q.kind)}${sec?' · worth a second look':''}</span></li>`}).join('')}</ol>
+  <p class="legend no-print"><i style="background:#E1F5EE"></i>seen straight away<i style="background:#fff1dc"></i>worth a second look</p>
+  ${S.open?`<h3 style="margin-top:18px">Coordination no dataset records</h3><div class="mine">${esc(S.open)}</div>`:''}
+  <div class="rl"><strong>${role==='inside'?'On Monday morning':'In your next study'}:</strong> ${role==='inside'?'write down one piece of coordination that worked, with who, what and the result.':'report where the data is silent and plan the evidence to fill it.'}</div>
+  <div class="actions no-print"><button class="btn" id="print">Save as PDF</button>${second.length?`<button class="btn ghost" id="review">Reread the amber questions</button>`:''}<button class="btn ghost" id="reset">Start again</button></div>`;
+}
+function draw(){
+  prog();
+  const st=$('#stage');
+  if(S.i<0){st.innerHTML=intro()}
+  else if(S.i>=Q.length){st.innerHTML=endView()}
+  else st.innerHTML=qView(S.i);
+  bind();
+}
+function answer(v){const q=Q[S.i];S.a[q.id]={v};draft=null;save();draw();}
+function bind(){
+  const g=$('#go');if(g)g.onclick=()=>{const first=Q.findIndex(q=>!S.a[q.id]);S.i=first<0?Q.length:first;save();draw()};
+  $$('#reset').forEach(b=>b.onclick=()=>{S={i:0,a:{},open:'',checks:[]};draft=null;save();draw()});
+  const p=$('#print');if(p)p.onclick=()=>window.print();
+  const rv=$('#review');if(rv)rv.onclick=()=>{S.i=Q.findIndex(q=>q.type!=='open'&&S.a[q.id]&&grade(q,S.a[q.id].v)<1);save();draw()};
+  if(S.i<0||S.i>=Q.length)return;
+  const q=Q[S.i];
+  $$('.opt[data-v]').forEach(b=>b.onclick=()=>{const raw=b.dataset.v;answer(q.type==='tf'?raw==='true':+raw)});
+  $$('.opt[data-m]').forEach(b=>b.onclick=()=>{const j=+b.dataset.m;draft=draft||[];draft=draft.includes(j)?draft.filter(x=>x!==j):[...draft,j];draw()});
+  $$('select[data-r]').forEach(s=>s.onchange=()=>{draft=draft||q.rows.map(()=> '');draft[+s.dataset.r]=s.value;draw()});
+  const sl=$('#sl');if(sl){if(draft==null&&!S.a[q.id])draft=+sl.value;sl.oninput=()=>{draft=+sl.value;$('#sv').textContent=draft+Q[S.i].unit}}
+  const op=$('#open');if(op)op.oninput=()=>{S.open=op.value;save();const c=$('#check');if(c)c.disabled=op.value.trim().length<=20};
+  $$('.checks input').forEach(c=>c.onchange=()=>{S.checks[+c.dataset.c]=c.checked;save()});
+  const ck=$('#check');if(ck)ck.onclick=()=>{if(q.type==='open'){S.a[q.id]={v:S.open};save();draw()}else answer(draft)};
+  const nx=$('#next');if(nx)nx.onclick=()=>{S.i++;draft=null;save();draw();window.scrollTo({top:0,behavior:'smooth'})};
+  const pv=$('#prev');if(pv)pv.onclick=()=>{S.i--;draft=null;save();draw()};
+}
+$$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===role));
+draw();
+</script>
+</body>
+</html>

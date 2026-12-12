@@ -150,7 +150,7 @@ const FIGS=[
  {id:'pov',n:'People at risk of poverty',unit:'%',hi:false,code:'ilc_li41',dim:'Living conditions'}];
 const link=c=>`https://ec.europa.eu/eurostat/databrowser/view/${c}/default/table?lang=en`;
 
-function readingOf(f){const v=S.f[f.id]||{};if(v.c===''||v.c==null||v.n===''||v.n==null)return null;const d=(+v.c)-(+v.n);if(Math.abs(d)<=1)return 'a';return (d>0)===f.hi?'b':'w'}
+function readingOf(f){const v=S.f[f.id]||{};if(v.c===''||v.c==null||v.n===''||v.n==null)return null;const d=(+v.c)-(+v.n);if(Math.abs(d)<=(f.tol??1))return 'a';return (d>0)===f.hi?'b':'w'}
 const RTXT={b:'Better than the country',a:'Around the country',w:'Worse than the country'};
 function practiceScore(){const v=PQ.map(p=>S.lv[p.id]).filter(x=>x!=null);return v.length===3?v.reduce((a,b)=>a+b,0)/3:null}
 function evidenceScore(){const r=FIGS.map(readingOf);if(r.some(x=>!x))return null;return r.reduce((a,x)=>a+(x==='b'?1:x==='w'?-1:0),0)}

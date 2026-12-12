@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 8 · Pillar Lens: Healthy Society · Reading Cities Fairly</title>
+<style>
+:root{
+  --teal-dark:#085041;--teal-mid:#0F6E56;--teal:#1D9E75;--teal-pale:#E1F5EE;--teal-faint:#F0FAF6;
+  --p1:#185FA5;--p2:#534AB7;--p3:#3B6D11;--p4:#D85A30;--p5:#BA7517;--p6:#993556;--copper:#B5653A;
+  --ink:#1c2b27;--muted:#5b6b66;--line:#d6e4de;--paper:#fff;
+  --pc:#185FA5;--pc-pale:#E6EFF8;
+  --serif:Georgia,"Times New Roman",serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--teal-faint);color:var(--ink);font:16px/1.6 var(--sans)}
+.wrap{max-width:880px;margin:0 auto;padding:28px 20px 60px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-mid);font-weight:600}
+h1{font:400 38px/1.15 var(--serif);color:var(--teal-dark);margin:6px 0 8px}
+h1 .pq{display:block;font-size:22px;color:var(--pc);margin-top:6px}
+h2{font:400 26px/1.25 var(--serif);color:var(--teal-dark);margin:0 0 8px}
+h3{font:600 17px/1.35 var(--sans);margin:0 0 4px}
+.lede{font-size:18px;max-width:720px;margin:0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px;margin:22px 0;box-shadow:0 1px 2px rgba(8,80,65,.05)}
+.muted{color:var(--muted)}.small{font-size:14px}
+.rolebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 0}
+.rolebar span{font-size:14px;color:var(--muted)}
+.seg{display:inline-flex;background:var(--teal-pale);border-radius:30px;padding:4px}
+.seg button{border:0;background:transparent;font:600 14px var(--sans);color:var(--teal-dark);padding:8px 16px;border-radius:24px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--teal-dark);color:#fff}
+.bridge{border-left:5px solid var(--pc);background:var(--pc-pale);border-radius:0 12px 12px 0;padding:12px 16px;margin-top:18px;font-size:15px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:2px solid var(--line);margin:-6px 0 20px}
+.tabs button{border:0;background:transparent;font:600 14px var(--sans);color:var(--muted);padding:10px 12px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;display:flex;gap:8px;align-items:center}
+.tabs button i{font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--line);color:var(--ink);font-size:12px;line-height:22px;text-align:center}
+.tabs button[aria-selected="true"]{color:var(--pc);border-bottom-color:var(--pc)}
+.tabs button[aria-selected="true"] i{background:var(--pc);color:#fff}
+.tabs button.seen i{background:var(--pc-pale);color:var(--pc)}
+.dims{display:grid;gap:10px}
+.dim{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+.dim button{all:unset;box-sizing:border-box;display:flex;gap:12px;align-items:center;width:100%;padding:14px 16px;cursor:pointer}
+.dim button:focus-visible{outline:3px solid var(--p5)}
+.dim .n{flex:0 0 30px;height:30px;border-radius:8px;background:var(--pc);color:#fff;font:600 15px/30px var(--sans);text-align:center}
+.dim .t{flex:1;font-weight:600}
+.dim .ar{color:var(--muted);transition:transform .2s}
+.dim.open .ar{transform:rotate(90deg)}
+.dim .body{display:none;padding:0 16px 14px 58px;font-size:15px}
+.dim.open .body{display:block}
+.list{margin:0;padding-left:20px}.list li{margin:6px 0}
+.traps{display:grid;gap:12px}
+.trap{border:1px solid var(--line);border-radius:12px;background:#fff;padding:16px 18px}
+.trap h3{display:flex;gap:10px;align-items:baseline}
+.trap h3 small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--copper)}
+.trap .q{font:400 18px/1.4 var(--serif);margin:6px 0 10px}
+.trap .reveal{border:1px solid var(--copper);background:#fff;color:var(--copper);border-radius:20px;font:600 13px var(--sans);padding:6px 14px;cursor:pointer}
+.trap .ans{display:none;background:#fbf1ea;border-radius:10px;padding:10px 12px;margin-top:10px;font-size:15px}
+.trap.open .ans{display:block}.trap.open .reveal{display:none}
+table.pr{width:100%;border-collapse:collapse;font-size:15px}
+table.pr th,table.pr td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+table.pr th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+table.pr td:first-child{font-weight:600;width:30%}
+.rl{background:var(--teal-faint);border-radius:10px;padding:10px 12px;margin-top:16px;font-size:15px}
+.rl strong{color:var(--teal-mid)}
+.nav{display:flex;justify-content:space-between;margin-top:20px;gap:10px}
+.btn{display:inline-block;border:0;border-radius:30px;background:var(--teal-dark);color:#fff;font:600 15px var(--sans);padding:11px 20px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--teal-dark);border:1px solid var(--teal-dark)}
+button:focus-visible{outline:3px solid var(--p5);outline-offset:2px}
+.privacy{font-size:13px;color:var(--muted);margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+@media (max-width:680px){h1{font-size:30px}.card{padding:18px}.dim .body{padding-left:16px}table.pr td:first-child{width:auto}}
+@media print{body{background:#fff}.no-print{display:none!important}.card{border:0;box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow" id="eyebrow"></div>
+  <h1 id="title"></h1>
+  <p class="lede" id="lede"></p>
+  <div class="rolebar no-print">
+    <span>Show me the notes for someone who…</span>
+    <div class="seg" role="group" aria-label="Your role">
+      <button type="button" data-role="inside" aria-pressed="true">works inside a city</button>
+      <button type="button" data-role="outside" aria-pressed="false">studies or assesses cities</button>
+    </div>
+  </div>
+  <div class="bridge" id="bridge"></div>
+
+  <section class="card">
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div id="panel" role="tabpanel"></div>
+    <div class="nav no-print"><button class="btn ghost" id="prev">Back</button><button class="btn" id="next">Next</button></div>
+  </section>
+
+  <p class="privacy">Nothing you click here is sent anywhere. This page describes the method of the City Intelligence Index. It shows no city’s results.</p>
+</div>
+
+<script>
+/* ===== Pillar content: the only part that changes between Sections 3 and 8 ===== */
+const PILLAR={
+  key:'hea',section:8,name:'Healthy Society',question:'How fast can health move?',colour:'#993556',pale:'#F7E9EE',
+  lede:'The Healthy Society pillar asks whether people are actually living well. Its evidence is recorded differently from country to country and it moves more slowly than any other pillar. Five tabs show what the evidence is made of, what it can see, what it cannot see, how to read its data and which everyday practices sit behind it.',
+  bridge:'From Section 1: health is a mission most cities carry. Here is what its evidence is made of and why it moves so slowly.',
+  dimsIntro:'Each one moves at its own speed. Outcomes move slowest.',
+  whyLabel:'Why it matters',
+  trapsTitle:'Reading rules',
+  dims:[
+    {t:'Health outcomes',b:'Life expectancy. Infant deaths. Death rates from cancer, heart and circulatory disease and respiratory disease.',why:'Shows how long and how well people live.'},
+    {t:'Preventable mortality',b:'Deaths under 65. Deaths from accidents. Liver disease. Some cancers linked to smoking and alcohol.',why:'Shows deaths that prevention and care could have avoided.'},
+    {t:'Access to care',b:'Doctors per inhabitant. Residents satisfied with health care. Deaths under 65 from cancers that screening can find early.',why:'Shows whether care reaches people in time.'},
+    {t:'Mental health and wellbeing',b:'Suicide rate. Residents satisfied with the life they lead. Having someone to talk to. Trust in other residents.',why:'Shows how people feel and whether they are connected.'},
+    {t:'Health determinants and behaviours',b:'Teenage births. Lung cancer and chronic lung disease deaths. Residents satisfied with sports facilities and green spaces.',why:'Shows the conditions and habits that shape health later.'}
+  ],
+  see:['Deaths by cause, adjusted for age, for every region.','Life expectancy and infant deaths.','How residents rate their health care, their lives and their green spaces, in the cities covered by the EU city survey.','Whether people have someone to talk to and whether they trust others.','How these changed between 2020 and 2024, with 2019 standing in for 2020 for life expectancy.'],
+  cannot:['Gaps between neighbourhoods. Most figures are regional averages.','Loneliness, unmet need for care, hospital beds and nurses for cities. These exist only for countries or in too few regions.','Travel time to a hospital. Hospital lists changed too much between the two years.','Deaths from causes that countries record very differently.','Health effects that have not had time to appear.'],
+  traps:[
+    {h:'Recorded differently',q:'Deaths from diabetes are half as common in one city as in a city in another country. Is it healthier?',a:'Not on that figure. Countries fill in death certificates differently. A death one country records as diabetes another records as heart disease. The index leaves out causes recorded very differently across countries, such as diabetes and mental and behavioural disorders.'},
+    {h:'Adjusted for age',q:'A seaside city where many people retire has more deaths per inhabitant than a university city. Is it less healthy?',a:'Not on that figure. Older populations have more deaths. The index uses death rates adjusted for age, which compare cities as if they had the same age structure.'},
+    {h:'The pandemic year, for health',q:'Life expectancy uses 2019 instead of 2020. Why are cancer death rates for 2020 kept?',a:'Life expectancy counts deaths from every cause, so COVID-19 pulled it down. COVID-19 deaths are recorded as their own cause, so cancer or heart death rates were not distorted in the same way.'},
+    {h:'The slowest signal',q:'A health programme started three years ago. Life expectancy has not moved. Did it fail?',a:'Too early to say. Habits change first, illness later, deaths much later. Look for early signs: who takes part, local ties, behaviours, use of services.'},
+    {h:'The region hides the neighbourhood',q:'The region’s life expectancy equals the country’s. Does the city have no health gap?',a:'The average can hide neighbourhoods years apart. Ask for health figures by neighbourhood.'}
+  ],
+  practice:[
+    {q:'Are decisions on housing, transport and planning checked for their effect on health?',can:'Long-term results: deaths, satisfaction with green spaces and sports facilities.',cannot:'Whether health was considered in any single decision.'},
+    {q:'Does the city know how health differs between neighbourhoods?',can:'The regional average.',cannot:'The gaps inside the region.'},
+    {q:'How does the city act on mental health and loneliness?',can:'Suicide rate, life satisfaction, having someone to talk to.',cannot:'Whether city programmes reach the people who need them.'}
+  ],
+  roles:{
+    dims:{inside:'For each health figure you report, say how fast it can move.',outside:'Compare outcomes over long periods and determinants over short ones.'},
+    see:{inside:'Survey figures on life satisfaction and support move faster than death rates. Use them as early signs.',outside:'Age-adjusted death rates are among the most comparable figures in the index.'},
+    cannot:{inside:'If you hold health figures by neighbourhood, they fill the largest gap in European data.',outside:'Do not read a missing figure on loneliness as missing loneliness.'},
+    traps:{inside:'Before you quote a cause of death, check how other countries record it.',outside:'State the age adjustment and the data year beside every health figure.'},
+    practice:{inside:'Your self-check answers describe what the city does today. The figures describe decades.',outside:'Judge health practice by its reach and timing, not by this year’s deaths.'}
+  }
+};
+
+/* ===== Template ===== */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KEY='rcf_s'+PILLAR.section+'_bm1',ROLEKEY='rcf_role';
+let role='inside';try{role=localStorage.getItem(ROLEKEY)||'inside'}catch(e){}
+let S={tab:0,seen:[0],openDims:[],openTraps:[]};try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+document.documentElement.style.setProperty('--pc',PILLAR.colour);document.documentElement.style.setProperty('--pc-pale',PILLAR.pale);
+$('#eyebrow').textContent=`Reading Cities Fairly · Section ${PILLAR.section} · Bonus Material 1`;
+$('#title').innerHTML=`Pillar Lens: ${PILLAR.name}<span class="pq">${esc(PILLAR.question)}</span>`;
+$('#lede').textContent=PILLAR.lede;$('#bridge').textContent=PILLAR.bridge;
+const TABS=[['dims','The five dimensions'],['see','What it can see'],['cannot','What it cannot see'],['traps',PILLAR.trapsTitle||'The traps in its data'],['practice','The practice behind it']];
+function rl(k){return `<div class="rl"><strong>${role==='inside'?'If you work inside a city':'If you study or assess cities'}:</strong> ${esc(PILLAR.roles[k][role])}</div>`}
+function panel(){
+  const k=TABS[S.tab][0];let h='';
+  if(k==='dims'){h=`<h2>The five dimensions</h2><p class="small muted">The index reads the ${PILLAR.name} pillar through five dimensions. ${esc(PILLAR.dimsIntro)} Open one to see the kind of measures behind it.</p><div class="dims">`+PILLAR.dims.map((d,i)=>`<div class="dim ${S.openDims.includes(i)?'open':''}"><button type="button" data-dim="${i}" aria-expanded="${S.openDims.includes(i)}"><span class="n">${i+1}</span><span class="t">${esc(d.t)}${d.full?` <span class="small muted" style="font-weight:400">(${esc(d.full)})</span>`:''}</span><span class="ar">›</span></button><div class="body"><p style="margin:0 0 6px"><b>Measures of this kind:</b> ${esc(d.b)}</p><p class="muted" style="margin:0"><b>${esc(PILLAR.whyLabel)}:</b> ${esc(d.why)}</p></div></div>`).join('')+'</div>'}
+  if(k==='see')h=`<h2>What it can see</h2><ul class="list">${PILLAR.see.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+  if(k==='cannot')h=`<h2>What it cannot see</h2><ul class="list">${PILLAR.cannot.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+  if(k==='traps')h=`<h2>${esc(PILLAR.trapsTitle||'The traps in its data')}</h2><p class="small muted">Answer each question in your head, then reveal.</p><div class="traps">`+PILLAR.traps.map((t,i)=>`<div class="trap ${S.openTraps.includes(i)?'open':''}"><h3><small>${PILLAR.trapsTitle?'Rule':'Trap'} ${i+1}</small>${esc(t.h)}</h3><p class="q">${esc(t.q)}</p><button type="button" class="reveal" data-trap="${i}">Reveal</button><div class="ans">${esc(t.a)}</div></div>`).join('')+'</div>';
+  if(k==='practice')h=`<h2>The practice behind it</h2><p class="small muted">The free self-check asks three questions about ${PILLAR.name} practice. Public data can tell you something about each, never everything.</p><table class="pr"><thead><tr><th>Self-check question</th><th>What public data can tell you</th><th>What it cannot</th></tr></thead><tbody>`+PILLAR.practice.map(p=>`<tr><td>${esc(p.q)}</td><td>${esc(p.can)}</td><td>${esc(p.cannot)}</td></tr>`).join('')+'</tbody></table>';
+  $('#panel').innerHTML=h+rl(k);
+  $$('[data-dim]').forEach(b=>b.onclick=()=>{const i=+b.dataset.dim;S.openDims=S.openDims.includes(i)?S.openDims.filter(x=>x!==i):[...S.openDims,i];save();panel()});
+  $$('[data-trap]').forEach(b=>b.onclick=()=>{S.openTraps.push(+b.dataset.trap);save();panel()});
+}
+function draw(){
+  $('#tabs').innerHTML=TABS.map((t,i)=>`<button type="button" role="tab" aria-selected="${S.tab===i}" class="${S.seen.includes(i)?'seen':''}" data-tab="${i}"><i>${i+1}</i>${t[1]}</button>`).join('');
+  $$('[data-tab]').forEach(b=>b.onclick=()=>go(+b.dataset.tab));
+  $('#prev').style.visibility=S.tab===0?'hidden':'visible';
+  $('#next').textContent=S.tab===TABS.length-1?'Back to the start':'Next: '+TABS[S.tab+1][1];
+  panel();
+}
+function go(i){S.tab=i;if(!S.seen.includes(i))S.seen.push(i);save();draw()}
+$('#prev').onclick=()=>go(Math.max(0,S.tab-1));
+$('#next').onclick=()=>go(S.tab===TABS.length-1?0:S.tab+1);
+function setRole(r){role=r;try{localStorage.setItem(ROLEKEY,r)}catch(e){}$$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===r));draw()}
+$$('.rolebar .seg button').forEach(b=>b.onclick=()=>setRole(b.dataset.role));
+$$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===role));
+draw();
+</script>
+</body>
+</html>

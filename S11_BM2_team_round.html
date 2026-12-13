@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 11 · Team Round · Reading Cities Fairly</title>
+<style>
+:root{
+  --teal-dark:#0e3b2c;--teal-mid:#9a3a1a;--teal:#b04522;--teal-pale:#efe8da;--teal-faint:#f8f5ee;
+  --p1:#185FA5;--p2:#534AB7;--p3:#3B6D11;--p4:#D85A30;--p5:#BA7517;--p6:#993556;--copper:#9a3a1a;
+  --ink:#0e3b2c;--muted:#5a6860;--line:#e6e0d3;--paper:#fff;
+  --pc:#0e3b2c;--pc-pale:#efe8da;
+  --l1:#15503c;--l2:#185FA5;--l3:#BA7517;--l4:#993556;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:"Work Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--teal-faint);color:var(--ink);font:16px/1.6 var(--sans)}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 60px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-mid);font-weight:600}
+h1{font:400 38px/1.15 var(--serif);color:var(--teal-dark);margin:6px 0 8px}
+h2{font:400 24px/1.25 var(--serif);color:var(--teal-dark);margin:0 0 6px}
+h3{font:600 16px/1.35 var(--sans);margin:0 0 4px}
+.lede{font-size:18px;max-width:720px;margin:0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:24px;margin:20px 0;box-shadow:0 1px 2px rgba(8,80,65,.05)}
+.step{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--pc);font-weight:700}
+.muted{color:var(--muted)}.small{font-size:14px}
+.rolebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 0}
+.rolebar span{font-size:14px;color:var(--muted)}
+.seg{display:inline-flex;background:var(--teal-pale);border-radius:30px;padding:4px}
+.seg button{border:0;background:transparent;font:600 14px var(--sans);color:var(--teal-dark);padding:8px 16px;border-radius:24px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--teal-dark);color:#fff}
+.tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:#fff6e8;color:var(--p5);border:1px solid #f0d9b5;border-radius:6px;padding:2px 7px}
+.bar{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin:16px 0 4px}.bar i{display:block;height:100%;background:var(--pc);width:0;transition:width .3s}
+.mission{border-left:5px solid var(--pc);background:var(--pc-pale);border-radius:0 12px 12px 0;padding:12px 16px;margin-top:16px;font-size:15px}
+.city{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px}
+input[type=text],input[type=number],select,textarea{font:15px var(--sans);border:1px solid #d8cfbd;border-radius:8px;padding:8px 10px;background:#fff;color:var(--ink)}
+input[type=number]{width:100%}
+textarea{width:100%;min-height:80px;line-height:1.5}
+.pq{border-top:1px solid var(--line);padding:14px 0}
+.pq:first-of-type{border-top:0}
+.lv{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.lv button{border:2px solid var(--line);background:#fff;border-radius:10px;padding:8px 6px;font:600 13px/1.25 var(--sans);color:var(--ink);cursor:pointer}
+.lv button[aria-pressed="true"]{border-color:var(--pc);background:var(--pc);color:#fff}
+.fig{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:12px;background:#fff}
+.fig .hd{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.fig .hd a{font-size:13px;color:var(--pc)}
+.fig .row{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:10px;margin-top:10px}
+.fig label{font-size:12px;color:var(--muted);display:block;margin-bottom:3px}
+.read{margin-top:10px;font-size:14px;font-weight:600;border-radius:8px;padding:6px 10px;display:inline-block}
+.read.b{background:var(--teal-pale);color:var(--teal-dark)}.read.a{background:#f1ede4;color:var(--muted)}.read.w{background:#fbe9df;color:var(--copper)}
+.grid{display:grid;grid-template-columns:110px 1fr 1fr;grid-template-rows:auto 1fr 1fr;gap:8px;margin-top:14px}
+.grid .ax{font-size:12px;color:var(--muted);text-align:center;align-self:center}
+.grid .cell{border:2px dashed var(--line);border-radius:12px;padding:12px;font-size:14px;min-height:96px;color:var(--muted)}
+.grid .cell b{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
+.grid .cell.on{border:3px solid var(--pc);background:var(--pc-pale);color:var(--ink)}
+.reading{margin-top:16px;border-radius:12px;padding:14px 16px;background:#fff8ec;border:1px solid #f0d9b5}
+.reading b{font:400 19px/1.35 var(--serif)}
+.rl{background:var(--teal-faint);border-radius:10px;padding:10px 12px;margin-top:10px;font-size:15px}
+.rl strong{color:var(--teal-mid)}
+.btn{display:inline-block;border:0;border-radius:30px;background:var(--teal-dark);color:#fff;font:600 15px var(--sans);padding:11px 20px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--teal-dark);border:1px solid var(--teal-dark)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--p5);outline-offset:2px}
+.lo{margin-top:18px;border:2px dashed var(--copper);border-radius:12px;padding:16px 18px;background:#fffaf6}.lo .tagc{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--copper)}.lo .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.lo label{font-size:12px;color:var(--muted);display:block;margin-bottom:3px}.lo .cm{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.lo .cm button{border:2px solid var(--line);background:#fff;border-radius:20px;padding:6px 12px;font:600 13px var(--sans);cursor:pointer;color:var(--ink)}.lo .cm button[aria-pressed="true"]{border-color:var(--copper);background:var(--copper);color:#fff}.lo .msg{margin-top:10px;background:#fbf1ea;border-radius:10px;padding:10px 12px;font-size:15px}
+.privacy{font-size:13px;color:var(--muted);margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+#brief{display:none}
+@media (max-width:680px){h1{font-size:30px}.card{padding:18px}.lv{grid-template-columns:1fr 1fr}.fig .row{grid-template-columns:1fr 1fr}.fig .row>div:last-child{grid-column:1/-1}.grid{grid-template-columns:70px 1fr 1fr}}
+@media print{
+  body{background:#fff;font-size:12.5px}.wrap{padding:0}.screen{display:none!important}
+  #brief{display:block}#brief h1{font-size:26px}#brief table{width:100%;border-collapse:collapse;margin:8px 0}#brief td,#brief th{border:1px solid #ccc;padding:5px 7px;text-align:left;vertical-align:top}
+}
+
+/* ==== fatimebarbara.vision site design (13 Dec 2026) ==== */
+body{background:#f8f5ee;color:#2e4a3f}
+h1,h2{color:#0e3b2c;font-family:var(--serif);font-weight:500;letter-spacing:-.01em}
+h3{color:#0e3b2c}
+.eyebrow{color:#9a3a1a;letter-spacing:.18em;font-weight:600}
+.hero{background:radial-gradient(120% 120% at 30% 40%,#15503c 0%,#0e3b2c 45%,#061e16 100%);color:rgba(237,229,211,.86);border-radius:4px;padding:30px 30px 26px;margin:0 0 22px;position:relative;
+ box-shadow:0 1px 0 #04150f,0 2px 0 #04150f,0 3px 0 #04150f,0 4px 0 #04150f,0 12px 18px rgba(5,30,22,.16),0 30px 54px rgba(5,30,22,.22),inset 0 -24px 40px -24px rgba(0,0,0,.45)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,#7f2e14,#d27a55 30%,#b04522 55%,#e39373 75%,#7f2e14)}
+.hero .eyebrow{color:#de8a68}
+.hero h1{color:#ede5d3;text-shadow:0 2px 0 rgba(4,21,15,.35),0 12px 30px rgba(4,21,15,.45)}
+.hero h1 span,.hero h1 em{color:#d0643a}
+.hero .lede,.hero p{color:rgba(237,229,211,.86)}
+.hero a{color:#de8a68}
+.hero .rolebar span{color:rgba(237,229,211,.72)}
+.hero .seg{background:rgba(237,229,211,.12);box-shadow:inset 0 1px 3px rgba(0,0,0,.35)}
+.hero .seg button{color:#ede5d3}
+.hero .seg button[aria-pressed="true"]{background:linear-gradient(180deg,#d27a55 0%,#b04522 46%,#8a3316 54%,#a8431f 100%);color:#fbf4e8;text-shadow:0 1px 0 rgba(60,18,6,.55);box-shadow:0 2px 0 #561c0a,inset 0 1px 0 rgba(255,235,220,.45)}
+.seg{border-radius:4px}.seg button{border-radius:3px}
+.card{border-radius:4px;border-color:#e2d9c5;box-shadow:0 1px 0 #d9c7ad,0 2px 0 #d9c7ad,0 3px 0 #d9c7ad,0 10px 16px rgba(5,30,22,.07),0 26px 46px rgba(5,30,22,.10)}
+.btn{border-radius:2px;background:#0e3b2c;color:#de8a68;box-shadow:0 4px 0 #04150f,0 10px 22px rgba(5,30,22,.28);transition:background .15s,box-shadow .15s,transform .1s}
+.btn:hover:not(:disabled){background:linear-gradient(180deg,#d27a55 0%,#b04522 46%,#8a3316 54%,#a8431f 100%);color:#fbf4e8;text-shadow:0 1px 0 rgba(60,18,6,.55);box-shadow:0 4px 0 #561c0a,0 12px 28px rgba(176,69,34,.38),inset 0 1px 0 rgba(255,235,220,.45),inset 0 -1px 0 rgba(60,18,6,.35)}
+.btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #04150f,0 4px 10px rgba(5,30,22,.25)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:#fff;color:#0e3b2c;border:1px solid #0e3b2c;box-shadow:0 3px 0 #c99a78,0 8px 16px rgba(5,30,22,.10)}
+.btn.ghost:hover:not(:disabled){border-color:#561c0a}
+.privacy{border-top-color:#e6e0d3}
+::selection{background:#b04522;color:#fbf4e8}
+@media print{.hero{background:none!important;color:#000;box-shadow:none;padding:0}.hero::after{display:none}.hero h1,.hero .lede,.hero .eyebrow{color:#000;text-shadow:none}.btn{box-shadow:none}}
+/* ==== end site design ==== */
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--teal-dark);color:#fff;padding:10px 18px;border-radius:24px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9}
+.toast.show{opacity:1}
+.msgbox{background:var(--teal-faint);border:1px solid var(--line);border-radius:4px;padding:12px 14px;font-size:15px;white-space:pre-wrap}
+textarea.codes{font:14px/1.6 ui-monospace,Menlo,monospace;min-height:120px}
+table.t{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:middle}
+table.t th{font-size:12px;color:var(--muted);font-weight:600}
+.lvb{display:inline-block;height:10px;border-radius:2px;background:#15503c;vertical-align:middle}
+.lvn{font-size:12px;color:var(--muted);margin-left:6px}
+.rd{border-left:4px solid var(--copper);background:#fffaf6;padding:10px 14px;margin-top:12px;border-radius:0 4px 4px 0}
+.rd h3{margin:0 0 4px}
+.dots{display:flex;gap:4px;flex-wrap:wrap}
+.dots span{font-size:12px;border:1px solid var(--line);border-radius:10px;padding:1px 7px;background:#fff}
+.err{color:var(--copper);font-size:14px;margin-top:6px}
+@media print{body{background:#fff}.wrap{padding:0}.screen,.toast,.hero .rolebar,.noprint{display:none!important}.card{box-shadow:none;border:0;padding:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="hero">
+  <div class="eyebrow">Reading Cities Fairly · Section 11 · Bonus Material 2</div>
+  <h1>Team Round</h1>
+  <p class="lede">The city looks different from different desks. Ask two to four colleagues to take the free self-check, paste the short codes they get at the end and see where you agree, where you read the city differently and what nobody could answer.</p>
+  <div class="rolebar">
+   <span>Give me readings as someone who…</span>
+   <div class="seg" role="group" aria-label="Your role">
+    <button type="button" data-role="inside" aria-pressed="true">works inside a city</button>
+    <button type="button" data-role="outside" aria-pressed="false">studies or assesses cities</button>
+   </div>
+  </div>
+ </div>
+
+ <section class="card screen">
+  <div class="step">Step 1 · Send the self-check</div>
+  <h2>Ask two to four colleagues</h2>
+  <p class="small" id="who"></p>
+  <div class="msgbox" id="msg"></div>
+  <div class="actions"><button type="button" class="btn ghost" id="copy">Copy the message</button><a class="small" href="https://fatimebarbara.vision/en/learning-hub/self-check/" target="_blank" rel="noopener" style="color:var(--copper)">Open the free self-check ↗</a></div>
+ </section>
+
+ <section class="card screen">
+  <div class="step">Step 2 · Paste the codes</div>
+  <h2>One code per line</h2>
+  <p class="small">At the end of the self-check each person gets a short code that starts with CIS. You can put a role or name before each code, for example “Planning: CIS-F123-N…”. Add your own code too. The codes hold only the answers. They are read in this browser and sent nowhere.</p>
+  <textarea class="codes" id="codes" placeholder="Me: CIS-F…&#10;Planning: CIS-F…&#10;Health: CIS-F…"></textarea>
+  <div class="err" id="err"></div>
+  <div class="actions"><button type="button" class="btn ghost" id="demo">Show me an example</button><span id="demoTag"></span></div>
+ </section>
+
+ <section class="card">
+  <div class="step">Step 3 · What the codes show</div>
+  <h2 id="resTitle">Your team, pillar by pillar</h2>
+  <div id="res"><p class="small muted">Paste at least two codes to see the comparison.</p></div>
+ </section>
+
+ <section class="card" id="readCard">
+  <div class="step">Step 4 · Three readings and one line for your brief</div>
+  <div id="reads"></div>
+  <label class="small muted" for="line" style="display:block;margin-top:16px">One line for your City Evidence Brief (edit it freely)</label>
+  <textarea id="line"></textarea>
+  <div class="actions noprint"><button type="button" class="btn" id="print">Save as PDF</button><button type="button" class="btn ghost" id="reset">Clear this page</button></div>
+ </section>
+ <p class="privacy screen">Everything stays in this browser. Nothing is sent to Dr Hegyi, to LearnWorlds or to anyone else. Your line is added to your City Evidence Brief in Section 11.</p>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KEY='rcf_s11_bm2',ROLEKEY='rcf_role';
+let role='inside';try{role=localStorage.getItem(ROLEKEY)||'inside'}catch(e){}
+let S;try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}draw()};
+const list=a=>a.length<2?(a[0]||''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+/* the self-check questions, in code order */
+const P=['Foundational','Innovator','Integrator','Connected','Regenerative','Healthy Society'];
+const Q=[['F1',0,'Whose voices reach decisions'],['F2',0,'Residents’ trust and response'],['F3',0,'Access for residents with low digital skills'],
+ ['N1',1,'Use of local research'],['N2',1,'Scaling pilots that work'],['N3',1,'Buying new solutions'],
+ ['G1',2,'Joint work across departments'],['G2',2,'Responding to evidence'],['G3',2,'Work with the region and state'],
+ ['C1',3,'Combining data systems'],['C2',3,'Learning from peer cities'],['C3',3,'Drawing on international residents'],
+ ['R1',4,'Climate risk preparedness'],['R2',4,'Environmental bar for projects'],['R3',4,'Tracking environmental condition'],
+ ['H1',5,'Health checks on decisions'],['H2',5,'Neighbourhood health data'],['H3',5,'Mental health and loneliness']];
+const LV=['Not yet','Emerging','Established','Embedded'];
+const readCode=line=>{const m=line.toUpperCase().replace(/\s/g,'').match(/CIS-?F([0-3X]{3})-?N([0-3X]{3})-?G([0-3X]{3})-?C([0-3X]{3})-?R([0-3X]{3})-?H([0-3X]{3})/);if(!m)return null;
+ const a=m.slice(1).join('').split('').map(c=>c==='X'?null:+c);const at=line.toUpperCase().indexOf('CIS');const name=line.slice(0,at).replace(/[:\-–—\s]+$/,'').trim();return{a,name}};
+const DEMO='Me (Data office): CIS-F121-N211-G112-C221-R222-H121\nPlanning: CIS-F221-N121-G312-C121-R232-H1x1\nHealth: CIS-F112-N1x1-G102-C1x2-R212-H231';
+
+const MSG={inside:'Could you take ten minutes for a short self-check on how our city works? It has 18 questions, asks nothing about you and sends nothing anywhere. At the end it shows a short code starting with CIS. Please send me that code. I am comparing how different teams see the city.\n\nhttps://fatimebarbara.vision/en/learning-hub/self-check/',
+ outside:'Could you take ten minutes for a short self-check on how [city] works? It has 18 questions, asks nothing about you and sends nothing anywhere. At the end it shows a short code starting with CIS. Please send me that code. I am comparing how people inside and outside the city read it.\n\nhttps://fatimebarbara.vision/en/learning-hub/self-check/'};
+
+function parse(){const lines=(S.codes||'').split(/\n/).map(l=>l.trim()).filter(Boolean);const ok=[],bad=[];lines.forEach((l,i)=>{const r=readCode(l);if(r){r.name=r.name||('Person '+(ok.length+1));ok.push(r)}else bad.push(i+1)});return{ok,bad}}
+function draw(){
+ $$('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===role));
+ $('#who').textContent=role==='inside'?'Choose colleagues from different departments or levels: someone from planning, someone from a service such as health or social care and someone who works with data. Different desks give the most useful differences.':'If you study the city from outside, ask at least one person who works inside it: a city official sees practice you cannot see in data.';
+ $('#msg').textContent=MSG[role];
+ if(document.activeElement!==$('#codes'))$('#codes').value=S.codes||'';
+ $('#demoTag').innerHTML=S.demo?'<span class="tag">Invented for training, not real data</span>':'';
+ const {ok,bad}=parse();
+ $('#err').textContent=bad.length?`Line${bad.length>1?'s':''} ${bad.join(', ')} could not be read. Check that the whole code was copied.`:'';
+ if(ok.length<2){$('#res').innerHTML='<p class="small muted">Paste at least two codes to see the comparison.</p>';$('#reads').innerHTML='';lineDefault(null);return}
+ $('#resTitle').textContent=(S.demo?'Harbour City: ':'')+`${ok.length} people, pillar by pillar`;
+ // pillar averages
+ const pav=ok.map(o=>P.map((p,pi)=>{const v=Q.filter(q=>q[1]===pi).map(q=>o.a[Q.indexOf(q)]).filter(x=>x!==null);return v.length?v.reduce((s,x)=>s+x,0)/v.length:null}));
+ let h=`<table class="t"><tr><th>Pillar</th>${ok.map(o=>`<th>${esc(o.name)}</th>`).join('')}</tr>${P.map((p,pi)=>`<tr><td>${p}</td>${pav.map(r=>{const v=r[pi];return `<td>${v==null?'<span class="lvn">no answer</span>':`<span class="lvb" style="width:${Math.round(8+v/3*62)}px"></span><span class="lvn">${LV[Math.round(v)]}</span>`}</td>`}).join('')}</tr>`).join('')}</table>`;
+ // per question
+ const rows=Q.map((q,i)=>{const v=ok.map(o=>o.a[i]);const k=v.filter(x=>x!==null);return{q,v,spread:k.length>=2?Math.max(...k)-Math.min(...k):0,unk:v.filter(x=>x===null).length,same:k.length===v.length&&k.every(x=>x===k[0])}});
+ const dis=rows.filter(r=>r.spread>=2).sort((a,b)=>b.spread-a.spread),unk=rows.filter(r=>r.unk>=ok.length/2),agr=rows.filter(r=>r.same);
+ if(dis.length)h+=`<h3 style="margin-top:18px">Two or more levels apart</h3><table class="t"><tr><th>Question</th>${ok.map(o=>`<th>${esc(o.name)}</th>`).join('')}</tr>${dis.map(r=>`<tr><td>${esc(r.q[2])} <span class="small muted">(${P[r.q[1]]})</span></td>${r.v.map(x=>`<td>${x==null?'–':LV[x]}</td>`).join('')}</tr>`).join('')}</table>`;
+ $('#res').innerHTML=h;
+ const RL={inside:{dis:'Ask each colleague what they have seen that led to their answer. The difference usually points to a practice that exists in one department and not in another.',unk:'Questions nobody could answer often show information that exists somewhere but does not reach the people who decide.',agr:'Agreement is a good start. Check that you are not all looking from the same desk.'},
+  outside:{dis:'If your colleagues are researchers, ask a city official to take it too. A gap between inside and outside answers is a finding in itself.',unk:'An unanswered question marks evidence your study cannot assume. Say so in your method.',agr:'Agreement among people outside the city can still miss what happens inside it.'}};
+ $('#reads').innerHTML=
+  `<div class="rd"><h3>Where we see the city differently</h3><p class="small" style="margin:0">${dis.length?`On ${list(dis.slice(0,3).map(r=>r.q[2].toLowerCase()))} your answers are two or more levels apart.`:'No question is two or more levels apart.'} ${RL[role].dis}</p></div>`+
+  `<div class="rd"><h3>Where we agree</h3><p class="small" style="margin:0">${agr.length?`Everyone gave the same answer on ${list(agr.slice(0,4).map(r=>r.q[2].toLowerCase()))}.`:'No question had the same answer from everyone.'} ${RL[role].agr}</p></div>`+
+  `<div class="rd"><h3>What nobody could answer</h3><p class="small" style="margin:0">${unk.length?`Half or more of you had no answer for ${list(unk.map(r=>r.q[2].toLowerCase()))}. ${RL[role].unk}`:'Everyone could answer every question, or nearly so.'}</p></div>`;
+ lineDefault(dis[0]||null,ok.length);
+}
+function lineDefault(d,n){
+ const def=d?`My colleagues and I disagree most on ${d.q[2].toLowerCase()} (${P[d.q[1]]}).`:(n?'My colleagues and I read the city in much the same way. We should check that we are not all looking from the same desk.':'');
+ if(!S.lineEdited){S.line=def;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+ if(document.activeElement!==$('#line'))$('#line').value=S.line||'';
+}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+$$('.seg button').forEach(b=>b.onclick=()=>{role=b.dataset.role;try{localStorage.setItem(ROLEKEY,role)}catch(e){}draw()});
+$('#codes').addEventListener('input',e=>{S.codes=e.target.value;S.demo=false;save()});
+$('#line').addEventListener('input',e=>{S.line=e.target.value;S.lineEdited=e.target.value.trim().length>0;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(x){}});
+$('#demo').onclick=()=>{S={codes:DEMO,demo:true};save()};
+$('#copy').onclick=()=>{const t=MSG[role];(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Message copied')).catch(()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('Message copied')}catch(e){}a.remove()})};
+$('#print').onclick=()=>window.print();
+$('#reset').onclick=()=>{if(confirm('Clear the codes and your line?')){S={};save()}};
+draw();
+})();
+</script>
+</body>
+</html>

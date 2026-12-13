@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 10 · Change Detective · Reading Cities Fairly</title>
+<style>
+:root{
+  --teal-dark:#0e3b2c;--teal-mid:#9a3a1a;--teal:#b04522;--teal-pale:#efe8da;--teal-faint:#f8f5ee;
+  --p1:#185FA5;--p2:#534AB7;--p3:#3B6D11;--p4:#D85A30;--p5:#BA7517;--p6:#993556;
+  --ink:#0e3b2c;--muted:#5a6860;--line:#e6e0d3;--paper:#fff;
+  --l1:#15503c;--l2:#185FA5;--l3:#BA7517;--l4:#993556;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:"Work Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--teal-faint);color:var(--ink);font:16px/1.6 var(--sans)}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 60px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-mid);font-weight:600}
+h1{font:400 38px/1.15 var(--serif);color:var(--teal-dark);margin:6px 0 8px}
+h2{font:400 26px/1.25 var(--serif);color:var(--teal-dark);margin:0 0 6px}
+h3{font:600 17px/1.35 var(--sans);margin:0 0 4px}
+.lede{font-size:18px;max-width:700px;margin:0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px;margin:22px 0;box-shadow:0 1px 2px rgba(8,80,65,.05)}
+.muted{color:var(--muted)}.small{font-size:14px}
+.rolebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 0}
+.rolebar span{font-size:14px;color:var(--muted)}
+.seg{display:inline-flex;background:var(--teal-pale);border-radius:30px;padding:4px}
+.seg button{border:0;background:transparent;font:600 14px var(--sans);color:var(--teal-dark);padding:8px 16px;border-radius:24px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--teal-dark);color:#fff}
+.progress{position:sticky;top:0;z-index:5;background:var(--teal-faint);padding:10px 0 8px}
+.bar{height:8px;background:var(--teal-pale);border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal-mid),var(--teal));transition:width .4s}
+.progress small{display:block;margin-top:4px;color:var(--muted);font-size:12px}
+.prompt{border-top:1px solid var(--line);padding:20px 0 6px}
+.prompt:first-of-type{border-top:0;padding-top:4px}
+.pn{font:400 15px var(--serif);color:var(--teal-mid)}
+.prompt h3{font:400 21px/1.35 var(--serif);color:var(--ink);margin:2px 0 10px}
+.hints{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.hint{border-radius:10px;padding:9px 12px;font-size:14px;background:var(--teal-faint);border:1px solid transparent;opacity:.6;transition:opacity .2s}
+.hint.on{opacity:1;border-color:var(--teal);background:#fff}
+.hint strong{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--teal-mid)}
+textarea{width:100%;font:16px var(--sans);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);min-height:88px;resize:vertical}
+textarea:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--p5);outline-offset:2px}
+.carry{font-size:13px;color:var(--muted);margin:6px 0 0}
+.carry b{color:var(--teal-dark)}
+/* grid */
+table.dg{width:100%;border-collapse:separate;border-spacing:6px;margin-top:10px}
+table.dg th{font-size:13px;font-weight:600;text-align:center;padding:4px}
+table.dg th.row{text-align:left;width:26%}
+table.dg td{text-align:center;background:var(--teal-faint);border-radius:10px;height:56px;position:relative}
+table.dg td label{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;cursor:pointer}
+table.dg input{width:20px;height:20px;accent-color:var(--teal-mid)}
+table.dg td.on{background:var(--teal-pale)}
+.colh{display:inline-block;border-top:4px solid var(--c);padding-top:4px}
+.gridread{background:var(--teal-pale);border-radius:12px;padding:14px 16px;margin-top:12px;font-size:15px}
+/* checklist */
+.cl label{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
+.cl label:first-child{border-top:0}
+.cl input{width:20px;height:20px;accent-color:var(--teal-mid);margin-top:3px;flex:none}
+/* comparison */
+table.cmp{width:100%;border-collapse:collapse;margin-top:10px}
+table.cmp th,table.cmp td{border-bottom:1px solid var(--line);padding:10px 8px;vertical-align:top;text-align:left}
+table.cmp th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+table.cmp td:first-child{width:32%;font-weight:600}
+table.cmp td:first-child span{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+table.cmp textarea{min-height:64px;font-size:15px}
+.ready{display:none;border:2px solid var(--teal);background:#fff;border-radius:14px;padding:18px 20px;margin-top:18px}
+.ready.on{display:block}
+.ready b{font:400 22px/1.2 var(--serif);color:var(--teal-dark);display:block;margin-bottom:4px}
+.btn{display:inline-block;border:0;border-radius:30px;background:var(--teal-dark);color:#fff;font:600 15px var(--sans);padding:11px 20px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--teal-dark);border:1px solid var(--teal-dark)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.privacy{font-size:13px;color:var(--muted);margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+.print-only{display:none}
+@media (max-width:680px){h1{font-size:30px}.hints{grid-template-columns:1fr}.card{padding:18px}table.dg th{font-size:11px}}
+@media print{body{background:#fff}.wrap{padding:0}.no-print,.progress{display:none!important}.card{border:0;box-shadow:none;padding:0;margin:0 0 18px}.hint{display:none}.hint.on{display:block;opacity:1}textarea{border:1px solid #bbb;min-height:0}.print-only{display:block}}
+
+/* labels key */
+.key{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.key div{border-radius:12px;padding:12px;border:1px solid var(--line);border-top:5px solid var(--c);background:#fff;font-size:14px}
+.key b{display:block;color:var(--c);font-size:15px;margin-bottom:4px}
+.ladder{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.ladder div{background:var(--teal-faint);border-radius:10px;padding:10px 12px;font-size:14px}
+.ladder b{display:block;font:400 18px/1.2 var(--serif);color:var(--teal-dark)}
+/* sorter */
+.dots{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0 14px}
+.dots i{width:22px;height:6px;border-radius:4px;background:var(--line)}
+.dots i.ok{background:var(--teal)}.dots i.part{background:var(--p5)}.dots i.no{background:var(--p4)}.dots i.now{background:var(--teal-mid);opacity:.4}
+.stmt{border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--teal-faint)}
+.stmt .city{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.stmt blockquote{font:400 22px/1.35 var(--serif);margin:8px 0 8px;color:var(--ink)}
+.stmt .ctx{font-size:14px;color:var(--muted);margin:0}
+.ask{font-weight:600;margin:18px 0 8px}
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.opts.three{grid-template-columns:repeat(3,1fr)}
+.opts button{border:2px solid var(--c,var(--teal-dark));background:#fff;color:var(--c,var(--teal-dark));border-radius:10px;padding:10px 8px;font:600 14px/1.3 var(--sans);cursor:pointer}
+.opts button:hover:not(:disabled){background:var(--c,var(--teal-dark));color:#fff}
+.opts button:disabled{cursor:default;opacity:.4}
+.opts button.chosen{opacity:1}
+.opts button.right{background:var(--c,var(--teal-dark));color:#fff;opacity:1}
+.fb{border-radius:10px;padding:12px 14px;margin-top:12px;font-size:15px;background:#fff;border:1px solid var(--line)}
+.fb.good{border-left:5px solid var(--teal)}.fb.bad{border-left:5px solid var(--p4)}
+.fb p{margin:0 0 6px}.fb p:last-child{margin:0}
+.fb .rl{background:var(--teal-faint);border-radius:8px;padding:8px 10px;margin-top:8px}
+.fb .rl strong{color:var(--teal-mid)}
+.btn{display:inline-block;border:0;border-radius:30px;background:var(--teal-dark);color:#fff;font:600 15px var(--sans);padding:11px 20px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--teal-dark);border:1px solid var(--teal-dark)}
+button:focus-visible{outline:3px solid var(--p5);outline-offset:2px}
+/* result */
+.res h2{margin-bottom:4px}
+.big{font:400 44px/1 var(--serif);color:var(--teal-dark)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.box{background:var(--teal-faint);border-radius:12px;padding:14px 16px}
+.box h3{font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.instinct{border-left:5px solid var(--p5);background:#fff8ec;border-radius:0 12px 12px 0;padding:16px 18px;margin-top:16px}
+.instinct b{font:400 20px/1.3 var(--serif);display:block;margin-bottom:4px}
+table.conf{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+table.conf th,table.conf td{border:1px solid var(--line);padding:6px;text-align:center}
+table.conf th{background:#fff;font-weight:600}
+table.conf td.diag{background:var(--teal-pale);font-weight:600}
+table.conf td.off{background:#fde9e2}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.privacy{font-size:13px;color:var(--muted);margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+
+/* section 10 extras */
+.case{border:1px solid var(--line);border-radius:4px;padding:20px;background:var(--teal-faint)}
+.case .hl{font:500 28px/1.25 var(--serif);color:var(--teal-dark);margin:6px 0 12px}
+.ev{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.ev div{background:#fff;border:1px solid var(--line);border-radius:4px;padding:10px 12px;font-size:14px}
+.ev b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+.ev span{font:500 18px/1.3 var(--serif);color:var(--teal-dark)}
+.tick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.tick button{text-align:left;border:1px solid var(--line);background:#fff;border-radius:4px;padding:10px 12px;font:15px/1.4 var(--sans);color:var(--ink);cursor:pointer;display:flex;gap:10px;align-items:flex-start}
+.tick button .mk{flex:none;width:18px;height:18px;border:2px solid var(--teal-dark);border-radius:3px;margin-top:2px}
+.tick button[aria-pressed="true"]{border-color:var(--teal-dark);background:var(--teal-pale)}
+.tick button[aria-pressed="true"] .mk{background:var(--teal-dark)}
+.tick button.right{border-left:5px solid var(--p3)}.tick button.wrong{border-left:5px solid var(--p4)}
+.tick button:disabled{cursor:default}
+.ch{display:grid;gap:8px;margin-top:10px}
+.ch button{text-align:left;border:1px solid var(--line);background:#fff;border-radius:4px;padding:12px 14px;font:15px/1.45 var(--sans);color:var(--ink);cursor:pointer}
+.ch button:hover:not(:disabled){border-color:var(--teal-dark)}
+.ch button.chosen{border:2px solid var(--teal-dark)}
+.ch button.right{background:#eef5e8;border-color:var(--p3)}
+.ch button.wrong{background:#fdf0eb;border-color:var(--p4)}
+.ch button:disabled{cursor:default}
+.lint{list-style:none;padding:0;margin:8px 0 0;font-size:14px}
+.lint li{padding:4px 0 4px 26px;position:relative}
+.lint li::before{content:"";position:absolute;left:0;top:8px;width:14px;height:14px;border-radius:50%;background:var(--line)}
+.lint li.ok::before{background:var(--p3)}.lint li.no::before{background:var(--p4)}
+.flag{display:inline-block;background:#fdf0eb;color:#9a3a1a;border:1px solid #f1c9b8;border-radius:3px;padding:0 6px;margin:2px 4px 2px 0;font-size:13px}
+label.fl{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:10px 0 4px}
+input[type=text],input[type=number]{width:100%;font:16px var(--sans);padding:9px 11px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--ink)}
+.row4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px}
+.chk{border-top:1px solid var(--line);padding:12px 0}
+.chk p{margin:0 0 6px;font-weight:600}
+.yn{display:inline-flex;gap:6px;flex-wrap:wrap}
+.yn button{border:1px solid var(--teal-dark);background:#fff;color:var(--teal-dark);border-radius:3px;padding:6px 14px;font:600 14px var(--sans);cursor:pointer}
+.yn button[aria-pressed="true"]{background:var(--teal-dark);color:#fff}
+.page{border:1px solid #d9c7ad;background:#fff;border-radius:2px;padding:22px 24px;margin-top:14px}
+.page h3{font:500 22px/1.25 var(--serif)}
+.page dl{display:grid;grid-template-columns:34% 1fr;gap:6px 14px;margin:12px 0 0;font-size:15px}
+.page dt{font-weight:600;color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.05em;padding-top:2px}
+.page dd{margin:0}
+.opts.five{grid-template-columns:repeat(5,1fr)}
+.sugg{background:var(--teal-pale);border-radius:4px;padding:10px 12px;font-size:14px;margin-top:10px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#0e3b2c;color:#ede5d3;padding:10px 18px;border-radius:3px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:20}
+.toast.show{opacity:1;transform:translateX(-50%)}
+@media (max-width:680px){.ev,.tick,.grid2,.opts.three{grid-template-columns:1fr}.key,.opts,.opts.five{grid-template-columns:1fr 1fr}.row4{grid-template-columns:1fr 1fr}.page dl{grid-template-columns:1fr}}
+@media print{.page{border:0;padding:0}}
+
+/* ==== fatimebarbara.vision site design (13 Dec 2026) ==== */
+body{background:#f8f5ee;color:#2e4a3f}
+h1,h2{color:#0e3b2c;font-family:var(--serif);font-weight:500;letter-spacing:-.01em}
+h3{color:#0e3b2c}
+.eyebrow{color:#9a3a1a;letter-spacing:.18em;font-weight:600}
+.hero{background:radial-gradient(120% 120% at 30% 40%,#15503c 0%,#0e3b2c 45%,#061e16 100%);color:rgba(237,229,211,.86);border-radius:4px;padding:30px 30px 26px;margin:0 0 22px;position:relative;
+ box-shadow:0 1px 0 #04150f,0 2px 0 #04150f,0 3px 0 #04150f,0 4px 0 #04150f,0 12px 18px rgba(5,30,22,.16),0 30px 54px rgba(5,30,22,.22),inset 0 -24px 40px -24px rgba(0,0,0,.45)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,#7f2e14,#d27a55 30%,#b04522 55%,#e39373 75%,#7f2e14)}
+.hero .eyebrow{color:#de8a68}
+.hero h1{color:#ede5d3;text-shadow:0 2px 0 rgba(4,21,15,.35),0 12px 30px rgba(4,21,15,.45)}
+.hero h1 span,.hero h1 em{color:#d0643a}
+.hero .lede,.hero p{color:rgba(237,229,211,.86)}
+.hero a{color:#de8a68}
+.hero .rolebar span{color:rgba(237,229,211,.72)}
+.hero .seg{background:rgba(237,229,211,.12);box-shadow:inset 0 1px 3px rgba(0,0,0,.35)}
+.hero .seg button{color:#ede5d3}
+.hero .seg button[aria-pressed="true"]{background:linear-gradient(180deg,#d27a55 0%,#b04522 46%,#8a3316 54%,#a8431f 100%);color:#fbf4e8;text-shadow:0 1px 0 rgba(60,18,6,.55);box-shadow:0 2px 0 #561c0a,inset 0 1px 0 rgba(255,235,220,.45)}
+.seg{border-radius:4px}.seg button{border-radius:3px}
+.card{border-radius:4px;border-color:#e2d9c5;box-shadow:0 1px 0 #d9c7ad,0 2px 0 #d9c7ad,0 3px 0 #d9c7ad,0 10px 16px rgba(5,30,22,.07),0 26px 46px rgba(5,30,22,.10)}
+.btn{border-radius:2px;background:#0e3b2c;color:#de8a68;box-shadow:0 4px 0 #04150f,0 10px 22px rgba(5,30,22,.28);transition:background .15s,box-shadow .15s,transform .1s}
+.btn:hover:not(:disabled){background:linear-gradient(180deg,#d27a55 0%,#b04522 46%,#8a3316 54%,#a8431f 100%);color:#fbf4e8;text-shadow:0 1px 0 rgba(60,18,6,.55);box-shadow:0 4px 0 #561c0a,0 12px 28px rgba(176,69,34,.38),inset 0 1px 0 rgba(255,235,220,.45),inset 0 -1px 0 rgba(60,18,6,.35)}
+.btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #04150f,0 4px 10px rgba(5,30,22,.25)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:#fff;color:#0e3b2c;border:1px solid #0e3b2c;box-shadow:0 3px 0 #c99a78,0 8px 16px rgba(5,30,22,.10)}
+.btn.ghost:hover:not(:disabled){border-color:#561c0a}
+.privacy{border-top-color:#e6e0d3}
+::selection{background:#b04522;color:#fbf4e8}
+@media print{.hero{background:none!important;color:#000;box-shadow:none;padding:0}.hero::after{display:none}.hero h1,.hero .lede,.hero .eyebrow{color:#000;text-shadow:none}.btn{box-shadow:none}}
+/* ==== end site design ==== */
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="wrap">
+
+  <div class="no-print">
+    <div class="eyebrow">Reading Cities Fairly · Section 10 · Bonus Material 2</div>
+    <h1>Change Detective</h1>
+    <p class="lede">Six cities, six movements between 2020 and 2024. Decide which ones are real and which only look real. Then take one change your own city reported and put it through the same four checks. It becomes page 10 of your City Evidence Brief.</p>
+    <div class="rolebar">
+      <span>Give me feedback as someone who…</span>
+      <div class="seg" role="group" aria-label="Your role">
+        <button type="button" data-role="inside" aria-pressed="true">works inside a city</button>
+        <button type="button" data-role="outside" aria-pressed="false">studies or assesses cities</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="progress no-print" aria-live="polite"><div class="bar"><i id="pbar"></i></div><small id="ptext">0% complete</small></div>
+
+  <section class="card no-print">
+    <h2>Five possible verdicts</h2>
+    <p class="small">The index puts 2020 and 2024 on one shared scale, so a difference in scores is measurable. Whether it is real is a separate question. Four things can look like change without being change.</p>
+    <div class="key">
+      <div style="--c:var(--p4)"><b>Pandemic effect</b>2020 was distorted, so any comparison from it shows a false recovery.</div>
+      <div style="--c:var(--p2)"><b>Question changed</b>A survey or method was rewritten: the series breaks.</div>
+      <div style="--c:var(--p5)"><b>Boundary moved</b>The area measured is not the same in both years.</div>
+      <div style="--c:var(--p1)"><b>Shared shift</b>Cities like it moved as much: real but not yet local.</div>
+    </div>
+    <p class="small muted" style="margin:12px 0 0">If none of the four applies, the change is <b>real</b> and may be local. <span class="tag">Invented for training, not real data</span> Every city and number in the six cases is invented.</p>
+  </section>
+
+  <section class="card" id="play">
+    <div class="dots no-print" id="dots" aria-hidden="true"></div>
+    <div id="stage"></div>
+  </section>
+
+  <section class="card" id="ownCard">
+    <h2>Your city’s change</h2>
+    <p class="small">Take one figure your city reported as improving: from one of your pillar pages, an annual report or a press release. <button type="button" class="btn ghost" id="demo" style="padding:4px 12px;font-size:13px;margin-left:6px">Show an example</button> <span id="demoTag"></span></p>
+    <label class="fl" for="fig">The figure</label>
+    <input type="text" id="fig" placeholder="For example: residents satisfied with public transport, %">
+    <div class="row4">
+      <div><label class="fl" for="v1">First value</label><input type="number" step="any" id="v1"></div>
+      <div><label class="fl" for="y1">Year</label><input type="number" step="1" id="y1" placeholder="2019"></div>
+      <div><label class="fl" for="v2">Latest value</label><input type="number" step="any" id="v2"></div>
+      <div><label class="fl" for="y2">Year</label><input type="number" step="1" id="y2" placeholder="2023"></div>
+    </div>
+    <p class="small muted" id="delta" style="margin:8px 0 0"></p>
+    <h3 style="margin-top:18px">The four checks</h3>
+    <div id="checks"></div>
+    <div id="sugg"></div>
+    <h3 style="margin-top:18px">Your verdict</h3>
+    <div class="yn" id="verdict" role="group" aria-label="Your verdict"></div>
+    <label class="fl" for="honest">The honest version, in one sentence</label>
+    <textarea id="honest" placeholder="What you can truly say about this change"></textarea>
+    <p class="small muted" id="hHint" style="margin:6px 0 0"></p>
+  </section>
+
+  <section class="card">
+    <h2>Page 10 of your City Evidence Brief</h2>
+    <div class="page" id="out"></div>
+    <div class="actions no-print">
+      <button type="button" class="btn" id="printBtn">Save as PDF</button>
+      <button type="button" class="btn ghost" id="resetBtn">Start again</button>
+    </div>
+  </section>
+
+  <p class="privacy">Everything you type stays in this browser. Nothing is sent to anyone. Save the PDF to keep it.</p>
+
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+
+(function(){
+const KEY='rcf_s10_bm2',ROLEKEY='rcf_role';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const read=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return {}}};
+let role='inside';try{role=localStorage.getItem(ROLEKEY)||'inside'}catch(e){}
+let S=read(KEY);S.answers=S.answers||{};S.own=S.own||{};S.own.checks=S.own.checks||{};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}render()}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+
+const V=[['real','Real change','var(--p3)'],['pandemic','Pandemic effect','var(--p4)'],['question','Question changed','var(--p2)'],['boundary','Boundary moved','var(--p5)'],['shared','Shared shift','var(--p1)']];
+const ART={real:'real change',pandemic:'a pandemic effect',question:'a question that changed',boundary:'a boundary that moved',shared:'a shared shift'};
+const vname=k=>(V.find(v=>v[0]===k)||[,''])[1];
+const C=[
+ {c:'Brookfield',t:'Air passengers per resident rose by 60% between 2020 and 2024.',x:'The comparison starts from the 2020 value. 2019 was not used.',a:'pandemic',
+  why:'In 2020 air travel across Europe collapsed. Measured from that year, almost every city “recovers” without doing anything. The index uses 2019 for such figures, because most regions moved the same way and far more than in a normal year.',
+  inside:'Before you report a recovery in travel, tourism or visitors, check which year it is measured from. Compare with 2019.',
+  outside:'Replace a distorted 2020 value with 2019 and say so. Apply the rule figure by figure.'},
+ {c:'Saltmarsh',t:'Residents using public services online rose by 20 points.',x:'The survey question was rewritten in 2022.',a:'question',
+  why:'Answers to two different questions cannot be compared fairly, however similar they sound. The index does not score this measure at all for that reason.',
+  inside:'Ask the statistics office whether the question changed before you report a jump in a survey figure.',
+  outside:'Treat a rewritten question as a new series. Do not compute change across the break.'},
+ {c:'Kestrel Bay',t:'The share of forest and green land rose from 18% to 26%.',x:'Between the two years the metro area gained two rural NUTS 3 areas.',a:'boundary',
+  why:'The area measured grew to include countryside. No tree was planted in the city. To read change, the same territory has to be measured in both years.',
+  inside:'Check whether your statistical area changed before you celebrate a land or nature figure.',
+  outside:'Recompute both years on one boundary, or drop the comparison and say why.'},
+ {c:'Old Mill Metro',t:'Residents who shop online rose by 12 points.',x:'Its ten closest peers rose by 11 points over the same years.',a:'shared',
+  why:'The rise is real: people really do shop online more. Cities that start where Old Mill Metro does rose almost as much, so very little of it can be credited to the city.',
+  inside:'Before crediting a programme, ask: did similar cities improve as much without doing the same thing?',
+  outside:'Report change against peers as well as against the city’s own past.'},
+ {c:'Mossbank',t:'Residents satisfied with public transport rose by 9 points.',x:'The question and the boundary did not change. Its peers stayed flat. A new tram line opened in 2022.',a:'real',
+  why:'None of the four look-alikes applies: no pandemic year, the same question, the same territory and no movement among peers. The change is real and likely local. The tram line is a plausible cause, though this alone does not prove it.',
+  inside:'This is a change worth claiming. Say what the city did and keep the claim to what the evidence shows.',
+  outside:'A real, local change is a reason to study the cause, not yet a proof of it.'},
+ {c:'Harbour City',t:'The employment rate rose by 2 points in 2021.',x:'The EU labour force survey changed its method that year.',a:'question',
+  why:'A change of method breaks the series in the same way as a rewritten question. Part or all of the jump may come from how people were counted.',
+  inside:'Read the method notes of your statistics office before reporting a jump in employment.',
+  outside:'Name every series break in your data notes and test whether your result survives without the break year.'}
+];
+const CHK=[
+ {id:'pan',q:'Does 2020 or 2021 sit at either end of the period?',risk:'yes',why:'a pandemic year may distort the comparison'},
+ {id:'def',q:'Did the definition, the survey question or the method change?',risk:'yes',why:'the series may break'},
+ {id:'bnd',q:'Did the boundary of the area change?',risk:'yes',why:'you may be measuring a different place'},
+ {id:'peer',q:'Did cities like yours move as much?',risk:'yes',why:'the change may be shared'}];
+const VER=[['local','Real and local'],['shared','Real but shared'],['unclear','Not yet clear'],['not','Not real']];
+
+function setRole(r){role=r;try{localStorage.setItem(ROLEKEY,r)}catch(e){}$$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===r));render()}
+$$('.rolebar .seg button').forEach(b=>b.onclick=()=>setRole(b.dataset.role));
+const rl=t=>`<div class="rl"><strong>${role==='inside'?'If you work inside a city':'If you study or assess cities'}:</strong> ${t}</div>`;
+
+let pick=null,idx=null;
+function nAns(){return C.filter((c,i)=>S.answers[i+1]).length}
+function dots(){$('#dots').innerHTML=C.map((c,i)=>{const a=S.answers[i+1];if(a)return `<i class="${a===c.a?'ok':'no'}"></i>`;return `<i class="${i===cur()?'now':''}"></i>`}).join('')}
+function cur(){if(idx!=null)return idx;const i=C.findIndex((c,j)=>!S.answers[j+1]);return i}
+function drawGame(){
+  dots();
+  const i=cur();
+  if(i<0){result();return}
+  const c=C[i],a=S.answers[i+1];
+  let h=`<p class="small muted" style="margin:0 0 8px">Case ${i+1} of ${C.length}</p>
+   <div class="stmt"><div class="city">${c.c}, 2020 to 2024 <span class="tag" style="margin-left:6px">Invented</span></div><blockquote>“${esc(c.t)}”</blockquote><p class="ctx">${esc(c.x)}</p></div>
+   <p class="ask">What best explains this movement?</p>
+   <div class="opts five" id="vopts">${V.map(v=>`<button type="button" data-k="${v[0]}" style="--c:${v[2]}" ${a?'disabled':''} class="${a===v[0]?'chosen':''} ${a&&v[0]===c.a?'right':''}">${v[1]}</button>`).join('')}</div>`;
+  if(a){const ok=a===c.a;h+=`<div class="fb ${ok?'good':'bad'}"><p><strong>${ok?'Yes: ':'Not quite. It is '}${ART[c.a]}.</strong> ${esc(c.why)}</p>${rl(esc(c[role]))}</div>
+   <div class="actions"><button type="button" class="btn" id="next">${nAns()<C.length?'Next case':'See my profile'}</button></div>`}
+  $('#stage').innerHTML=h;
+  $$('#vopts button').forEach(b=>b.onclick=()=>{if(b.disabled)return;S.answers[i+1]=b.dataset.k;idx=i;save()});
+  const N=$('#next');if(N)N.onclick=()=>{idx=null;render();$('#play').scrollIntoView({behavior:'smooth',block:'start'})};
+}
+function result(){
+  let right=0,tooQuick=0,tooSceptic=0;C.forEach((c,i)=>{const a=S.answers[i+1];if(a===c.a)right++;else if(a==='real')tooQuick++;else if(c.a==='real')tooSceptic++});
+  let ins,w;
+  if(right===6){ins='You read change the way a careful evaluator does.';w=role==='inside'?'The harder test is your own city’s next good news. Run the four checks before it goes out.':'The harder test is a result you hoped for. Run the four checks on it first.'}
+  else if(tooQuick>=1){ins=`You credited real change too quickly ${tooQuick===1?'once':tooQuick===2?'twice':tooQuick+' times'}.`;w=role==='inside'?'Good news travels fast in a city hall. Pause on the four checks before it reaches a press release.':'A look-alike read as real change becomes a false finding. Check breaks, boundaries and peers before you interpret.'}
+  else if(tooSceptic){ins='You doubted a change that was real.';w=role==='inside'?'Caution has a cost: a city that never claims a real improvement lets others tell its story.':'Rejecting a real local change is also an error. When all four checks pass, say so clearly.'}
+  else{ins='You spotted the look-alikes but mixed some of them up.';w='Each look-alike calls for a different fix: 2019 for a pandemic year, a new series for a changed question, one boundary for both years, peers for a shared shift.'}
+  $('#stage').innerHTML=`<div class="eyebrow">Your result</div><h2>Your change instinct</h2>
+   <p><span class="big">${right}</span> <span class="muted">of 6 read correctly</span></p>
+   <div class="instinct"><b>${esc(ins)}</b>${esc(w)}</div>
+   <div class="actions no-print"><button type="button" class="btn ghost" id="again">Try the six again</button><button type="button" class="btn" id="toOwn">Now check your own city</button></div>`;
+  $('#again').onclick=()=>{S.answers={};idx=null;save()};
+  $('#toOwn').onclick=()=>$('#ownCard').scrollIntoView({behavior:'smooth'});
+}
+function suggest(){
+  const k=S.own.checks;if(CHK.some(c=>!k[c.id]))return null;
+  if(['pan','def','bnd'].some(i=>k[i]==='yes'))return 'unclear';
+  if(CHK.some(c=>k[c.id]==='unsure'))return 'unclear';
+  if(k.peer==='yes')return 'shared';
+  return 'local';
+}
+const SUGTXT={unclear:'At least one look-alike may apply or is unknown. Until it is ruled out the change is not yet clear.',shared:'The change is real but cities like yours moved as much. Say so before you credit a policy.',local:'None of the four look-alikes applies. The change looks real and local. Say what the city did and what the evidence cannot prove.'};
+function drawOwn(){
+  const o=S.own;
+  ['fig','v1','y1','v2','y2'].forEach(id=>{const el=$('#'+id);if(document.activeElement!==el)el.value=o[id]==null?'':o[id]});
+  if(document.activeElement!==$('#honest'))$('#honest').value=o.honest||'';
+  const d=(o.v1!==''&&o.v1!=null&&o.v2!==''&&o.v2!=null)?(+o.v2-+o.v1):null;
+  $('#delta').textContent=d==null?'':`Change: ${d>0?'+':''}${Math.round(d*100)/100}${o.y1&&o.y2?` over ${+o.y2-+o.y1} years`:''}.`;
+  // auto-answer pan from years
+  $('#checks').innerHTML=CHK.map(c=>`<div class="chk"><p>${c.q}</p><div class="yn" role="group" aria-label="${esc(c.q)}">${[['yes','Yes'],['no','No'],['unsure','Not sure']].map(([v,l])=>`<button type="button" data-c="${c.id}" data-v="${v}" aria-pressed="${o.checks[c.id]===v}">${l}</button>`).join('')}</div>${o.checks[c.id]==='yes'?`<p class="small muted" style="margin:6px 0 0;font-weight:400">Then ${c.why}.</p>`:''}</div>`).join('');
+  $$('#checks [data-c]').forEach(b=>b.onclick=()=>{S.own.checks[b.dataset.c]=b.dataset.v;S.demo=false;save()});
+  const sg=suggest();
+  $('#sugg').innerHTML=sg?`<div class="sugg"><b>Suggested verdict: ${VER.find(v=>v[0]===sg)[1].toLowerCase()}.</b> ${SUGTXT[sg]}</div>`:'';
+  $('#verdict').innerHTML=VER.map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${o.verdict===v}">${l}</button>`).join('');
+  $$('#verdict button').forEach(b=>b.onclick=()=>{S.own.verdict=b.dataset.v;S.demo=false;save()});
+  $('#hHint').textContent=role==='inside'?'Write it so the press office could use it and you could repeat it next year.':'Write it so a reviewer would accept it as stated.';
+  $('#demoTag').innerHTML=S.demo?'<span class="tag">Invented for training, not real data</span>':'';
+}
+function drawOut(){
+  const o=S.own,city=(read('rcf_s0_bm2').city)||(read('rcf_s1_bm2').city)||'';
+  const ck=CHK.map(c=>`${c.q.replace('?','')}: <b>${{yes:'yes',no:'no',unsure:'not sure'}[o.checks[c.id]]||'–'}</b>`).join('<br>');
+  $('#out').innerHTML=`<div class="eyebrow">City Evidence Brief · page 10</div><h3>10. One change, explained honestly${city?' · '+esc(city):''}</h3>${S.demo?'<span class="tag">Invented for training, not real data</span>':''}
+   <dl><dt>The figure</dt><dd>${esc(o.fig)||'–'}</dd>
+   <dt>From and to</dt><dd>${o.v1!=null&&o.v1!==''?esc(o.v1)+(o.y1?' ('+esc(o.y1)+')':''):'–'} → ${o.v2!=null&&o.v2!==''?esc(o.v2)+(o.y2?' ('+esc(o.y2)+')':''):'–'}</dd>
+   <dt>The four checks</dt><dd>${ck}</dd>
+   <dt>Verdict</dt><dd>${o.verdict?VER.find(v=>v[0]===o.verdict)[1]:'–'}</dd>
+   <dt>The honest version</dt><dd>${esc(o.honest)||'–'}</dd>
+   <dt>From the six cases</dt><dd>${nAns()===6?C.filter((c,i)=>S.answers[i+1]===c.a).length+' of 6 read correctly':'Not finished'}</dd></dl>`;
+}
+function render(){
+  drawGame();drawOwn();drawOut();
+  const o=S.own;
+  const items=[nAns()===6,(o.fig||'').trim().length>3,o.v1!=null&&o.v1!==''&&o.v2!=null&&o.v2!=='',CHK.every(c=>o.checks[c.id]),!!o.verdict,(o.honest||'').trim().length>20];
+  const pct=Math.round(items.filter(Boolean).length/items.length*100);$('#pbar').style.width=pct+'%';$('#ptext').textContent=pct+'% complete'+(pct>=75?' · page 10 is ready to save':'');
+}
+['fig','v1','y1','v2','y2','honest'].forEach(id=>$('#'+id).addEventListener('input',e=>{const t=e.target;S.own[id]=(t.type==='number')?(t.value===''?'':+t.value):t.value;S.demo=false;save()}));
+$('#demo').onclick=()=>{S.own={fig:'Residents of Mossbank satisfied with public transport, %',v1:61,y1:2019,v2:70,y2:2023,checks:{pan:'no',def:'no',bnd:'no',peer:'no'},verdict:'local',honest:'Satisfaction with public transport in Mossbank rose 9 points between 2019 and 2023 while similar cities stayed flat; the new tram line is the likely reason but this figure alone cannot prove it.'};S.demo=true;save();toast('Example filled in. Replace it with your own city.')};
+$('#printBtn').onclick=()=>window.print();
+$('#resetBtn').onclick=()=>{if(confirm('Clear everything on this page?')){S={answers:{},own:{checks:{}}};idx=null;save()}};
+setRole(role);
+})();
+
+</script>
+<script>/* site design: dark header band */(function(){var w=document.querySelector('.wrap');if(!w)return;var e=w.querySelector('.eyebrow');if(!e||e.closest('.hero'))return;var p=e.parentNode,h=document.createElement('div');h.className='hero';p.insertBefore(h,e);var n=e;while(n){var nx=n.nextElementSibling;h.appendChild(n);if(n.classList&&n.classList.contains('rolebar'))break;if(!nx||nx.classList.contains('card')||nx.tagName==='SECTION'||nx.classList.contains('tabs'))break;n=nx}})();</script>
+</body>
+</html>

@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 9 · Peer Builder · Reading Cities Fairly</title>
+<style>
+:root{
+  --teal-dark:#0e3b2c;--teal-mid:#9a3a1a;--teal:#b04522;--teal-pale:#efe8da;--teal-faint:#f8f5ee;
+  --p1:#185FA5;--p2:#534AB7;--p3:#3B6D11;--p4:#D85A30;--p5:#BA7517;--p6:#993556;
+  --ink:#0e3b2c;--muted:#5a6860;--line:#e6e0d3;--paper:#fff;
+  --council:#D85A30;--metro:#b04522;--wider:#9fb3ad;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:"Work Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--teal-faint);color:var(--ink);font:16px/1.6 var(--sans)}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 60px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-mid);font-weight:600}
+h1{font:400 38px/1.15 var(--serif);color:var(--teal-dark);margin:6px 0 8px}
+h2{font:400 26px/1.25 var(--serif);color:var(--teal-dark);margin:0 0 6px}
+h3{font:600 17px/1.35 var(--sans);margin:0 0 4px}
+.lede{font-size:18px;max-width:700px;margin:0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px;margin:22px 0;box-shadow:0 1px 2px rgba(8,80,65,.05)}
+.step-n{display:inline-block;font:600 12px/1 var(--sans);color:#fff;background:var(--teal-mid);border-radius:20px;padding:5px 10px;margin-bottom:10px;letter-spacing:.06em}
+.muted{color:var(--muted)}.small{font-size:14px}
+.rolebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 0}
+.rolebar span{font-size:14px;color:var(--muted)}
+.seg{display:inline-flex;background:var(--teal-pale);border-radius:30px;padding:4px}
+.seg button{border:0;background:transparent;font:600 14px var(--sans);color:var(--teal-dark);padding:8px 16px;border-radius:24px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--teal-dark);color:#fff}
+.progress{position:sticky;top:0;z-index:5;background:var(--teal-faint);padding:10px 0 8px}
+.bar{height:8px;background:var(--teal-pale);border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal-mid),var(--teal));transition:width .4s}
+.progress small{display:block;margin-top:4px;color:var(--muted);font-size:12px}
+label.lab{display:block;font-weight:600;margin:14px 0 6px}
+input[type=text],input[type=number],textarea{width:100%;font:16px var(--sans);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+textarea{min-height:84px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.three-t{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.terr{border-radius:12px;padding:14px;border:1px solid var(--line);background:#fff;position:relative}
+.terr:before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;border-radius:12px 0 0 12px;background:var(--c)}
+.terr h3{color:var(--c);font-size:15px;padding-left:4px}
+.terr p{font-size:14px;margin:4px 0 0;padding-left:4px}
+.how{background:var(--teal-faint);border-left:4px solid var(--teal);border-radius:0 10px 10px 0;padding:14px 16px;margin-top:14px;font-size:15px}
+.how p{margin:0 0 8px}
+.linkrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.btn{display:inline-block;border:0;border-radius:30px;background:var(--teal-dark);color:#fff;font:600 15px var(--sans);padding:11px 20px;cursor:pointer;text-decoration:none}
+.btn.ghost{background:#fff;color:var(--teal-dark);border:1px solid var(--teal-dark)}
+.btn.small{font-size:13px;padding:8px 14px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--p5);outline-offset:2px}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:15px}
+.check input{width:20px;height:20px;accent-color:var(--teal-mid);margin-top:3px}
+.pop{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.pop label{font-size:14px;font-weight:600;display:block;margin-bottom:6px}
+.pop .sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:0}
+.err{color:var(--p4);font-size:14px;margin-top:8px}
+.viz{display:grid;grid-template-columns:minmax(260px,1fr) 1fr;gap:22px;align-items:center;margin-top:18px}
+svg{width:100%;height:auto;display:block}
+.stats{display:grid;gap:10px}
+.stat{background:var(--teal-faint);border-radius:12px;padding:14px 16px}
+.stat b{display:block;font:400 32px/1.1 var(--serif);color:var(--teal-dark)}
+.stat span{font-size:14px;color:var(--muted)}
+.callout{background:var(--teal-pale);border-radius:12px;padding:14px 16px;margin-top:16px}
+.roleq{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:12px;background:#fff}
+.roleq strong{color:var(--teal-mid)}
+.summary{border:2px solid var(--teal-dark);border-radius:14px;padding:24px;background:#fff}
+.summary dl{display:grid;grid-template-columns:220px 1fr;gap:8px 14px;margin:14px 0 0;font-size:15px}
+.summary dt{color:var(--muted)}.summary dd{margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.privacy{font-size:13px;color:var(--muted);margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--teal-dark);color:#fff;padding:10px 18px;border-radius:24px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.show{opacity:1}
+.tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:#fff6e8;color:var(--p5);border:1px solid #f0d9b5;border-radius:6px;padding:2px 7px}
+@media (max-width:680px){h1{font-size:30px}.three-t,.pop,.two{grid-template-columns:1fr}.viz{grid-template-columns:1fr}.summary dl{grid-template-columns:1fr}.card{padding:18px}}
+@media print{body{background:#fff}.wrap{padding:0}.no-print,.progress{display:none!important}.card{border:0;box-shadow:none;padding:0;margin:0}.summary{border:1px solid #999}.viz{grid-template-columns:260px 1fr}}
+
+/* ==== fatimebarbara.vision site design (13 Dec 2026) ==== */
+body{background:#f8f5ee;color:#2e4a3f}
+h1,h2{color:#0e3b2c;font-family:var(--serif);font-weight:500;letter-spacing:-.01em}
+h3{color:#0e3b2c}
+.eyebrow{color:#9a3a1a;letter-spacing:.18em;font-weight:600}
+.hero{background:radial-gradient(120% 120% at 30% 40%,#15503c 0%,#0e3b2c 45%,#061e16 100%);color:rgba(237,229,211,.86);border-radius:4px;padding:30px 30px 26px;margin:0 0 22px;position:relative;
+ box-shadow:0 1px 0 #04150f,0 2px 0 #04150f,0 3px 0 #04150f,0 4px 0 #04150f,0 12px 18px rgba(5,30,22,.16),0 30px 54px rgba(5,30,22,.22),inset 0 -24px 40px -24px rgba(0,0,0,.45)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,#7f2e14,#d27a55 30%,#b04522 55%,#e39373 75%,#7f2e14)}
+.hero .eyebrow{color:#de8a68}
+.hero h1{color:#ede5d3;text-shadow:0 2px 0 rgba(4,21,15,.35),0 12px 30px rgba(4,21,15,.45)}
+.hero h1 span,.hero h1 em{color:#d0643a}
+.hero .lede,.hero p{color:rgba(237,229,211,.86)}
+.hero a{color:#de8a68}
+.hero .rolebar span{color:rgba(237,229,211,.72)}
+.hero .seg{background:rgba(237,229,211,.12);box-shadow:inset 0 1px 3px rgba(0,0,0,.35)}
+.hero .seg button{color:#ede5d3}
+.hero .seg button[aria-pressed="true"]{background:linear-gradient(180deg,#d27a55 0%,#b04522 46%,#8a3316 54%,#a8431f 100%);color:#fbf4e8;text-shadow:0 1px 0 rgba(60,18,6,.55);box-shadow:0 2px 0 #561c0a,inset 0 1px 0 rgba(255,235,220,.45)}
+.seg{border-radius:4px}.seg button{border-radius:3px}
+.card{border-radius:4px;border-color:#e2d9c5;box-shadow:0 1px 0 #d9c7ad,0 2px 0 #d9c7ad,0 3px 0 #d9c7ad,0 10px 16px rgba(5,30,22,.07),0 26px 46px rgba(5,30,22,.10)}
+.btn{border-radius:2px;background:#0e3b2c;color:#de8a68;box-shadow:0 4px 0 #04150f,0 10px 22px rgba(5,30,22,.28);transition:background .15s,box-shadow .15s,transform .1s}
+.btn:hover:not(:disabled){background:linear-gradient(180deg,#d27a55 0%,#b04522 46%,#8a3316 54%,#a8431f 100%);color:#fbf4e8;text-shadow:0 1px 0 rgba(60,18,6,.55);box-shadow:0 4px 0 #561c0a,0 12px 28px rgba(176,69,34,.38),inset 0 1px 0 rgba(255,235,220,.45),inset 0 -1px 0 rgba(60,18,6,.35)}
+.btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #04150f,0 4px 10px rgba(5,30,22,.25)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:#fff;color:#0e3b2c;border:1px solid #0e3b2c;box-shadow:0 3px 0 #c99a78,0 8px 16px rgba(5,30,22,.10)}
+.btn.ghost:hover:not(:disabled){border-color:#561c0a}
+.privacy{border-top-color:#e6e0d3}
+::selection{background:#b04522;color:#fbf4e8}
+@media print{.hero{background:none!important;color:#000;box-shadow:none;padding:0}.hero::after{display:none}.hero h1,.hero .lede,.hero .eyebrow{color:#000;text-shadow:none}.btn{box-shadow:none}}
+/* ==== end site design ==== */
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+.own{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;margin-top:12px}
+.of label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.of a{display:inline-block;font-size:12px;color:var(--teal-mid);margin-top:4px}
+.seg.yn button{padding:8px 22px}
+.types{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.type{text-align:left;border:1px solid #e2d9c5;background:#fff;border-radius:4px;padding:12px 14px;cursor:pointer;font:14px/1.45 var(--sans);color:var(--ink)}
+.type b{display:block;font:500 17px/1.25 var(--serif);color:#0e3b2c;margin-bottom:4px}
+.type span{display:block;color:var(--muted);margin-bottom:6px}
+.type dl{display:grid;grid-template-columns:auto 1fr;gap:1px 8px;margin:0;font-size:12px}
+.type dt{color:var(--muted)}.type dd{margin:0;font-weight:600}
+.type[aria-pressed="true"]{border:2px solid #b04522;box-shadow:0 3px 0 #c99a78}
+.type.between{background:var(--teal-faint)}
+.note{background:#fff8ec;border-left:4px solid var(--p5);padding:10px 12px;border-radius:0 8px 8px 0;margin-top:12px}
+.cand{border:1px solid var(--line);border-radius:4px;padding:12px 14px;margin-top:12px;background:#fff}
+.cand.picked{border:2px solid #15503c;background:#f6faf7}
+.chead{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.cname{flex:1;min-width:180px;font-weight:600}
+.from0{font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--teal-mid);background:var(--teal-pale);border-radius:4px;padding:3px 7px}
+.x{border:0;background:transparent;font-size:22px;line-height:1;color:var(--muted);cursor:pointer;padding:0 6px}
+.cfields{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:10px}
+.cfields label span{display:block;font-size:11px;color:var(--muted);margin-bottom:3px;white-space:nowrap}
+.cfields input,.cfields select{width:100%;font:14px var(--sans);padding:7px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}
+.cfoot{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.rd{font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;border-radius:4px;padding:3px 8px;color:#fff}
+.rd.close{background:#15503c}.rd.partly{background:var(--p5)}.rd.far{background:var(--p4)}
+.pk{margin-left:auto;font-weight:600;display:flex;gap:6px;align-items:center;cursor:pointer}
+.pk input{width:18px;height:18px;accent-color:#15503c}
+.counts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ba ul{list-style:none;padding:0;margin:6px 0 0}
+.ba li{padding:6px 0;border-top:1px solid var(--line)}
+.ba li.drop{text-decoration:line-through;text-decoration-color:rgba(216,90,48,.6)}
+.why{display:grid;grid-template-columns:180px 1fr;gap:10px;align-items:center;margin-top:8px}
+.why label{font-weight:600}
+table.ptab{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
+table.ptab th,table.ptab td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}
+table.ptab th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+@media (max-width:760px){.own,.ba,.counts{grid-template-columns:1fr}.types{grid-template-columns:1fr}.cfields{grid-template-columns:repeat(3,1fr)}.why{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="no-print">
+    <div class="eyebrow">Reading Cities Fairly · Section 9 · Bonus Material 1</div>
+    <h1>Peer Builder</h1>
+    <p class="lede">Which cities start from the same place as yours? Look up seven characteristics for your city, test the cities you usually compare it with and choose up to ten peers you can defend. The result is page 9 of your City Evidence Brief.</p>
+    <div class="rolebar">
+      <span>I am working as someone who…</span>
+      <div class="seg" role="group" aria-label="Your role">
+        <button type="button" data-role="inside" aria-pressed="true">works inside a city</button>
+        <button type="button" data-role="outside" aria-pressed="false">studies or assesses cities</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="progress no-print" aria-live="polite"><div class="bar"><i id="pbar"></i></div><small id="ptext">0% complete</small></div>
+
+  <section class="card no-print">
+    <span class="step-n">STEP 1 · YOUR CITY’S SEVEN CHARACTERISTICS</span>
+    <h2>Where does your city start?</h2>
+    <p>These seven characteristics describe where a city starts. The index never scores them. It uses them only to choose whom a city is compared with. Use figures for your city’s metro area. If your city has no metro area (Section 2), use the NUTS 3 area that contains it.</p>
+    <label class="lab" for="city">City</label>
+    <input type="text" id="city" placeholder="The city you are using for this course" autocomplete="off">
+    <div class="own" id="own"></div>
+    <div class="actions" style="margin-top:14px">
+      <button type="button" class="btn ghost small" id="demo">Fill with the Harbour City example</button>
+      <span id="demoTag"></span>
+    </div>
+  </section>
+
+  <section class="card no-print">
+    <span class="step-n">STEP 2 · WHICH TYPE DESCRIPTION FITS BEST?</span>
+    <h2>Six types of city</h2>
+    <p>Cities that resemble each other on the seven characteristics are grouped into six types. Read the descriptions and choose the one that fits your city best.</p>
+    <div class="types" id="types"></div>
+    <p class="note small">The index places each city in a type with its own calculation. That list will be published with the book. Your choice here is a reading exercise, not the official placement.</p>
+    <div class="callout" id="typeFb" aria-live="polite" style="display:none"></div>
+  </section>
+
+  <section class="card no-print">
+    <span class="step-n">STEP 3 · TEST YOUR CANDIDATES</span>
+    <h2>Which cities are close to yours?</h2>
+    <p>The cities from your Section 0 card are loaded first. Add any others you are considering, up to 14 in all. For each one, enter at least size, prosperity, industry and ageing. Density and growth are optional.</p>
+    <p class="note small">The closeness reading is a rough guide built for this course. It is not the index’s own calculation. A factor of two in population or density counts as about one step, as do 25 points of GDP per head, 6 points of industry, 3 points of ageing and 6 points of growth. A capital set against a city that is not a capital counts as one and a half steps. Close means an average gap below about half a step. Far means an average gap above one step or a single characteristic two steps apart.</p>
+    <div id="cands"></div>
+    <div class="actions">
+      <button type="button" class="btn ghost small" id="addCand">Add a city</button>
+      <button type="button" class="btn ghost small" id="reload0">Reload my Section 0 cities</button>
+    </div>
+  </section>
+
+  <section class="card no-print">
+    <span class="step-n">STEP 4 · CHOOSE YOUR PEERS</span>
+    <h2>Up to ten peers</h2>
+    <p>Tick <b>My peer</b> on up to ten candidates above. You need at least five to finish.</p>
+    <div class="counts" id="counts"></div>
+  </section>
+
+  <section class="card no-print">
+    <span class="step-n">STEP 5 · BEFORE AND AFTER</span>
+    <h2>Your Section 0 list against your new peer set</h2>
+    <div class="ba" id="ba"></div>
+    <div class="callout" id="baFb" aria-live="polite"></div>
+  </section>
+
+  <section class="card no-print">
+    <span class="step-n">STEP 6 · WHY EACH PEER</span>
+    <h2>One line per peer</h2>
+    <p class="small muted">Each line starts with the two characteristics your city shares most with that peer. Edit it into the reason you would give out loud.</p>
+    <div id="whys"></div>
+    <div class="roleq" id="roleq"></div>
+    <label class="lab" for="question">One question for your next meeting</label>
+    <p class="small muted" id="qHint" style="margin:0 0 6px"></p>
+    <textarea id="question" placeholder="e.g. Why do we compare ourselves with the capital and not with cities that start where we do?"></textarea>
+  </section>
+
+  <section class="card">
+    <div class="summary" id="summary">
+      <div class="eyebrow">City Evidence Brief · Page 9</div>
+      <h2 id="sTitle">9. My peer set</h2>
+      <p class="small muted" id="sSub"></p>
+      <dl id="sList"></dl>
+      <table class="ptab" id="sTab"></table>
+    </div>
+    <div class="actions no-print">
+      <button type="button" class="btn" id="printBtn">Save as PDF</button>
+      <button type="button" class="btn ghost" id="copyBtn">Copy as text</button>
+      <button type="button" class="btn ghost" id="resetBtn">Start again</button>
+    </div>
+  </section>
+
+  <p class="privacy">Everything you type stays in this browser. Nothing is sent to Dr Hegyi, to LearnWorlds or to anyone else. Save the PDF: it is page 9 of your City Evidence Brief.</p>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+const KEY='rcf_s9_bm1',ROLEKEY='rcf_role';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const read=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return {}}};
+let role='inside';try{role=localStorage.getItem(ROLEKEY)||'inside'}catch(e){}
+const s0=read('rcf_s0_bm2'),s0a=read('rcf_s0_bm1'),s1=read('rcf_s1_bm2');
+let S=read(KEY);S.own=S.own||{};S.cand=S.cand||[];
+const MAXC=14,MAXP=10,MINP=5;
+const blank=()=>({name:'',pop:'',gdp:'',ind:'',old:'',cap:'',dens:'',grow:'',from0:false,pick:false,why:''});
+const SIZEW={larger:'Section 0: much larger',similar:'Section 0: similar in size',smaller:'Section 0: much smaller'};
+function load0(){let n=0;(s0.cities||[]).forEach(c=>{const nm=(c&&c.name||'').trim();if(!nm)return;if(S.cand.some(x=>(x.name||'').trim().toLowerCase()===nm.toLowerCase()))return;if(S.cand.length>=MAXC)return;S.cand.push(Object.assign(blank(),{name:nm,from0:true,size:c.size||''}));n++});return n}
+if(!S.init){S.city=S.city||s1.city||s0.city||s0a.city||'';load0();if(!S.cand.length)S.cand=[blank(),blank(),blank()];S.init=1}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}render()}
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+const link=c=>`https://ec.europa.eu/eurostat/databrowser/view/${c}/default/table?lang=en`;
+const OWN=[
+ {k:'pop',n:'Population',u:'thousands',code:'demo_r_pjanaggr3',ph:'e.g. 1150'},
+ {k:'gdp',n:'GDP per head in PPS',u:'% of the EU average',code:'nama_10r_3gdp',ph:'e.g. 96'},
+ {k:'dens',n:'Population per km²',u:'people per km²',code:'demo_r_d3dens',ph:'e.g. 1050'},
+ {k:'ind',n:'Employment in industry',u:'% of employment',code:'nama_10r_3empers',ph:'e.g. 14'},
+ {k:'old',n:'Population aged 65 and over',u:'% of population',code:'demo_r_pjanind3',ph:'e.g. 21'},
+ {k:'grow',n:'Population change over ten years',u:'% (compare two years of the population table)',code:'demo_r_pjanaggr3',ph:'e.g. 3'}];
+const TYPES=[
+ {k:'cap',n:'Capital metropolises',d:'Large, dense and service-based, with national functions.',w:['Very large','High','High','Low','Younger','Growing','Yes']},
+ {k:'small',n:'Smaller capitals and city-states',d:'National roles at a smaller scale, open and fast-growing.',w:['Smaller','High','Lower','Middle','Younger','Fast-growing','Yes']},
+ {k:'dense',n:'Dense, prosperous metro regions',d:'High income in compact, polycentric regions.',w:['Large','High','High','Middle','Middle','Moderate','No']},
+ {k:'grow',n:'Growing regional centres',d:'Expanding second cities with a young profile.',w:['Large','Middle','Lower','Middle','Middle','Growing','No']},
+ {k:'ind',n:'Industrial, ageing metros',d:'A manufacturing base and an older population.',w:['Smaller','Middle','Middle','High','Older','Shrinking slightly','No']},
+ {k:'low',n:'Lower-income regional centres',d:'Catching up, often with a shrinking population.',w:['Smaller','Lower','Low','Middle','Older','Flat or shrinking','No']}];
+const WL=['Size','Prosperity','Density','Industry','Ageing','Growth','Capital'];
+
+/* closeness: a rough guide built for the course */
+const num=v=>v===''||v==null||isNaN(+v)?null:+v;
+const l2=(a,b)=>Math.log(a/b)/Math.LN2;
+const DIMS=[
+ {k:'pop',f:(a,b)=>a>0&&b>0?l2(a,b):null,more:'larger',less:'smaller',same:'similar size'},
+ {k:'gdp',f:(a,b)=>(a-b)/25,more:'richer',less:'less prosperous',same:'similar prosperity'},
+ {k:'dens',f:(a,b)=>a>0&&b>0?l2(a,b):null,more:'denser',less:'more spread out',same:'similar density'},
+ {k:'ind',f:(a,b)=>(a-b)/6,more:'more industry',less:'less industry',same:'similar industry'},
+ {k:'old',f:(a,b)=>(a-b)/3,more:'older',less:'younger',same:'similar age profile'},
+ {k:'grow',f:(a,b)=>(a-b)/6,more:'growing faster',less:'growing slower',same:'similar growth'}];
+function diffs(c){const o=S.own,out=[];
+  DIMS.forEach(d=>{const a=num(c[d.k]),b=num(o[d.k]);if(a==null||b==null)return;const v=d.f(a,b);if(v==null||!isFinite(v))return;out.push({d,v})});
+  if(c.cap&&o.cap){out.push({d:{k:'cap',more:'a capital',less:'not a capital',same:'both capitals or both not'},v:c.cap===o.cap?0:(c.cap==='yes'?1.5:-1.5)})}
+  return out}
+function reading(c){const ds=diffs(c);const core=['pop','gdp','ind','old'].filter(k=>num(c[k])!=null&&num(S.own[k])!=null).length;
+  if(core<3)return null;
+  const dist=Math.sqrt(ds.reduce((s,x)=>s+x.v*x.v,0)/ds.length);
+  const maxd=Math.max(...ds.map(x=>Math.abs(x.v)));const lvl=dist>1||maxd>=2?'far':dist<.6?'close':'partly';
+  const big=[...ds].sort((a,b)=>Math.abs(b.v)-Math.abs(a.v)).filter(x=>Math.abs(x.v)>=.5).slice(0,2).map(x=>(Math.abs(x.v)>=1.5&&x.d.k!=='cap'?'much ':'')+(x.v>0?x.d.more:x.d.less));
+  let near=ds.filter(x=>x.d.k!=='cap'&&Math.abs(x.v)<.5).sort((a,b)=>Math.abs(a.v)-Math.abs(b.v)).slice(0,2).map(x=>x.d.same);if(near.length<2&&c.cap&&c.cap===S.own.cap)near.push(c.cap==='yes'?'both capitals':'neither a capital');
+  return {dist,lvl,big,near}}
+const LV={close:'Close',partly:'Partly similar',far:'Far'};
+
+function setRole(r){role=r;try{localStorage.setItem(ROLEKEY,r)}catch(e){}$$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===r));render()}
+$$('.rolebar .seg button').forEach(b=>b.onclick=()=>setRole(b.dataset.role));
+
+/* build static parts */
+$('#own').innerHTML=OWN.map(f=>`<div class="of"><label for="o_${f.k}">${f.n} <span class="muted">(${f.u})</span></label><input type="number" step="any" id="o_${f.k}" data-o="${f.k}" placeholder="${f.ph}"><a href="${link(f.code)}" target="_blank" rel="noopener">Open on Eurostat ↗</a></div>`).join('')+
+ `<div class="of"><label>National capital</label><div class="seg yn" role="group" aria-label="National capital" id="ocap"><button type="button" data-cap="yes" aria-pressed="false">Yes</button><button type="button" data-cap="no" aria-pressed="false">No</button></div></div>`;
+$('#types').innerHTML=TYPES.map(t=>`<button type="button" class="type" data-t="${t.k}" aria-pressed="false"><b>${t.n}</b><span>${t.d}</span><dl>${WL.map((l,i)=>`<dt>${l}</dt><dd>${t.w[i]}</dd>`).join('')}</dl></button>`).join('')+
+ `<button type="button" class="type between" data-t="between" aria-pressed="false"><b>Between two types</b><span>My city shares features of two descriptions and fits neither well.</span></button>`;
+
+$('#own').addEventListener('input',e=>{const k=e.target.dataset.o;if(!k)return;S.own[k]=e.target.value;S.demo=false;store();render()});
+$('#ocap').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.own.cap=b.dataset.cap;S.demo=false;save()};
+$('#types').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.type=b.dataset.t;S.demo=false;save()};
+$('#city').oninput=e=>{S.city=e.target.value;store();render()};
+$('#question').oninput=e=>{S.question=e.target.value;store();render()};
+
+function candHTML(c,i){const r=reading(c);
+  const f=(k,ph,lab)=>`<label><span>${lab}</span><input type="number" step="any" data-c="${i}" data-k="${k}" value="${esc(c[k])}" placeholder="${ph}"></label>`;
+  return `<div class="cand ${c.pick?'picked':''}">
+   <div class="chead"><input type="text" class="cname" data-c="${i}" data-k="name" value="${esc(c.name)}" placeholder="City name" aria-label="Candidate city ${i+1}">
+    ${c.from0?`<span class="from0">From your Section 0 card${c.size&&SIZEW[c.size]?' · '+SIZEW[c.size].replace('Section 0: ',''):''}</span>`:''}
+    <button type="button" class="x" data-del="${i}" aria-label="Remove ${esc(c.name||'this city')}">×</button></div>
+   <div class="cfields">${f('pop','thousands','Population (k)')}${f('gdp','% of EU','GDP/head (% EU)')}${f('ind','%','Industry %')}${f('old','%','Aged 65+ %')}
+    <label><span>Capital</span><select data-c="${i}" data-k="cap"><option value="">–</option><option value="yes" ${c.cap==='yes'?'selected':''}>Yes</option><option value="no" ${c.cap==='no'?'selected':''}>No</option></select></label>
+    ${f('dens','optional','Per km²')}${f('grow','optional','Growth %')}</div>
+   <div class="cfoot">${r?`<span class="rd ${r.lvl}">${LV[r.lvl]}</span><span class="small">${r.big.length?esc(r.big.join(' · ')):'No large differences'}</span>`:`<span class="small muted">${Object.keys(S.own).length?'Enter size, prosperity, industry and ageing for this city and yours to see a reading.':'Fill in step 1 first.'}</span>`}
+    <label class="pk"><input type="checkbox" data-pick="${i}" ${c.pick?'checked':''} ${!c.pick&&S.cand.filter(x=>x.pick).length>=MAXP?'disabled':''}> My peer</label></div></div>`}
+
+function baFeedback(){
+  const z=S.cand.filter(c=>c.from0&&(c.name||'').trim());
+  if(!z.length)return {html:'<span class="muted">No cities from your Section 0 card were found in this browser. Add the cities you usually compare yours with in step 3 to see this comparison.</span>'};
+  const kept=z.filter(c=>c.pick),dropped=z.filter(c=>!c.pick),rk=c=>(reading(c)||{}).lvl;
+  const picks=S.cand.filter(c=>c.pick),farP=picks.filter(c=>rk(c)==='far');
+  let t='';
+  if(kept.length>=Math.ceil(z.length/2)&&kept.every(c=>rk(c)!=='far'))t='Your instinct was structural. Most of your Section 0 cities survived the check. The list now has reasons you can write down.';
+  else if(dropped.length>=Math.ceil(z.length/2))t='Your first list was built mostly on habit or aspiration. Keep one aspirational city if it inspires your team but label it as a source of ideas, not a yardstick.';
+  else t='Your Section 0 list was mixed. Some cities start where yours does and some do not. The ones you dropped can still teach you something. They just cannot tell you how well your city is doing.';
+  if(farP.length>=2)t+=` <b>Several of your peers start from a very different place</b> (${farP.map(c=>esc(c.name)).join(', ')}). Say why each is there, or swap it for a closer one.`;
+  t+=role==='inside'?'<br><span class="small"><strong>Inside a city:</strong> which of these peers would your mayor dispute? Prepare the one-line reason now.</span>':'<br><span class="small"><strong>Outside:</strong> report the characteristics you matched on in your method section.</span>';
+  return {html:t,kept:kept.length,n:z.length}}
+
+function render(){
+  $$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===role));
+  if(document.activeElement!==$('#city'))$('#city').value=S.city||'';
+  OWN.forEach(f=>{const el=$('#o_'+f.k);if(document.activeElement!==el)el.value=S.own[f.k]??''});
+  $$('#ocap button').forEach(b=>b.setAttribute('aria-pressed',S.own.cap===b.dataset.cap));
+  $('#demoTag').innerHTML=S.demo?'<span class="tag">Invented for training, not real data</span>':'';
+  $$('#types .type').forEach(b=>b.setAttribute('aria-pressed',S.type===b.dataset.t));
+  const tf=$('#typeFb');
+  if(S.type){tf.style.display='block';tf.innerHTML=S.type==='between'?'Then your ten closest neighbours are the fairer comparison. Many cities sit near the edge of a type. For them the index recommends the ten cities closest on all seven characteristics, whatever their type.':`You chose <b>${esc(TYPES.find(t=>t.k===S.type).n)}</b>. Use it as a first filter: most of your peers are likely to fit the same description. Still test each one in step 3, because cities form gradients rather than neat groups.`}else tf.style.display='none';
+  // candidates (keep focus)
+  const ae=document.activeElement,fk=ae&&ae.dataset&&ae.dataset.c!=null?ae.dataset.c+'|'+ae.dataset.k:null,pos=ae&&ae.selectionStart;
+  $('#cands').innerHTML=S.cand.map(candHTML).join('');
+  if(fk){const el=$(`#cands [data-c="${fk.split('|')[0]}"][data-k="${fk.split('|')[1]}"]`);if(el){el.focus();try{if(pos!=null)el.setSelectionRange(pos,pos)}catch(e){}}}
+  $('#addCand').disabled=S.cand.length>=MAXC;
+  // counts
+  const picks=S.cand.filter(c=>c.pick&&(c.name||'').trim()),fromP=picks.filter(c=>c.from0).length,farP=picks.filter(c=>(reading(c)||{}).lvl==='far').length;
+  $('#counts').innerHTML=`<div class="stat"><b>${picks.length}</b><span>peers chosen (at least ${MINP}, at most ${MAXP})</span></div><div class="stat"><b>${fromP}</b><span>came from your Section 0 list</span></div><div class="stat"><b>${farP}</b><span>read as far from your city</span></div>`;
+  // before/after
+  const z=S.cand.filter(c=>c.from0&&(c.name||'').trim());
+  $('#ba').innerHTML=`<div><h3>Section 0: the cities I compared it with</h3><ul>${z.map(c=>`<li class="${c.pick?'kept':'drop'}">${esc(c.name)} <span class="muted small">${c.pick?'kept':'dropped'}${reading(c)?' · '+LV[reading(c).lvl].toLowerCase():''}</span></li>`).join('')||'<li class="muted">None found</li>'}</ul></div>
+   <div><h3>Section 9: my peer set</h3><ul>${picks.map(c=>`<li class="kept">${esc(c.name)} <span class="muted small">${reading(c)?LV[reading(c).lvl].toLowerCase():'no reading yet'}</span></li>`).join('')||'<li class="muted">No peers ticked yet</li>'}</ul></div>`;
+  $('#baFb').innerHTML=baFeedback().html;
+  // whys
+  picks.forEach(c=>{if(!c.whyTouched){const r=reading(c);if(r&&r.near.length)c.why=r.near.join(' · ')}});
+  const ae2=document.activeElement,wf=ae2&&ae2.dataset&&ae2.dataset.why!=null?ae2.dataset.why:null;
+  $('#whys').innerHTML=picks.length?picks.map(c=>{const i=S.cand.indexOf(c);return `<div class="why"><label for="w_${i}">${esc(c.name)}</label><input type="text" id="w_${i}" data-why="${i}" value="${esc(c.why)}" placeholder="Why this city?"></div>`}).join(''):'<p class="small muted">Tick at least one peer in step 3.</p>';
+  if(wf!=null){const el=$('#w_'+wf);if(el){el.focus();const L=el.value.length;try{el.setSelectionRange(L,L)}catch(e){}}}
+  $('#roleq').innerHTML=role==='inside'?'<strong>If you work inside a city:</strong> which of these peers would your mayor dispute? Prepare the one-line reason now.':'<strong>If you study or assess cities:</strong> report the characteristics you matched on in your method section, the way you report how you chose your measures.';
+  $('#qHint').textContent=role==='inside'?'Suggested: “Which city on our usual slide starts from the same place as we do?”':'Suggested for your study: “Would my findings hold if each city were compared with cities that start where it does?”';
+  if(document.activeElement!==$('#question'))$('#question').value=S.question||'';
+  // summary
+  const city=S.city||'My city';
+  $('#sTitle').textContent='9. '+city+': my peer set';
+  $('#sSub').innerHTML=(S.demo?'<span class="tag">Invented for training, not real data</span> ':'')+'Compared with whom? Chosen on seven characteristics that are never scored.';
+  const FMT={pop:v=>`population ${v.toLocaleString('en-GB')} thousand`,gdp:v=>`GDP per head ${v}% of the EU average`,dens:v=>`${v.toLocaleString('en-GB')} people per km²`,ind:v=>`industry ${v}% of jobs`,old:v=>`aged 65+ ${v}%`,grow:v=>`ten-year growth ${v>0?'+':''}${v}%`};
+  const ownTxt=OWN.filter(f=>num(S.own[f.k])!=null).map(f=>FMT[f.k](num(S.own[f.k]))).concat(S.own.cap?[S.own.cap==='yes'?'national capital':'not a capital']:[]).join(' · ');
+  const tName=S.type?(S.type==='between'?'Between two types: the ten closest neighbours are the fairer comparison':TYPES.find(t=>t.k===S.type).n):'–';
+  const bf=baFeedback();
+  $('#sList').innerHTML=[['Where my city starts',ownTxt||'–'],['Type description that fits best',esc(tName)],['From my Section 0 list',bf.n?`${bf.kept} of ${bf.n} kept`:'–'],['My question for the next meeting',esc(S.question)||'–']].map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('');
+  $('#sTab').innerHTML=picks.length?`<thead><tr><th>Peer</th><th>Closeness</th><th>Why this city</th></tr></thead><tbody>${picks.map(c=>{const r=reading(c);return `<tr><td>${esc(c.name)}</td><td>${r?LV[r.lvl]:'–'}</td><td>${esc(c.why)||'–'}</td></tr>`}).join('')}</tbody>`:'';
+  // progress
+  const items=[(S.city||'').trim().length>1,OWN.filter(f=>num(S.own[f.k])!=null).length>=5&&!!S.own.cap,!!S.type,S.cand.filter(c=>(c.name||'').trim()&&reading(c)).length>=5,picks.length>=MINP,picks.length>0&&picks.every(c=>(c.why||'').trim().length>3),(S.question||'').trim().length>20];
+  const pct=Math.round(items.filter(Boolean).length/items.length*100);$('#pbar').style.width=pct+'%';$('#ptext').textContent=pct+'% complete'+(pct>=75?' · page 9 is ready to save':'');
+}
+$('#cands').addEventListener('input',e=>{const t=e.target,i=t.dataset.c;if(i==null||t.tagName==='SELECT')return;S.cand[+i][t.dataset.k]=t.value;S.demo=false;store();render()});
+$('#cands').addEventListener('change',e=>{const t=e.target;if(t.dataset.pick!=null){const c=S.cand[+t.dataset.pick];if(t.checked&&S.cand.filter(x=>x.pick).length>=MAXP){t.checked=false;toast('Ten peers at most');return}c.pick=t.checked;save();return}
+  if(t.tagName==='SELECT'&&t.dataset.c!=null){S.cand[+t.dataset.c][t.dataset.k]=t.value;S.demo=false;save()}});
+$('#cands').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;S.cand.splice(+b.dataset.del,1);save()});
+$('#whys').addEventListener('input',e=>{const i=e.target.dataset.why;if(i==null)return;S.cand[+i].why=e.target.value;S.cand[+i].whyTouched=1;store();render()});
+$('#addCand').onclick=()=>{if(S.cand.length>=MAXC)return;S.cand.push(blank());save()};
+$('#reload0').onclick=()=>{const n=load0();save();toast(n?`${n} cit${n>1?'ies':'y'} added from Section 0`:'No new cities found on your Section 0 card')};
+$('#demo').onclick=()=>{
+  const c=(name,pop,gdp,ind,old,cap,dens,grow,from0,pick)=>({name,pop,gdp,ind,old,cap,dens,grow,from0,pick,why:''});
+  S={init:1,demo:true,city:'Harbour City',own:{pop:1150,gdp:96,dens:1050,ind:14,old:21,grow:3,cap:'no'},type:'between',
+   cand:[c('Crown Haven',2900,150,6,17,'yes',2600,9,true,false),c('Old Mill Metro',620,74,24,25,'no',480,-3,true,false),c('Mossbank',1500,110,11,19,'no',1400,5,true,true),
+    c('Ferrow',980,92,15,22,'no',900,2,false,true),c('Linden Port',1300,101,12,20,'no',1200,4,false,true),c('Calder',1050,88,17,22.5,'no',800,1,false,true),
+    c('Brennick',1200,99,13,21.5,'no',1100,3,false,true),c('Wexmoor',900,85,16,23,'no',700,0,false,true),c('Saltmarsh',450,70,13,23,'no',300,-2,false,false)],
+   question:'Why do our strategy slides compare us with Crown Haven and not with Ferrow or Calder?'};
+  save();toast('Example loaded: Harbour City (invented)')};
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+$('#printBtn').onclick=()=>window.print();
+$('#copyBtn').onclick=()=>{const txt=$('#summary').innerText;(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('Copied')).catch(()=>toast('Select the text and copy it'))};
+$('#resetBtn').onclick=()=>{if(confirm('Clear everything on this page and start again?')){S={own:{},cand:[]};load0();if(!S.cand.length)S.cand=[blank(),blank(),blank()];S.init=1;S.city=s1.city||s0.city||s0a.city||'';save()}};
+setRole(role);
+})();
+</script>
+<script>/* site design: dark header band */(function(){var w=document.querySelector('.wrap');if(!w)return;var e=w.querySelector('.eyebrow');if(!e||e.closest('.hero'))return;var p=e.parentNode,h=document.createElement('div');h.className='hero';p.insertBefore(h,e);var n=e;while(n){var nx=n.nextElementSibling;h.appendChild(n);if(n.classList&&n.classList.contains('rolebar'))break;if(!nx||nx.classList.contains('card')||nx.tagName==='SECTION'||nx.classList.contains('tabs'))break;n=nx}})();</script>
+</body>
+</html>

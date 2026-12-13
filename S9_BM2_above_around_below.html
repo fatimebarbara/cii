@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 9 · Above, Around or Below · Reading Cities Fairly</title>
+<style>
+:root{
+  --teal-dark:#0e3b2c;--teal-mid:#9a3a1a;--teal:#b04522;--teal-pale:#efe8da;--teal-faint:#f8f5ee;
+  --p1:#185FA5;--p2:#534AB7;--p3:#3B6D11;--p4:#D85A30;--p5:#BA7517;--p6:#993556;
+  --ink:#0e3b2c;--muted:#5a6860;--line:#e6e0d3;--paper:#fff;
+  --l1:#15503c;--l2:#185FA5;--l3:#BA7517;--l4:#993556;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:"Work Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--teal-faint);color:var(--ink);font:16px/1.6 var(--sans)}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 60px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-mid);font-weight:600}
+h1{font:400 38px/1.15 var(--serif);color:var(--teal-dark);margin:6px 0 8px}
+h2{font:400 26px/1.25 var(--serif);color:var(--teal-dark);margin:0 0 6px}
+h3{font:600 17px/1.35 var(--sans);margin:0 0 4px}
+.lede{font-size:18px;max-width:700px;margin:0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px;margin:22px 0;box-shadow:0 1px 2px rgba(8,80,65,.05)}
+.muted{color:var(--muted)}.small{font-size:14px}
+.rolebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 0}
+.rolebar span{font-size:14px;color:var(--muted)}
+.seg{display:inline-flex;background:var(--teal-pale);border-radius:30px;padding:4px}
+.seg button{border:0;background:transparent;font:600 14px var(--sans);color:var(--teal-dark);padding:8px 16px;border-radius:24px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--teal-dark);color:#fff}
+.tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:#fff6e8;color:var(--p5);border:1px solid #f0d9b5;border-radius:6px;padding:2px 7px}
+/* labels key */
+.key{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.key div{border-radius:12px;padding:12px;border:1px solid var(--line);border-top:5px solid var(--c);background:#fff;font-size:14px}
+.key b{display:block;color:var(--c);font-size:15px;margin-bottom:4px}
+.ladder{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.ladder div{background:var(--teal-faint);border-radius:10px;padding:10px 12px;font-size:14px}
+.ladder b{display:block;font:400 18px/1.2 var(--serif);color:var(--teal-dark)}
+/* sorter */
+.dots{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0 14px}
+.dots i{width:22px;height:6px;border-radius:4px;background:var(--line)}
+.dots i.ok{background:var(--teal)}.dots i.part{background:var(--p5)}.dots i.no{background:var(--p4)}.dots i.now{background:var(--teal-mid);opacity:.4}
+.stmt{border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--teal-faint)}
+.stmt .city{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.stmt blockquote{font:400 22px/1.35 var(--serif);margin:8px 0 8px;color:var(--ink)}
+.stmt .ctx{font-size:14px;color:var(--muted);margin:0}
+.ask{font-weight:600;margin:18px 0 8px}
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.opts.three{grid-template-columns:repeat(3,1fr)}
+.opts button{border:2px solid var(--c,var(--teal-dark));background:#fff;color:var(--c,var(--teal-dark));border-radius:10px;padding:10px 8px;font:600 14px/1.3 var(--sans);cursor:pointer}
+.opts button:hover:not(:disabled){background:var(--c,var(--teal-dark));color:#fff}
+.opts button:disabled{cursor:default;opacity:.4}
+.opts button.chosen{opacity:1}
+.opts button.right{background:var(--c,var(--teal-dark));color:#fff;opacity:1}
+.fb{border-radius:10px;padding:12px 14px;margin-top:12px;font-size:15px;background:#fff;border:1px solid var(--line)}
+.fb.good{border-left:5px solid var(--teal)}.fb.bad{border-left:5px solid var(--p4)}
+.fb p{margin:0 0 6px}.fb p:last-child{margin:0}
+.fb .rl{background:var(--teal-faint);border-radius:8px;padding:8px 10px;margin-top:8px}
+.fb .rl strong{color:var(--teal-mid)}
+.btn{display:inline-block;border:0;border-radius:30px;background:var(--teal-dark);color:#fff;font:600 15px var(--sans);padding:11px 20px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--teal-dark);border:1px solid var(--teal-dark)}
+button:focus-visible{outline:3px solid var(--p5);outline-offset:2px}
+/* result */
+.res h2{margin-bottom:4px}
+.big{font:400 44px/1 var(--serif);color:var(--teal-dark)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.box{background:var(--teal-faint);border-radius:12px;padding:14px 16px}
+.box h3{font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.instinct{border-left:5px solid var(--p5);background:#fff8ec;border-radius:0 12px 12px 0;padding:16px 18px;margin-top:16px}
+.instinct b{font:400 20px/1.3 var(--serif);display:block;margin-bottom:4px}
+table.conf{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+table.conf th,table.conf td{border:1px solid var(--line);padding:6px;text-align:center}
+table.conf th{background:#fff;font-weight:600}
+table.conf td.diag{background:var(--teal-pale);font-weight:600}
+table.conf td.off{background:#fde9e2}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.privacy{font-size:13px;color:var(--muted);margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+@media (max-width:680px){h1{font-size:30px}.key,.opts{grid-template-columns:1fr 1fr}.ladder,.opts.three{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}.card{padding:18px}.stmt blockquote{font-size:19px}}
+@media print{body{background:#fff}.wrap{padding:0}.no-print{display:none!important}.card{border:0;box-shadow:none;padding:0;margin:0}}
+
+/* ==== fatimebarbara.vision site design (13 Dec 2026) ==== */
+body{background:#f8f5ee;color:#2e4a3f}
+h1,h2{color:#0e3b2c;font-family:var(--serif);font-weight:500;letter-spacing:-.01em}
+h3{color:#0e3b2c}
+.eyebrow{color:#9a3a1a;letter-spacing:.18em;font-weight:600}
+.hero{background:radial-gradient(120% 120% at 30% 40%,#15503c 0%,#0e3b2c 45%,#061e16 100%);color:rgba(237,229,211,.86);border-radius:4px;padding:30px 30px 26px;margin:0 0 22px;position:relative;
+ box-shadow:0 1px 0 #04150f,0 2px 0 #04150f,0 3px 0 #04150f,0 4px 0 #04150f,0 12px 18px rgba(5,30,22,.16),0 30px 54px rgba(5,30,22,.22),inset 0 -24px 40px -24px rgba(0,0,0,.45)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,#7f2e14,#d27a55 30%,#b04522 55%,#e39373 75%,#7f2e14)}
+.hero .eyebrow{color:#de8a68}
+.hero h1{color:#ede5d3;text-shadow:0 2px 0 rgba(4,21,15,.35),0 12px 30px rgba(4,21,15,.45)}
+.hero h1 span,.hero h1 em{color:#d0643a}
+.hero .lede,.hero p{color:rgba(237,229,211,.86)}
+.hero a{color:#de8a68}
+.hero .rolebar span{color:rgba(237,229,211,.72)}
+.hero .seg{background:rgba(237,229,211,.12);box-shadow:inset 0 1px 3px rgba(0,0,0,.35)}
+.hero .seg button{color:#ede5d3}
+.hero .seg button[aria-pressed="true"]{background:linear-gradient(180deg,#d27a55 0%,#b04522 46%,#8a3316 54%,#a8431f 100%);color:#fbf4e8;text-shadow:0 1px 0 rgba(60,18,6,.55);box-shadow:0 2px 0 #561c0a,inset 0 1px 0 rgba(255,235,220,.45)}
+.seg{border-radius:4px}.seg button{border-radius:3px}
+.card{border-radius:4px;border-color:#e2d9c5;box-shadow:0 1px 0 #d9c7ad,0 2px 0 #d9c7ad,0 3px 0 #d9c7ad,0 10px 16px rgba(5,30,22,.07),0 26px 46px rgba(5,30,22,.10)}
+.btn{border-radius:2px;background:#0e3b2c;color:#de8a68;box-shadow:0 4px 0 #04150f,0 10px 22px rgba(5,30,22,.28);transition:background .15s,box-shadow .15s,transform .1s}
+.btn:hover:not(:disabled){background:linear-gradient(180deg,#d27a55 0%,#b04522 46%,#8a3316 54%,#a8431f 100%);color:#fbf4e8;text-shadow:0 1px 0 rgba(60,18,6,.55);box-shadow:0 4px 0 #561c0a,0 12px 28px rgba(176,69,34,.38),inset 0 1px 0 rgba(255,235,220,.45),inset 0 -1px 0 rgba(60,18,6,.35)}
+.btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #04150f,0 4px 10px rgba(5,30,22,.25)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:#fff;color:#0e3b2c;border:1px solid #0e3b2c;box-shadow:0 3px 0 #c99a78,0 8px 16px rgba(5,30,22,.10)}
+.btn.ghost:hover:not(:disabled){border-color:#561c0a}
+.privacy{border-top-color:#e6e0d3}
+::selection{background:#b04522;color:#fbf4e8}
+@media print{.hero{background:none!important;color:#000;box-shadow:none;padding:0}.hero::after{display:none}.hero h1,.hero .lede,.hero .eyebrow{color:#000;text-shadow:none}.btn{box-shadow:none}}
+/* ==== end site design ==== */
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+.key{grid-template-columns:repeat(3,1fr)}
+.stmt svg{width:100%;height:auto;display:block;margin-top:6px}
+.sents{display:grid;gap:8px}
+.sents button{text-align:left;border:2px solid #0e3b2c;background:#fff;color:var(--ink);border-radius:4px;padding:12px 14px;font:15px/1.45 var(--sans);cursor:pointer}
+.sents button:hover:not(:disabled){background:var(--teal-pale)}
+.sents button:disabled{cursor:default;opacity:.5}
+.sents button.right{opacity:1;border-color:#15503c;background:#eef6f1}
+.sents button.wrong{opacity:1;border-color:var(--p4);background:#fdf0ea}
+.lessons{margin:6px 0 0;padding-left:20px}.lessons li{margin:4px 0}
+label.lab{display:block;font-weight:600;margin:14px 0 6px}
+textarea{width:100%;font:16px var(--sans);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);min-height:70px;resize:vertical}
+.cl div{display:flex;gap:10px;padding:6px 0;font-size:15px;color:var(--muted)}
+.cl div.on{color:#15503c;font-weight:600}
+.cl span{width:18px;flex:none}
+@media (max-width:680px){.key{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="no-print">
+    <div class="eyebrow">Reading Cities Fairly · Section 9 · Bonus Material 2</div>
+    <h1>Above, Around or Below</h1>
+    <p class="lede">Six readings of invented cities. Each shows how far a city sits from a stated average and the range that difference could take. Choose the fair sentence, then rewrite one sentence of your own.</p>
+    <div class="rolebar">
+      <span>Give me feedback as someone who…</span>
+      <div class="seg" role="group" aria-label="Your role">
+        <button type="button" data-role="inside" aria-pressed="true">works inside a city</button>
+        <button type="button" data-role="outside" aria-pressed="false">studies or assesses cities</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="card no-print">
+    <h2>How to read each picture</h2>
+    <p class="small">The dot is the difference between the city and a reference average, in index points. The bar is its 90% range: where the difference lands in nine runs out of ten when the index is rebuilt. Section 10 shows how those runs work.</p>
+    <div class="key">
+      <div style="--c:#15503c"><b>Above</b>The whole bar sits to the right of zero.</div>
+      <div style="--c:#BA7517"><b>Around</b>The bar crosses zero. The difference is too small to claim.</div>
+      <div style="--c:#D85A30"><b>Below</b>The whole bar sits to the left of zero.</div>
+    </div>
+    <p class="small" style="margin:12px 0 0"><b>Always name the reference:</b> the average of all cities, of the city’s type or of its ten closest peers.</p>
+    <p class="small muted" style="margin:10px 0 0"><span class="tag">Invented for training, not real data</span> Every city and number on this page is invented.</p>
+  </section>
+
+  <section class="card" id="play">
+    <div class="dots no-print" id="dots" aria-hidden="true"></div>
+    <div id="stage"></div>
+  </section>
+
+  <p class="privacy">Your answers stay in this browser. Nothing is sent to anyone.</p>
+</div>
+
+<script>
+(function(){
+const KEY='rcf_s9_bm2',ROLEKEY='rcf_role';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let role='inside';try{role=localStorage.getItem(ROLEKEY)||'inside'}catch(e){}
+let S;try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
+S.a=S.a||[];
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+const C=[
+ {c:'Harbour City',p:'Innovator',x:'Compared with the average of its ten closest peers.',rows:[{r:'vs its ten closest peers',d:-2,lo:-6,hi:3}],
+  o:[['Harbour City is slightly below its ten closest peers on Innovator.','over'],['Harbour City is around the average of its ten closest peers on Innovator.','fair'],['Harbour City is 2 points behind on Innovator.','over']],
+  why:'The bar runs from −6 to +3 and crosses zero. In some runs Harbour City is ahead of its peers, in others behind. “Around” is the honest word. “Slightly below” and “2 points behind” claim a difference the range does not support.',
+  inside:'Do not let “slightly below” into the annual report. Say “around the average of cities like ours” and move on to a pillar where the difference is real.',
+  outside:'Report the difference with its range or not at all. A point estimate inside a range that crosses zero is not a finding.'},
+ {c:'Harbour City',p:'Connected',x:'Compared with the average of its ten closest peers.',rows:[{r:'vs its ten closest peers',d:-9,lo:-14,hi:-4}],
+  o:[['Harbour City is below the average of its ten closest peers on Connected.','fair'],['Harbour City is around the average of its ten closest peers on Connected.','under'],['Harbour City is one of the weakest cities in Europe on Connected.','over']],
+  why:'The whole bar sits left of zero, from −14 to −4. Against cities that start where it does, Harbour City is below on Connected. “Around” hides a real gap. “One of the weakest in Europe” swaps the reference and turns a peer comparison into a league table.',
+  inside:'This is the pillar to raise with your council. Cities like yours do better here, so the gap cannot be explained by size or prosperity.',
+  outside:'A gap against structural peers is the strongest kind of finding the index offers. State the reference and the range in the same sentence.'},
+ {c:'Old Mill Metro',p:'the whole index',x:'Two references: the average of all cities and the average of its type, Industrial, ageing metros.',rows:[{r:'vs all cities',d:-8,lo:-11,hi:-5},{r:'vs its type',d:3,lo:.5,hi:6}],
+  o:[['Old Mill Metro is below average.','partial'],['Old Mill Metro is above average for its type, so it is doing well.','partial'],['Old Mill Metro is below the average of all cities and above the average of its type.','fair']],
+  why:'Both readings are sure: below all cities, above its type. Keeping only one tells half the story. “Below average” sounds like failure. “Doing well” ignores that cities of every type do better on average. The fair sentence names both references.',
+  inside:'Use both halves. The first explains why the city feels behind. The second shows that it does more than cities that start where it does.',
+  outside:'When two references disagree, report both. Choosing one is a choice of story. Readers should see it.'},
+ {c:'Saltmarsh',p:'Foundational',x:'Compared with the average of its type.',rows:[{r:'vs its type',d:4,lo:-1,hi:9}],
+  o:[['Saltmarsh is 4 points ahead of its type on Foundational.','over'],['Saltmarsh is above its type average on Foundational.','over'],['Saltmarsh is around its type average on Foundational.','fair']],
+  why:'Four points sounds like a lead. Yet the bar runs from −1 to +9 and touches zero. The size of a difference matters less than whether its range crosses zero. Here it does, so the word is “around”.',
+  inside:'Resist the press release. If the next edition moves the dot a little, a claimed lead turns into a story about decline.',
+  outside:'Do not rank cities inside a type on differences whose ranges overlap zero.'},
+ {c:'Mossbank',p:'Healthy Society',x:'Compared with the average of its ten closest peers.',rows:[{r:'vs its ten closest peers',d:1.5,lo:.3,hi:3}],
+  o:[['Mossbank is around its peers on Healthy Society. The difference is too small to matter.','under'],['Mossbank is above the average of its ten closest peers on Healthy Society, by a small margin.','fair'],['Mossbank is well ahead of its peers on Healthy Society.','over']],
+  why:'The difference is small, only 1.5 points. But the whole bar sits right of zero, so it is sure. A small difference that is sure can be claimed. A large one that is unsure cannot. “Well ahead” overstates the size.',
+  inside:'You can say “above cities like ours”. Add “by a small margin” so nobody expects a large lead next time.',
+  outside:'Do not dismiss a small difference with a narrow range. Report its size and its certainty separately.'},
+ {c:'Kestrel Bay',p:'Integrator',x:'Kestrel Bay sits near the boundary between two types. Two references: its type and its ten closest peers.',rows:[{r:'vs its type',d:-6,lo:-10,hi:-2},{r:'vs its ten closest peers',d:-1,lo:-5,hi:3}],
+  o:[['Kestrel Bay is around the average of its ten closest peers on Integrator. Against its type it reads below.','fair'],['Kestrel Bay is below its type average on Integrator.','partial'],['Kestrel Bay is weak on Integrator.','over']],
+  why:'Near a type boundary, a city is closer to some cities in the next type than to many in its own. Its ten closest neighbours are the fairer comparison and against them Kestrel Bay is around average. Mention the type reading too, so nobody discovers it later.',
+  inside:'If someone quotes the type comparison, explain that your city sits near a boundary. Then show the ten closest.',
+  outside:'For cities near a boundary, lead with the ten closest neighbours. Report membership confidence where you have it.'}
+];
+const LESSON=['The size of a difference matters less than whether its range crosses zero.','The reference is part of the sentence. “Below average” is incomplete until you say which average.','Near a type boundary, the ten closest neighbours are the fairer comparison.'];
+
+function setRole(r){role=r;try{localStorage.setItem(ROLEKEY,r)}catch(e){}$$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===r));draw()}
+$$('.rolebar .seg button').forEach(b=>b.onclick=()=>setRole(b.dataset.role));
+
+function band(r){return r.lo>0?'above':r.hi<0?'below':'around'}
+const BC={above:'#15503c',around:'#BA7517',below:'#D85A30'};
+function plot(rows){
+  const W=560,x=v=>40+(v+16)*(W-80)/28,H=34+rows.length*58;
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${rows.map(r=>`${r.r}: difference ${r.d}, range ${r.lo} to ${r.hi}`).join('; ')}">`;
+  [-15,-10,-5,0,5,10].forEach(v=>{s+=`<line x1="${x(v)}" y1="10" x2="${x(v)}" y2="${H-22}" stroke="${v===0?'#0e3b2c':'#e6e0d3'}" stroke-width="${v===0?2:1}" ${v===0?'stroke-dasharray="4 3"':''}/><text x="${x(v)}" y="${H-6}" text-anchor="middle" font-family="Work Sans,Helvetica Neue,Arial" font-size="12" fill="#5a6860">${v>0?'+'+v:v}</text>`});
+  rows.forEach((r,i)=>{const y=40+i*58,c=BC[band(r)];
+    s+=`<text x="40" y="${y-14}" font-family="Work Sans,Helvetica Neue,Arial" font-size="13" fill="#0e3b2c">${esc(r.r)}</text>
+    <line x1="${x(r.lo)}" y1="${y}" x2="${x(r.hi)}" y2="${y}" stroke="${c}" stroke-width="8" stroke-linecap="round" opacity=".35"/>
+    <circle cx="${x(r.d)}" cy="${y}" r="8" fill="${c}"/>
+    <text x="${x(r.hi)+10}" y="${y+4}" font-family="Work Sans,Helvetica Neue,Arial" font-size="12" fill="#5a6860">${r.d>0?'+':''}${r.d} (${r.lo>0?'+':''}${r.lo} to ${r.hi>0?'+':''}${r.hi})</text>`});
+  return s+'</svg>'}
+
+let cur=null;
+function dots(){const i=S.a.length;$('#dots').innerHTML=C.map((c,j)=>j<i?`<i class="${S.a[j].t==='fair'?'ok':S.a[j].t==='partial'?'part':'no'}"></i>`:`<i class="${j===i?'now':''}"></i>`).join('')+`<i class="${i===C.length?'now':''}" title="Your own sentence"></i>`}
+
+function draw(){
+  dots();
+  if(S.a.length>=C.length){own();return}
+  const i=S.a.length,c=C[i];
+  let h=`<p class="small muted" style="margin:0 0 8px">Reading ${i+1} of ${C.length}</p>
+   <div class="stmt"><div class="city">${esc(c.c)} · ${esc(c.p)} <span class="tag" style="margin-left:6px">Invented</span></div><p class="ctx" style="margin:6px 0 4px">${esc(c.x)}</p>${plot(c.rows)}</div>
+   <p class="ask">Which sentence is fair?</p>
+   <div class="sents" id="sents">${c.o.map((o,j)=>`<button type="button" data-j="${j}" ${cur!=null?'disabled':''} class="${cur===j?'chosen':''} ${cur!=null&&o[1]==='fair'?'right':''} ${cur===j&&o[1]!=='fair'?'wrong':''}">${esc(o[0])}</button>`).join('')}</div>`;
+  if(cur!=null){const t=c.o[cur][1];
+    const head=t==='fair'?'Yes, that is the fair sentence. ':t==='over'?'That claims more than the range supports. ':t==='under'?'That is more cautious than the evidence needs. ':'That tells only part of the story. ';
+    h+=`<div class="fb ${t==='fair'?'good':'bad'}"><p><strong>${head}</strong>${esc(c.why)}</p><div class="rl"><strong>${role==='inside'?'If you work inside a city':'If you study or assess cities'}:</strong> ${esc(c[role])}</div></div>
+    <div class="actions"><button type="button" class="btn" id="next">${i+1<C.length?'Next reading':'Write my own sentence'}</button></div>`}
+  $('#stage').innerHTML=h;
+  const L=$('#sents');if(L)L.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;cur=+b.dataset.j;draw()};
+  const N=$('#next');if(N){N.onclick=()=>{S.a.push({c:cur,t:C[i].o[cur][1]});cur=null;save();draw();$('#play').scrollIntoView({behavior:'smooth',block:'start'})};N.focus({preventScroll:true})}
+}
+
+function checks(t){t=t||'';return [
+  ['A reference is named (all cities, the type or the closest peers)',/average of|peers|its type|all cities|ten closest|cities like/i.test(t)],
+  ['“Around” is used where the difference is unsure, or a range is given',/around|range|between|to \+?\-?\d/i.test(t)],
+  ['No single place, “best”, “worst” or “top”',t.trim().length>0&&!/\b\d+(st|nd|rd|th)\b|\bbest\b|\bworst\b|\btop\b|number one|\blast\b/i.test(t)]]}
+
+function own(){
+  const A=S.a,fair=A.filter(a=>a.t==='fair').length,over=A.filter(a=>a.t==='over').length,under=A.filter(a=>a.t==='under').length,part=A.filter(a=>a.t==='partial').length;
+  let ins=over>=2?'You tend to claim differences the range does not support.':under>=1&&over<2?'You sometimes dismiss a small difference that is sure.':part>=1?'You sometimes leave out a reference or keep only one of two.':'You read ranges and references fairly.';
+  const watch=over>=2?'Before you write “ahead” or “behind”, look at whether the bar crosses zero.':under>=1&&over<2?'Separate the size of a difference from how sure it is.':part>=1?'Check that every “above” or “below” says above or below what.':'Use the same care on your own city’s reports, where the pressure to claim is stronger.';
+  const ck=checks(S.rew);
+  $('#stage').innerHTML=`<div class="res">
+   <h2>Your instinct</h2>
+   <p><span class="big">${fair}</span> <span class="muted">of ${C.length} fair sentences chosen</span></p>
+   <div class="instinct"><b>${esc(ins)}</b>${esc(watch)}</div>
+   <div class="grid2"><div class="box"><h3>Claimed too much</h3><p class="big" style="font-size:32px;margin:4px 0 0">${over}</p></div><div class="box"><h3>Too cautious or partial</h3><p class="big" style="font-size:32px;margin:4px 0 0">${under+part}</p></div></div>
+   <h3 style="margin-top:20px">Three lessons</h3><ul class="lessons">${LESSON.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>
+   <h2 style="margin-top:26px">Now your own sentence</h2>
+   <p class="small">Paste one sentence from your city’s reports or your own writing that says “above”, “below”, “ahead” or “behind”. Then rewrite it with a reference and a range word.</p>
+   <label class="lab" for="orig">The original sentence</label><textarea id="orig" placeholder="e.g. Our city is below the European average on innovation.">${esc(S.orig||'')}</textarea>
+   <label class="lab" for="rew">Your fair version</label><textarea id="rew" placeholder="e.g. Our city is around the average of its ten closest peers on Innovator and below the average of all cities.">${esc(S.rew||'')}</textarea>
+   <div class="cl" id="ck">${ck.map(x=>`<div class="${x[1]?'on':''}"><span>${x[1]?'✓':'○'}</span>${esc(x[0])}</div>`).join('')}</div>
+   <div class="rl" style="margin-top:12px"><strong>${role==='inside'?'If you work inside a city':'If you study or assess cities'}:</strong> ${role==='inside'?'Use the fair version the next time this comparison appears in a report or a speech.':'Use the fair version in your next paper or evaluation and state the range beside it.'}</div>
+   <div class="actions no-print"><button type="button" class="btn" id="print">Save as PDF</button><button type="button" class="btn ghost" id="again">Start again</button></div></div>`;
+  const upd=()=>{const c=checks(S.rew);$('#ck').innerHTML=c.map(x=>`<div class="${x[1]?'on':''}"><span>${x[1]?'✓':'○'}</span>${esc(x[0])}</div>`).join('')};
+  $('#orig').oninput=e=>{S.orig=e.target.value;save()};
+  $('#rew').oninput=e=>{S.rew=e.target.value;save();upd()};
+  $('#print').onclick=()=>window.print();
+  $('#again').onclick=()=>{if(confirm('Clear your answers and start again?')){S={a:[]};cur=null;save();draw()}};
+}
+setRole(role);
+})();
+</script>
+<script>/* site design: dark header band */(function(){var w=document.querySelector('.wrap');if(!w)return;var e=w.querySelector('.eyebrow');if(!e||e.closest('.hero'))return;var p=e.parentNode,h=document.createElement('div');h.className='hero';p.insertBefore(h,e);var n=e;while(n){var nx=n.nextElementSibling;h.appendChild(n);if(n.classList&&n.classList.contains('rolebar'))break;if(!nx||nx.classList.contains('card')||nx.tagName==='SECTION'||nx.classList.contains('tabs'))break;n=nx}})();</script>
+</body>
+</html>

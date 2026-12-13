@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 10 · Synthesis Reflection · Reading Cities Fairly</title>
+<style>
+:root{
+  --teal-dark:#0e3b2c;--teal-mid:#9a3a1a;--teal:#b04522;--teal-pale:#efe8da;--teal-faint:#f8f5ee;
+  --p1:#185FA5;--p2:#534AB7;--p3:#3B6D11;--p4:#D85A30;--p5:#BA7517;--p6:#993556;
+  --ink:#0e3b2c;--muted:#5a6860;--line:#e6e0d3;--paper:#fff;
+  --l1:#15503c;--l2:#185FA5;--l3:#BA7517;--l4:#993556;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:"Work Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--teal-faint);color:var(--ink);font:16px/1.6 var(--sans)}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 60px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-mid);font-weight:600}
+h1{font:400 38px/1.15 var(--serif);color:var(--teal-dark);margin:6px 0 8px}
+h2{font:400 26px/1.25 var(--serif);color:var(--teal-dark);margin:0 0 6px}
+h3{font:600 17px/1.35 var(--sans);margin:0 0 4px}
+.lede{font-size:18px;max-width:700px;margin:0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px;margin:22px 0;box-shadow:0 1px 2px rgba(8,80,65,.05)}
+.muted{color:var(--muted)}.small{font-size:14px}
+.rolebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 0}
+.rolebar span{font-size:14px;color:var(--muted)}
+.seg{display:inline-flex;background:var(--teal-pale);border-radius:30px;padding:4px}
+.seg button{border:0;background:transparent;font:600 14px var(--sans);color:var(--teal-dark);padding:8px 16px;border-radius:24px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--teal-dark);color:#fff}
+.progress{position:sticky;top:0;z-index:5;background:var(--teal-faint);padding:10px 0 8px}
+.bar{height:8px;background:var(--teal-pale);border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal-mid),var(--teal));transition:width .4s}
+.progress small{display:block;margin-top:4px;color:var(--muted);font-size:12px}
+.prompt{border-top:1px solid var(--line);padding:20px 0 6px}
+.prompt:first-of-type{border-top:0;padding-top:4px}
+.pn{font:400 15px var(--serif);color:var(--teal-mid)}
+.prompt h3{font:400 21px/1.35 var(--serif);color:var(--ink);margin:2px 0 10px}
+.hints{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.hint{border-radius:10px;padding:9px 12px;font-size:14px;background:var(--teal-faint);border:1px solid transparent;opacity:.6;transition:opacity .2s}
+.hint.on{opacity:1;border-color:var(--teal);background:#fff}
+.hint strong{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--teal-mid)}
+textarea{width:100%;font:16px var(--sans);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);min-height:88px;resize:vertical}
+textarea:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--p5);outline-offset:2px}
+.carry{font-size:13px;color:var(--muted);margin:6px 0 0}
+.carry b{color:var(--teal-dark)}
+/* grid */
+table.dg{width:100%;border-collapse:separate;border-spacing:6px;margin-top:10px}
+table.dg th{font-size:13px;font-weight:600;text-align:center;padding:4px}
+table.dg th.row{text-align:left;width:26%}
+table.dg td{text-align:center;background:var(--teal-faint);border-radius:10px;height:56px;position:relative}
+table.dg td label{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;cursor:pointer}
+table.dg input{width:20px;height:20px;accent-color:var(--teal-mid)}
+table.dg td.on{background:var(--teal-pale)}
+.colh{display:inline-block;border-top:4px solid var(--c);padding-top:4px}
+.gridread{background:var(--teal-pale);border-radius:12px;padding:14px 16px;margin-top:12px;font-size:15px}
+/* checklist */
+.cl label{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
+.cl label:first-child{border-top:0}
+.cl input{width:20px;height:20px;accent-color:var(--teal-mid);margin-top:3px;flex:none}
+/* comparison */
+table.cmp{width:100%;border-collapse:collapse;margin-top:10px}
+table.cmp th,table.cmp td{border-bottom:1px solid var(--line);padding:10px 8px;vertical-align:top;text-align:left}
+table.cmp th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+table.cmp td:first-child{width:32%;font-weight:600}
+table.cmp td:first-child span{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+table.cmp textarea{min-height:64px;font-size:15px}
+.ready{display:none;border:2px solid var(--teal);background:#fff;border-radius:14px;padding:18px 20px;margin-top:18px}
+.ready.on{display:block}
+.ready b{font:400 22px/1.2 var(--serif);color:var(--teal-dark);display:block;margin-bottom:4px}
+.btn{display:inline-block;border:0;border-radius:30px;background:var(--teal-dark);color:#fff;font:600 15px var(--sans);padding:11px 20px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--teal-dark);border:1px solid var(--teal-dark)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.privacy{font-size:13px;color:var(--muted);margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+.print-only{display:none}
+@media (max-width:680px){h1{font-size:30px}.hints{grid-template-columns:1fr}.card{padding:18px}table.dg th{font-size:11px}}
+@media print{body{background:#fff}.wrap{padding:0}.no-print,.progress{display:none!important}.card{border:0;box-shadow:none;padding:0;margin:0 0 18px}.hint{display:none}.hint.on{display:block;opacity:1}textarea{border:1px solid #bbb;min-height:0}.print-only{display:block}}
+
+/* labels key */
+.key{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.key div{border-radius:12px;padding:12px;border:1px solid var(--line);border-top:5px solid var(--c);background:#fff;font-size:14px}
+.key b{display:block;color:var(--c);font-size:15px;margin-bottom:4px}
+.ladder{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.ladder div{background:var(--teal-faint);border-radius:10px;padding:10px 12px;font-size:14px}
+.ladder b{display:block;font:400 18px/1.2 var(--serif);color:var(--teal-dark)}
+/* sorter */
+.dots{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0 14px}
+.dots i{width:22px;height:6px;border-radius:4px;background:var(--line)}
+.dots i.ok{background:var(--teal)}.dots i.part{background:var(--p5)}.dots i.no{background:var(--p4)}.dots i.now{background:var(--teal-mid);opacity:.4}
+.stmt{border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--teal-faint)}
+.stmt .city{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.stmt blockquote{font:400 22px/1.35 var(--serif);margin:8px 0 8px;color:var(--ink)}
+.stmt .ctx{font-size:14px;color:var(--muted);margin:0}
+.ask{font-weight:600;margin:18px 0 8px}
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.opts.three{grid-template-columns:repeat(3,1fr)}
+.opts button{border:2px solid var(--c,var(--teal-dark));background:#fff;color:var(--c,var(--teal-dark));border-radius:10px;padding:10px 8px;font:600 14px/1.3 var(--sans);cursor:pointer}
+.opts button:hover:not(:disabled){background:var(--c,var(--teal-dark));color:#fff}
+.opts button:disabled{cursor:default;opacity:.4}
+.opts button.chosen{opacity:1}
+.opts button.right{background:var(--c,var(--teal-dark));color:#fff;opacity:1}
+.fb{border-radius:10px;padding:12px 14px;margin-top:12px;font-size:15px;background:#fff;border:1px solid var(--line)}
+.fb.good{border-left:5px solid var(--teal)}.fb.bad{border-left:5px solid var(--p4)}
+.fb p{margin:0 0 6px}.fb p:last-child{margin:0}
+.fb .rl{background:var(--teal-faint);border-radius:8px;padding:8px 10px;margin-top:8px}
+.fb .rl strong{color:var(--teal-mid)}
+.btn{display:inline-block;border:0;border-radius:30px;background:var(--teal-dark);color:#fff;font:600 15px var(--sans);padding:11px 20px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--teal-dark);border:1px solid var(--teal-dark)}
+button:focus-visible{outline:3px solid var(--p5);outline-offset:2px}
+/* result */
+.res h2{margin-bottom:4px}
+.big{font:400 44px/1 var(--serif);color:var(--teal-dark)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.box{background:var(--teal-faint);border-radius:12px;padding:14px 16px}
+.box h3{font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.instinct{border-left:5px solid var(--p5);background:#fff8ec;border-radius:0 12px 12px 0;padding:16px 18px;margin-top:16px}
+.instinct b{font:400 20px/1.3 var(--serif);display:block;margin-bottom:4px}
+table.conf{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+table.conf th,table.conf td{border:1px solid var(--line);padding:6px;text-align:center}
+table.conf th{background:#fff;font-weight:600}
+table.conf td.diag{background:var(--teal-pale);font-weight:600}
+table.conf td.off{background:#fde9e2}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.privacy{font-size:13px;color:var(--muted);margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+
+/* section 10 extras */
+.case{border:1px solid var(--line);border-radius:4px;padding:20px;background:var(--teal-faint)}
+.case .hl{font:500 28px/1.25 var(--serif);color:var(--teal-dark);margin:6px 0 12px}
+.ev{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.ev div{background:#fff;border:1px solid var(--line);border-radius:4px;padding:10px 12px;font-size:14px}
+.ev b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+.ev span{font:500 18px/1.3 var(--serif);color:var(--teal-dark)}
+.tick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.tick button{text-align:left;border:1px solid var(--line);background:#fff;border-radius:4px;padding:10px 12px;font:15px/1.4 var(--sans);color:var(--ink);cursor:pointer;display:flex;gap:10px;align-items:flex-start}
+.tick button .mk{flex:none;width:18px;height:18px;border:2px solid var(--teal-dark);border-radius:3px;margin-top:2px}
+.tick button[aria-pressed="true"]{border-color:var(--teal-dark);background:var(--teal-pale)}
+.tick button[aria-pressed="true"] .mk{background:var(--teal-dark)}
+.tick button.right{border-left:5px solid var(--p3)}.tick button.wrong{border-left:5px solid var(--p4)}
+.tick button:disabled{cursor:default}
+.ch{display:grid;gap:8px;margin-top:10px}
+.ch button{text-align:left;border:1px solid var(--line);background:#fff;border-radius:4px;padding:12px 14px;font:15px/1.45 var(--sans);color:var(--ink);cursor:pointer}
+.ch button:hover:not(:disabled){border-color:var(--teal-dark)}
+.ch button.chosen{border:2px solid var(--teal-dark)}
+.ch button.right{background:#eef5e8;border-color:var(--p3)}
+.ch button.wrong{background:#fdf0eb;border-color:var(--p4)}
+.ch button:disabled{cursor:default}
+.lint{list-style:none;padding:0;margin:8px 0 0;font-size:14px}
+.lint li{padding:4px 0 4px 26px;position:relative}
+.lint li::before{content:"";position:absolute;left:0;top:8px;width:14px;height:14px;border-radius:50%;background:var(--line)}
+.lint li.ok::before{background:var(--p3)}.lint li.no::before{background:var(--p4)}
+.flag{display:inline-block;background:#fdf0eb;color:#9a3a1a;border:1px solid #f1c9b8;border-radius:3px;padding:0 6px;margin:2px 4px 2px 0;font-size:13px}
+label.fl{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:10px 0 4px}
+input[type=text],input[type=number]{width:100%;font:16px var(--sans);padding:9px 11px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--ink)}
+.row4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px}
+.chk{border-top:1px solid var(--line);padding:12px 0}
+.chk p{margin:0 0 6px;font-weight:600}
+.yn{display:inline-flex;gap:6px;flex-wrap:wrap}
+.yn button{border:1px solid var(--teal-dark);background:#fff;color:var(--teal-dark);border-radius:3px;padding:6px 14px;font:600 14px var(--sans);cursor:pointer}
+.yn button[aria-pressed="true"]{background:var(--teal-dark);color:#fff}
+.page{border:1px solid #d9c7ad;background:#fff;border-radius:2px;padding:22px 24px;margin-top:14px}
+.page h3{font:500 22px/1.25 var(--serif)}
+.page dl{display:grid;grid-template-columns:34% 1fr;gap:6px 14px;margin:12px 0 0;font-size:15px}
+.page dt{font-weight:600;color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.05em;padding-top:2px}
+.page dd{margin:0}
+.opts.five{grid-template-columns:repeat(5,1fr)}
+.sugg{background:var(--teal-pale);border-radius:4px;padding:10px 12px;font-size:14px;margin-top:10px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#0e3b2c;color:#ede5d3;padding:10px 18px;border-radius:3px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:20}
+.toast.show{opacity:1;transform:translateX(-50%)}
+@media (max-width:680px){.ev,.tick,.grid2,.opts.three{grid-template-columns:1fr}.key,.opts,.opts.five{grid-template-columns:1fr 1fr}.row4{grid-template-columns:1fr 1fr}.page dl{grid-template-columns:1fr}}
+@media print{.page{border:0;padding:0}}
+
+/* ==== fatimebarbara.vision site design (13 Dec 2026) ==== */
+body{background:#f8f5ee;color:#2e4a3f}
+h1,h2{color:#0e3b2c;font-family:var(--serif);font-weight:500;letter-spacing:-.01em}
+h3{color:#0e3b2c}
+.eyebrow{color:#9a3a1a;letter-spacing:.18em;font-weight:600}
+.hero{background:radial-gradient(120% 120% at 30% 40%,#15503c 0%,#0e3b2c 45%,#061e16 100%);color:rgba(237,229,211,.86);border-radius:4px;padding:30px 30px 26px;margin:0 0 22px;position:relative;
+ box-shadow:0 1px 0 #04150f,0 2px 0 #04150f,0 3px 0 #04150f,0 4px 0 #04150f,0 12px 18px rgba(5,30,22,.16),0 30px 54px rgba(5,30,22,.22),inset 0 -24px 40px -24px rgba(0,0,0,.45)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,#7f2e14,#d27a55 30%,#b04522 55%,#e39373 75%,#7f2e14)}
+.hero .eyebrow{color:#de8a68}
+.hero h1{color:#ede5d3;text-shadow:0 2px 0 rgba(4,21,15,.35),0 12px 30px rgba(4,21,15,.45)}
+.hero h1 span,.hero h1 em{color:#d0643a}
+.hero .lede,.hero p{color:rgba(237,229,211,.86)}
+.hero a{color:#de8a68}
+.hero .rolebar span{color:rgba(237,229,211,.72)}
+.hero .seg{background:rgba(237,229,211,.12);box-shadow:inset 0 1px 3px rgba(0,0,0,.35)}
+.hero .seg button{color:#ede5d3}
+.hero .seg button[aria-pressed="true"]{background:linear-gradient(180deg,#d27a55 0%,#b04522 46%,#8a3316 54%,#a8431f 100%);color:#fbf4e8;text-shadow:0 1px 0 rgba(60,18,6,.55);box-shadow:0 2px 0 #561c0a,inset 0 1px 0 rgba(255,235,220,.45)}
+.seg{border-radius:4px}.seg button{border-radius:3px}
+.card{border-radius:4px;border-color:#e2d9c5;box-shadow:0 1px 0 #d9c7ad,0 2px 0 #d9c7ad,0 3px 0 #d9c7ad,0 10px 16px rgba(5,30,22,.07),0 26px 46px rgba(5,30,22,.10)}
+.btn{border-radius:2px;background:#0e3b2c;color:#de8a68;box-shadow:0 4px 0 #04150f,0 10px 22px rgba(5,30,22,.28);transition:background .15s,box-shadow .15s,transform .1s}
+.btn:hover:not(:disabled){background:linear-gradient(180deg,#d27a55 0%,#b04522 46%,#8a3316 54%,#a8431f 100%);color:#fbf4e8;text-shadow:0 1px 0 rgba(60,18,6,.55);box-shadow:0 4px 0 #561c0a,0 12px 28px rgba(176,69,34,.38),inset 0 1px 0 rgba(255,235,220,.45),inset 0 -1px 0 rgba(60,18,6,.35)}
+.btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #04150f,0 4px 10px rgba(5,30,22,.25)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:#fff;color:#0e3b2c;border:1px solid #0e3b2c;box-shadow:0 3px 0 #c99a78,0 8px 16px rgba(5,30,22,.10)}
+.btn.ghost:hover:not(:disabled){border-color:#561c0a}
+.privacy{border-top-color:#e6e0d3}
+::selection{background:#b04522;color:#fbf4e8}
+@media print{.hero{background:none!important;color:#000;box-shadow:none;padding:0}.hero::after{display:none}.hero h1,.hero .lede,.hero .eyebrow{color:#000;text-shadow:none}.btn{box-shadow:none}}
+/* ==== end site design ==== */
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="wrap">
+
+  <div class="no-print">
+    <div class="eyebrow">Reading Cities Fairly · Section 10 · Bonus Material 3</div>
+    <h1>Synthesis Reflection</h1>
+    <p class="lede">How sure is a place and is a change real? Five questions turn this section into a habit for the next table or report that reaches your desk.</p>
+    <div class="rolebar">
+      <span>Highlight the hints for someone who…</span>
+      <div class="seg" role="group" aria-label="Your role">
+        <button type="button" data-role="inside" aria-pressed="true">works inside a city</button>
+        <button type="button" data-role="outside" aria-pressed="false">studies or assesses cities</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="progress no-print" aria-live="polite"><div class="bar"><i id="pbar"></i></div><small id="ptext">0% complete</small></div>
+
+  <div class="print-only"><div class="eyebrow">Reading Cities Fairly · Section 10</div><h1 id="pTitle">Honest numbers</h1></div>
+
+  <section class="card">
+    <h2>Five questions</h2>
+    <div id="prompts"></div>
+  </section>
+
+  <section class="card">
+    <h2>The figure you quote most</h2>
+    <p class="small">Name the figure you or your city quote most often. Then say which of the four look-alikes you have already ruled out.</p>
+    <label class="fl" for="gfig">The figure</label>
+    <input type="text" id="gfig" placeholder="For example: employment rate of the metro area">
+    <div id="lg" style="margin-top:8px"></div>
+    <div class="gridread" id="gridread" aria-live="polite"></div>
+  </section>
+
+  <section class="card">
+    <h2>What each section has added</h2>
+    <p class="small muted">Your view of your city, section by section. Where you filled in earlier pages, your answer is carried over.</p>
+    <table class="cmp">
+      <thead><tr><th>Section</th><th>In one or two sentences</th></tr></thead>
+      <tbody id="cmp"></tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>Ready to move on?</h2>
+    <div class="cl" id="cl"></div>
+    <div class="ready" id="ready"><b>You are ready for your brief.</b>Section 11 brings every page together into your City Evidence Brief. Page 10 comes from the Change Detective.</div>
+    <div class="actions no-print">
+      <button type="button" class="btn" onclick="window.print()">Save as PDF</button>
+      <button type="button" class="btn ghost" id="resetBtn">Start again</button>
+    </div>
+  </section>
+
+  <p class="privacy">Everything you type stays in this browser. Nothing is sent to anyone. Save the PDF to keep it.</p>
+
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+
+(function(){
+const KEY='rcf_s10_bm3',ROLEKEY='rcf_role';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const read=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return {}}};
+let role='inside';try{role=localStorage.getItem(ROLEKEY)||'inside'}catch(e){}
+let S=read(KEY);S.p=S.p||{};S.g=S.g||{};S.cl=S.cl||{};S.c=S.c||{};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}render()}
+
+const P=[
+ {q:'Which figure in your city’s last report would not survive the range test?',i:'Look for a single place in a table, a “top ten” or a “first in the country”.',o:'Look for a ranking you cited without its range.'},
+ {q:'Which improvement did your city celebrate that may have been shared?',i:'Think of a rise in something digital, in tourism or in employment after 2020.',o:'Think of a trend you attributed to one city that appeared across many.'},
+ {q:'Which of your city’s figures crosses a break in its series?',i:'Ask your statistics office which surveys changed their questions or methods since 2020.',o:'Check the method notes of the two or three series you use most.'},
+ {q:'Write the sentence about your city that stays true across the whole range.',i:'One you could repeat next year whatever the table shows.',o:'One a reviewer would accept as stated.'},
+ {q:'What would you need to see to believe a change was caused by a policy?',i:'Think of what the council would accept as proof before funding a second phase.',o:'Think of the comparison design that could tell a local effect from a shared one.'}
+];
+const LA=[['pan','A pandemic year'],['def','A question or method that changed'],['bnd','A boundary that moved'],['peer','A shift everyone shared']];
+const CL=['I can explain how a rank range is built.','I can say whether a position is stable, moderate or sensitive.','I check a change against the four look-alikes and against peers.','I have saved page 10 of my brief (Change Detective).'];
+const SEC=[['c0','Section 0','How I saw my city'],['c1','Section 1','The mission and the capacities it needs'],['c2','Section 2','Which territory and how sure'],['c38','Sections 3 to 8','Practice against evidence, pillar by pillar'],['c9','Section 9','Compared with whom'],['c10','Section 10','How sure is a place and is a change real']];
+
+const s0b=read('rcf_s0_bm2'),s1=read('rcf_s1_bm2'),s2=read('rcf_s2_bm1'),s10=read('rcf_s10_bm2'),s9=read('rcf_s9_bm1');
+if(!S.init){
+  const w=[s0b.w1,s0b.w2,s0b.w3].filter(Boolean),cs=(s0b.cities||[]).map(c=>c&&c.name).filter(Boolean);
+  if(w.length||cs.length)S.c.c0=(w.length?'Strengths: '+w.join(', ')+'. ':'')+(cs.length?'Compared with: '+cs.join(', ')+'.':'');
+  if(s1.mission)S.c.c1='Mission: '+s1.mission+(s1.year?' (by '+s1.year+')':'')+'.';
+  if(s2.metroName)S.c.c2='Metro area: '+s2.metroName+'.';
+  const peers=Array.isArray(s9.cand)?s9.cand.filter(p=>p&&p.pick&&p.name).map(p=>p.name):Array.isArray(s9.peers)?s9.peers.map(p=>typeof p==='string'?p:(p&&p.name)).filter(Boolean):[];
+  if(peers.length)S.c.c9='My peers: '+peers.join(', ')+'.';
+  if(s10.own&&s10.own.honest)S.c.c10=s10.own.honest;
+  if(s10.own&&s10.own.fig&&!S.fig)S.fig=s10.own.fig;
+  S.init=1;
+}
+
+function setRole(r){role=r;try{localStorage.setItem(ROLEKEY,r)}catch(e){}$$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===r));render()}
+$$('.rolebar .seg button').forEach(b=>b.onclick=()=>setRole(b.dataset.role));
+
+$('#prompts').innerHTML=P.map((p,i)=>`<div class="prompt"><span class="pn">Question ${i+1}</span><h3>${p.q}</h3>
+ <div class="hints"><div class="hint" data-r="inside"><strong>If you work inside a city</strong>${p.i}</div><div class="hint" data-r="outside"><strong>If you study or assess cities</strong>${p.o}</div></div>
+ <textarea data-p="${i}" aria-label="Your answer to question ${i+1}"></textarea><p class="carry" id="carry${i}"></p></div>`).join('');
+$('#prompts').addEventListener('input',e=>{const t=e.target;if(t.dataset.p===undefined)return;S.p[t.dataset.p]=t.value;save()});
+$('#cmp').innerHTML=SEC.map(s=>`<tr><td>${s[1]}<span>${s[2]}</span></td><td><textarea data-c="${s[0]}" aria-label="${s[1]}"></textarea></td></tr>`).join('');
+$('#cmp').addEventListener('input',e=>{const t=e.target;if(!t.dataset.c)return;S.c[t.dataset.c]=t.value;save()});
+$('#cl').innerHTML=CL.map((c,i)=>`<label><input type="checkbox" data-k="${i}"><span>${c}</span></label>`).join('');
+$('#cl').addEventListener('change',e=>{const c=e.target.dataset.k;if(c===undefined)return;S.cl[c]=e.target.checked;save()});
+$('#gfig').addEventListener('input',e=>{S.fig=e.target.value;save()});
+
+function gridReading(){
+  const n=LA.filter(l=>S.g[l[0]]).length,un=LA.filter(l=>S.g[l[0]]===undefined).length;
+  if(un===4)return '<span class="muted">Answer the four rows.</span>';
+  const open=LA.filter(l=>S.g[l[0]]==='no').map(l=>l[1].toLowerCase());
+  if(!open.length&&!un)return role==='inside'?'You have ruled out all four look-alikes for this figure. Any change in it is worth claiming, with its reference named.':'All four look-alikes are ruled out. Report the change against peers and you have a finding you can defend.';
+  return `Still to check: ${open.join(', ')||'the rows you have not answered'}. ${role==='inside'?'Until then, quote the figure without claiming a change.':'Until then, report the level and hold back on the change.'}`;
+}
+function render(){
+  $$('.hint').forEach(h=>h.classList.toggle('on',h.dataset.r===role));
+  $$('#prompts textarea').forEach(t=>{if(document.activeElement!==t)t.value=S.p[t.dataset.p]||''});
+  $$('#cmp textarea').forEach(t=>{if(document.activeElement!==t)t.value=S.c[t.dataset.c]||''});
+  if(document.activeElement!==$('#gfig'))$('#gfig').value=S.fig||'';
+  $('#lg').innerHTML=LA.map(l=>`<div class="chk"><p>${l[1]}</p><div class="yn" role="group" aria-label="${l[1]}">${[['yes','Ruled out'],['no','Not checked yet']].map(([v,t])=>`<button type="button" data-g="${l[0]}" data-v="${v}" aria-pressed="${S.g[l[0]]===v}">${t}</button>`).join('')}</div></div>`).join('');
+  $$('#lg [data-g]').forEach(b=>b.onclick=()=>{S.g[b.dataset.g]=b.dataset.v;save()});
+  $$('#cl input').forEach(i=>i.checked=!!S.cl[i.dataset.k]);
+  $('#gridread').innerHTML=gridReading();
+  const b1=read('rcf_s10_bm1');
+  $('#carry3').innerHTML=b1.own&&(b1.own.mayor||b1.own.journal)?`From the <b>Headline Rewriter</b>: “${esc(role==='inside'?(b1.own.mayor||b1.own.journal):(b1.own.journal||b1.own.mayor))}”`:'';
+  const ver={local:'real and local',shared:'real but shared',unclear:'not yet clear',not:'not real'};
+  $('#carry1').innerHTML=s10.own&&s10.own.verdict?`From the <b>Change Detective</b>: you judged “${esc(s10.own.fig||'your change')}” ${ver[s10.own.verdict]}.`:'';
+  const city=s0b.city||s1.city||s2.city;$('#pTitle').textContent=(city?city+': ':'')+'honest numbers';
+  const items=[...P.map((p,i)=>(S.p[i]||'').trim().length>20),(S.fig||'').trim().length>3,LA.every(l=>S.g[l[0]]),...CL.map((c,i)=>!!S.cl[i]),...['c9','c10'].map(id=>(S.c[id]||'').trim().length>20)];
+  const pct=Math.round(items.filter(Boolean).length/items.length*100);
+  $('#pbar').style.width=pct+'%';$('#ptext').textContent=pct+'% complete';$('#ready').classList.toggle('on',pct>=75);
+}
+$('#resetBtn').onclick=()=>{if(confirm('Clear your answers on this page?')){S={p:{},g:{},cl:{},c:{},init:1};save()}};
+setRole(role);
+})();
+
+</script>
+<script>/* site design: dark header band */(function(){var w=document.querySelector('.wrap');if(!w)return;var e=w.querySelector('.eyebrow');if(!e||e.closest('.hero'))return;var p=e.parentNode,h=document.createElement('div');h.className='hero';p.insertBefore(h,e);var n=e;while(n){var nx=n.nextElementSibling;h.appendChild(n);if(n.classList&&n.classList.contains('rolebar'))break;if(!nx||nx.classList.contains('card')||nx.tagName==='SECTION'||nx.classList.contains('tabs'))break;n=nx}})();</script>
+</body>
+</html>

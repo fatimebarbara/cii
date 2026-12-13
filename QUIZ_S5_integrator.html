@@ -187,7 +187,7 @@ const Q=[
  stem:'No public data on coordination exists for a city.',
  q:'True or false: the city is poorly coordinated.',answer:false,
  fb:'<p><b>False.</b> Most of the coordination dimension has no measure that covers cities in both years, so for most cities the data is silent.</p><p>Silence is a gap in the evidence. It says nothing about whether departments work together.</p>',
- keep:'A missing measure is not a weak city.',
+ keep:'A missing measure tells you about the data before it tells you about the city.',
  roles:{inside:'If your city coordinates well, the only record may be the one you keep.',outside:'Report gaps as gaps. Do not fill them with the other dimensions.'}},
 
 {id:'A2',part:'A',type:'slider',kind:'Estimate',min:0,max:300,start:50,unit:'',tol:25,
@@ -225,7 +225,7 @@ const Q=[
  q:'What is the fairest reading?',
  opts:['Corruption has increased.','It is a warning light. Check market size, tender design and deadlines and look at contracts awarded without a call before drawing a conclusion.','It means nothing. Ignore it.','Firms are no longer interested in the city.'],answer:1,
  fb:'<p><b>A rising single-offer share is a warning light.</b> It can mean tenders written for one supplier. It can also mean a small market, specialised services or short deadlines.</p><p>Reading it as proof of corruption goes beyond the evidence. Ignoring it misses a real signal. Checking why is the fair response.</p>',
- keep:'A single offer is a warning light, not a verdict.',
+ keep:'Read a single offer as a warning light and look for the reason.',
  roles:{inside:'Ask your procurement team for the tenders with one offer and the reason for each.',outside:'Pair single-offer shares with no-call shares and market size before ranking anyone.'}},
 
 {id:'B3',part:'B',type:'mc',kind:'Multiple choice',

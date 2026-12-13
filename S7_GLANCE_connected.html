@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 7 · At a Glance · Reading Cities Fairly</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bottle:#0e3b2c;--deep:#082a1f;--b2:#15503c;--night:#061e16;--bone:#ede5d3;--ivory:#f8f5ee;--paper:#fdfbf7;--copper:#b04522;--cdeep:#9a3a1a;--clight:#de8a68;--ink2:#2e4a3f;--muted:#5a6860;--rule:#e6e0d3;
+--metal:linear-gradient(180deg,#d27a55 0%,#b04522 46%,#8a3316 54%,#a8431f 100%);
+--serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:"Work Sans","Helvetica Neue",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--ivory);color:var(--bottle);font:16px/1.55 var(--sans);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+::selection{background:var(--copper);color:var(--bone)}
+.wrap{max-width:960px;margin:0 auto;padding:26px 20px 40px}
+.hero{position:relative;background:radial-gradient(120% 120% at 30% 50%,#15503c 0%,#061e16 70%);color:var(--bone);border-radius:18px;padding:30px 34px 30px;box-shadow:0 12px 18px rgba(5,30,22,.18),0 30px 54px rgba(5,30,22,.22),inset 0 1px 0 rgba(255,255,255,.06);overflow:hidden}
+.hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--metal)}
+.hero .acc{position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:var(--a);opacity:.28;filter:blur(2px)}
+.eyebrow{font:600 12px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--clight)}
+.hero h1{font:400 20px/1.3 var(--serif);color:rgba(237,229,211,.86);margin:8px 0 6px;position:relative}
+.q{font:500 clamp(30px,5vw,46px)/1.1 var(--serif);margin:4px 0 0;position:relative;background:linear-gradient(180deg,#f3c7ae 0%,#eaa385 40%,#d0643a 70%,#d27a55 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 22px rgba(176,69,34,.18)}
+.tag{display:inline-block;margin-top:14px;font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:5px 12px;border-radius:20px;background:var(--a);color:#fff;position:relative;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.grid{display:grid;grid-template-columns:1.05fr 1fr;gap:22px;margin-top:24px}
+.card{background:#fff;border:1px solid #e2d9c5;border-radius:16px;padding:22px 24px;box-shadow:0 1px 0 #c99a78,0 2px 0 #c99a78,0 3px 0 #d7b394,0 12px 18px rgba(5,30,22,.10),0 30px 54px rgba(5,30,22,.12)}
+.card h2{font:600 12px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--cdeep);margin:0 0 12px}
+.pic svg{width:100%;height:auto;display:block}
+.keep{list-style:none;margin:0;padding:0;counter-reset:k}
+.keep li{counter-increment:k;position:relative;padding:10px 0 10px 44px;border-top:1px solid var(--rule);font:400 17px/1.4 var(--serif);color:var(--bottle)}
+.keep li:first-child{border-top:0;padding-top:2px}
+.keep li:before{content:counter(k);position:absolute;left:0;top:8px;width:30px;height:30px;border-radius:50%;background:var(--a);color:#fff;font:600 14px/30px var(--sans);text-align:center;box-shadow:0 3px 0 rgba(0,0,0,.22)}
+.keep li:first-child:before{top:0}
+.monday{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.mon{border-radius:14px;padding:18px 20px;box-shadow:0 10px 22px rgba(5,30,22,.14)}
+.mon.in{background:var(--bottle);color:var(--bone)}
+.mon.out{background:var(--paper);border:2px solid var(--a)}
+.mon .who{font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--clight);margin-bottom:6px}
+.mon.out .who{color:var(--cdeep)}
+.mon p{margin:0;font:400 16.5px/1.45 var(--serif)}
+.mon b{font-weight:600}
+.strip{margin-top:24px;display:grid;grid-template-columns:repeat(12,1fr);gap:5px}
+.st{text-align:center;font:500 10px/1.2 var(--sans);color:var(--muted)}
+.st i{display:block;height:10px;border-radius:5px;background:#e6e0d3;margin-bottom:5px}
+.st.done i{background:#cfc6b3}
+.st.on i{background:var(--a);height:14px;margin-top:-4px;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.st.on{color:var(--bottle);font-weight:600}
+.foot{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-size:13px;color:var(--muted);border-top:1px solid var(--rule);padding-top:14px}
+.btn{border:0;cursor:pointer;font:600 14px var(--sans);padding:11px 20px;border-radius:10px;background:var(--bottle);color:var(--clight);box-shadow:0 4px 0 #04150f,0 10px 22px rgba(5,30,22,.28);transition:transform .1s}
+.btn:hover{background:var(--metal);color:#fbf4e8;box-shadow:0 4px 0 #561c0a,0 12px 28px rgba(176,69,34,.38)}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #04150f}
+@media (max-width:720px){.grid,.monday{grid-template-columns:1fr}.hero{padding:24px 22px}.strip{grid-template-columns:repeat(6,1fr);row-gap:10px}}
+@media print{@page{size:A4 portrait;margin:10mm}body{background:#fff;font-size:14px}.wrap{max-width:none;padding:0}.hero{padding:24px 28px;border-radius:14px;box-shadow:none}.hero h1{font-size:18px;margin:6px 0 4px}.q{font-size:40px}.tag{margin-top:12px;font-size:10px;padding:4px 11px}.grid{grid-template-columns:1fr 1.1fr;gap:16px;margin-top:20px}.card{padding:18px 20px;box-shadow:none;border-color:#d8cdb6}.pic svg{max-height:85mm}.keep li{font-size:16px;padding:10px 0 10px 38px}.keep li:before{width:26px;height:26px;font-size:12px;line-height:26px;top:9px;box-shadow:none}.monday{grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}.mon{padding:16px 18px;box-shadow:none}.mon p{font-size:16px}.strip{grid-template-columns:repeat(12,1fr);margin-top:22px}.st{font-size:9px}.foot{margin-top:18px;padding-top:10px;font-size:11px}.btn{display:none}}body.pp{background:#fff;font-size:14px}body.pp .wrap{max-width:none;padding:0}body.pp .hero{padding:24px 28px;border-radius:14px;box-shadow:none}body.pp .hero h1{font-size:18px;margin:6px 0 4px}body.pp .q{font-size:40px}body.pp .tag{margin-top:12px;font-size:10px;padding:4px 11px}body.pp .grid{grid-template-columns:1fr 1.1fr;gap:16px;margin-top:20px}body.pp .card{padding:18px 20px;box-shadow:none;border-color:#d8cdb6}body.pp .pic svg{max-height:85mm}body.pp .keep li{font-size:16px;padding:10px 0 10px 38px}body.pp .keep li:before{width:26px;height:26px;font-size:12px;line-height:26px;top:9px;box-shadow:none}body.pp .monday{grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}body.pp .mon{padding:16px 18px;box-shadow:none}body.pp .mon p{font-size:16px}body.pp .strip{grid-template-columns:repeat(12,1fr);margin-top:22px}body.pp .st{font-size:9px}body.pp .foot{margin-top:18px;padding-top:10px;font-size:11px}body.pp .btn{display:none}body.pp .wrap{width:190mm;margin:0 auto}</style>
+</head>
+<body style="--a:#BA7517">
+<div class="wrap">
+<header class="hero"><span class="acc"></span>
+<div class="eyebrow">Section 7 · Part III · The six pillars</div>
+<h1>Connected: Reading the Evidence</h1>
+<p class="q">Where was the flow counted?</p><span class="tag">Connected pillar</span>
+</header>
+<div class="grid">
+<section class="card pic"><h2>The idea in one picture</h2><svg viewBox="0 0 360 210" role="img" xmlns="http://www.w3.org/2000/svg" font-family="Work Sans,Helvetica Neue,Arial,sans-serif"><path d="M40 40 h170 v130 h-170z" fill="#efe8da" stroke="#15503c" stroke-width="2" stroke-dasharray="6 4"/><text x="125" y="110" font-size="13" fill="#15503c" text-anchor="middle" font-weight="600">the city</text><rect x="250" y="120" width="80" height="10" rx="3" fill="#5a6860"/><path d="M300 70 l-30 10 l-4 -6 l-8 2 l6 10 l-10 4 l2 4 l44 -12z" fill="#BA7517"/><text x="290" y="152" font-size="11.5" fill="#0e3b2c" text-anchor="middle" font-weight="600">airport</text><text x="290" y="168" font-size="11" fill="#5a6860" text-anchor="middle" font-weight="500">next door</text><path d="M248 125 q-20 -10 -36 -10" stroke="#BA7517" stroke-width="2" fill="none" stroke-dasharray="4 4"/><text x="180" y="196" font-size="12" fill="#BA7517" text-anchor="middle" font-weight="600">counted where the runway is</text></svg></section>
+<section class="card"><h2>Keep this</h2><ol class="keep"><li>An airport can serve a city and sit outside it.</li><li>A pandemic year measures the pandemic.</li><li>If everyone moved, the move is not yet yours.</li><li>A stock tells you who stayed, not who is welcome today.</li></ol></section>
+</div>
+<div class="monday">
+<div class="mon in"><div class="who">If you work inside a city · On Monday morning</div><p>Before the next improvement is celebrated, ask whether similar cities improved as much.</p></div>
+<div class="mon out"><div class="who">If you study or assess cities · In your next study</div><p>Report each change beside the national change.</p></div>
+</div>
+<nav class="strip" aria-label="Where this section sits in the course"><div class="st done"><i></i>0 · Welcome</div><div class="st done"><i></i>1 · Capabilities</div><div class="st done"><i></i>2 · Which city?</div><div class="st done"><i></i>3 · Foundational</div><div class="st done"><i></i>4 · Innovator</div><div class="st done"><i></i>5 · Integrator</div><div class="st done"><i></i>6 · Regenerative</div><div class="st on"><i></i>7 · Connected</div><div class="st "><i></i>8 · Healthy Society</div><div class="st "><i></i>9 · Like with like</div><div class="st "><i></i>10 · Honest numbers</div><div class="st "><i></i>11 · Evidence brief</div></nav>
+<footer class="foot"><span><b>Reading Cities Fairly</b> · Section at a Glance · Section 7</span><button type="button" class="btn" id="printBtn">Save as PDF</button></footer>
+</div>
+<script>
+(function(){var b=document.getElementById('printBtn');if(b)b.onclick=function(){window.print()};
+if(location.hash==='#print')document.body.classList.add('pp');})();
+</script>
+</body>
+</html>

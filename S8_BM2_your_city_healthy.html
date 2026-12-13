@@ -6,12 +6,12 @@
 <title>Section 8 · Your City on This Pillar: Healthy Society · Reading Cities Fairly</title>
 <style>
 :root{
-  --teal-dark:#085041;--teal-mid:#0F6E56;--teal:#1D9E75;--teal-pale:#E1F5EE;--teal-faint:#F0FAF6;
-  --p1:#185FA5;--p2:#534AB7;--p3:#3B6D11;--p4:#D85A30;--p5:#BA7517;--p6:#993556;--copper:#B5653A;
-  --ink:#1c2b27;--muted:#5b6b66;--line:#d6e4de;--paper:#fff;
+  --teal-dark:#0e3b2c;--teal-mid:#9a3a1a;--teal:#b04522;--teal-pale:#efe8da;--teal-faint:#f8f5ee;
+  --p1:#185FA5;--p2:#534AB7;--p3:#3B6D11;--p4:#D85A30;--p5:#BA7517;--p6:#993556;--copper:#9a3a1a;
+  --ink:#0e3b2c;--muted:#5a6860;--line:#e6e0d3;--paper:#fff;
   --pc:#993556;--pc-pale:#F7E9EE;
-  --l1:#0F6E56;--l2:#185FA5;--l3:#BA7517;--l4:#993556;
-  --serif:Georgia,"Times New Roman",serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --l1:#15503c;--l2:#185FA5;--l3:#BA7517;--l4:#993556;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:"Work Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--teal-faint);color:var(--ink);font:16px/1.6 var(--sans)}
@@ -33,7 +33,7 @@ h3{font:600 16px/1.35 var(--sans);margin:0 0 4px}
 .bar{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin:16px 0 4px}.bar i{display:block;height:100%;background:var(--pc);width:0;transition:width .3s}
 .mission{border-left:5px solid var(--pc);background:var(--pc-pale);border-radius:0 12px 12px 0;padding:12px 16px;margin-top:16px;font-size:15px}
 .city{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px}
-input[type=text],input[type=number],select,textarea{font:15px var(--sans);border:1px solid #b9cfc6;border-radius:8px;padding:8px 10px;background:#fff;color:var(--ink)}
+input[type=text],input[type=number],select,textarea{font:15px var(--sans);border:1px solid #d8cfbd;border-radius:8px;padding:8px 10px;background:#fff;color:var(--ink)}
 input[type=number]{width:100%}
 textarea{width:100%;min-height:80px;line-height:1.5}
 .pq{border-top:1px solid var(--line);padding:14px 0}
@@ -47,7 +47,7 @@ textarea{width:100%;min-height:80px;line-height:1.5}
 .fig .row{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:10px;margin-top:10px}
 .fig label{font-size:12px;color:var(--muted);display:block;margin-bottom:3px}
 .read{margin-top:10px;font-size:14px;font-weight:600;border-radius:8px;padding:6px 10px;display:inline-block}
-.read.b{background:var(--teal-pale);color:var(--teal-dark)}.read.a{background:#f1f4f3;color:var(--muted)}.read.w{background:#fbe9df;color:var(--copper)}
+.read.b{background:var(--teal-pale);color:var(--teal-dark)}.read.a{background:#f1ede4;color:var(--muted)}.read.w{background:#fbe9df;color:var(--copper)}
 .grid{display:grid;grid-template-columns:110px 1fr 1fr;grid-template-rows:auto 1fr 1fr;gap:8px;margin-top:14px}
 .grid .ax{font-size:12px;color:var(--muted);text-align:center;align-self:center}
 .grid .cell{border:2px dashed var(--line);border-radius:12px;padding:12px;font-size:14px;min-height:96px;color:var(--muted)}
@@ -69,7 +69,38 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
   body{background:#fff;font-size:12.5px}.wrap{padding:0}.screen{display:none!important}
   #brief{display:block}#brief h1{font-size:26px}#brief table{width:100%;border-collapse:collapse;margin:8px 0}#brief td,#brief th{border:1px solid #ccc;padding:5px 7px;text-align:left;vertical-align:top}
 }
+
+/* ==== fatimebarbara.vision site design (13 Dec 2026) ==== */
+body{background:#f8f5ee;color:#2e4a3f}
+h1,h2{color:#0e3b2c;font-family:var(--serif);font-weight:500;letter-spacing:-.01em}
+h3{color:#0e3b2c}
+.eyebrow{color:#9a3a1a;letter-spacing:.18em;font-weight:600}
+.hero{background:radial-gradient(120% 120% at 30% 40%,#15503c 0%,#0e3b2c 45%,#061e16 100%);color:rgba(237,229,211,.86);border-radius:4px;padding:30px 30px 26px;margin:0 0 22px;position:relative;
+ box-shadow:0 1px 0 #04150f,0 2px 0 #04150f,0 3px 0 #04150f,0 4px 0 #04150f,0 12px 18px rgba(5,30,22,.16),0 30px 54px rgba(5,30,22,.22),inset 0 -24px 40px -24px rgba(0,0,0,.45)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,#7f2e14,#d27a55 30%,#b04522 55%,#e39373 75%,#7f2e14)}
+.hero .eyebrow{color:#de8a68}
+.hero h1{color:#ede5d3;text-shadow:0 2px 0 rgba(4,21,15,.35),0 12px 30px rgba(4,21,15,.45)}
+.hero h1 span,.hero h1 em{color:#d0643a}
+.hero .lede,.hero p{color:rgba(237,229,211,.86)}
+.hero a{color:#de8a68}
+.hero .rolebar span{color:rgba(237,229,211,.72)}
+.hero .seg{background:rgba(237,229,211,.12);box-shadow:inset 0 1px 3px rgba(0,0,0,.35)}
+.hero .seg button{color:#ede5d3}
+.hero .seg button[aria-pressed="true"]{background:linear-gradient(180deg,#d27a55 0%,#b04522 46%,#8a3316 54%,#a8431f 100%);color:#fbf4e8;text-shadow:0 1px 0 rgba(60,18,6,.55);box-shadow:0 2px 0 #561c0a,inset 0 1px 0 rgba(255,235,220,.45)}
+.seg{border-radius:4px}.seg button{border-radius:3px}
+.card{border-radius:4px;border-color:#e2d9c5;box-shadow:0 1px 0 #d9c7ad,0 2px 0 #d9c7ad,0 3px 0 #d9c7ad,0 10px 16px rgba(5,30,22,.07),0 26px 46px rgba(5,30,22,.10)}
+.btn{border-radius:2px;background:#0e3b2c;color:#de8a68;box-shadow:0 4px 0 #04150f,0 10px 22px rgba(5,30,22,.28);transition:background .15s,box-shadow .15s,transform .1s}
+.btn:hover:not(:disabled){background:linear-gradient(180deg,#d27a55 0%,#b04522 46%,#8a3316 54%,#a8431f 100%);color:#fbf4e8;text-shadow:0 1px 0 rgba(60,18,6,.55);box-shadow:0 4px 0 #561c0a,0 12px 28px rgba(176,69,34,.38),inset 0 1px 0 rgba(255,235,220,.45),inset 0 -1px 0 rgba(60,18,6,.35)}
+.btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #04150f,0 4px 10px rgba(5,30,22,.25)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:#fff;color:#0e3b2c;border:1px solid #0e3b2c;box-shadow:0 3px 0 #c99a78,0 8px 16px rgba(5,30,22,.10)}
+.btn.ghost:hover:not(:disabled){border-color:#561c0a}
+.privacy{border-top-color:#e6e0d3}
+::selection{background:#b04522;color:#fbf4e8}
+@media print{.hero{background:none!important;color:#000;box-shadow:none;padding:0}.hero::after{display:none}.hero h1,.hero .lede,.hero .eyebrow{color:#000;text-shadow:none}.btn{box-shadow:none}}
+/* ==== end site design ==== */
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
 <div class="wrap">
@@ -229,7 +260,7 @@ $('#reset').onclick=()=>{if(confirm('Clear everything you entered on this page?'
 $('#print').onclick=()=>{brief();window.print()};
 function brief(){
   const bx=box();
-  $('#brief').innerHTML=`<div style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#0F6E56">City Evidence Brief · page 8 · ${esc(S.city||'')}${S.demo?' · Invented for training, not real data':''}</div>
+  $('#brief').innerHTML=`<div style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#15503c">City Evidence Brief · page 8 · ${esc(S.city||'')}${S.demo?' · Invented for training, not real data':''}</div>
   <h1>8. Healthy Society: the slowest signal</h1>
   <h3>Practice (self-check)</h3><table><tbody>${PQ.map(p=>`<tr><td>${esc(p.q)}</td><td style="width:22%">${S.lv[p.id]?LEVELS[S.lv[p.id]-1]:'—'}</td></tr>`).join('')}</tbody></table>
   <h3>Evidence (public figures)</h3><table><thead><tr><th>Figure</th><th>City</th><th>Comparison</th><th>Label</th><th>Reading</th></tr></thead><tbody>${FIGS.map(f=>{const v=S.f[f.id]||{},r=readingOf(f);return `<tr><td>${esc(f.n)}</td><td>${esc(v.c)}</td><td>${esc(v.n)}</td><td>${esc(v.l||'')}</td><td>${r==='x'?'Not covered':r?RTXT[r]:''}</td></tr>`}).join('')}</tbody></table>
@@ -243,5 +274,6 @@ function setRole(r){role=r;try{localStorage.setItem(ROLEKEY,r)}catch(e){}draw()}
 $$('.rolebar .seg button').forEach(b=>b.onclick=()=>setRole(b.dataset.role));
 draw();
 </script>
+<script>/* site design: dark header band */(function(){var w=document.querySelector('.wrap');if(!w)return;var e=w.querySelector('.eyebrow');if(!e||e.closest('.hero'))return;var p=e.parentNode,h=document.createElement('div');h.className='hero';p.insertBefore(h,e);var n=e;while(n){var nx=n.nextElementSibling;h.appendChild(n);if(n.classList&&n.classList.contains('rolebar'))break;if(!nx||nx.classList.contains('card')||nx.tagName==='SECTION'||nx.classList.contains('tabs'))break;n=nx}})();</script>
 </body>
 </html>

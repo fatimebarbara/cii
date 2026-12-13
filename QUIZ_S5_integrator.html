@@ -6,12 +6,12 @@
 <title>Section 5 · Quiz · Reading Cities Fairly</title>
 <style>
 :root{
-  --teal-dark:#085041;--teal-mid:#0F6E56;--teal:#1D9E75;--teal-pale:#E1F5EE;--teal-faint:#F0FAF6;
+  --teal-dark:#0e3b2c;--teal-mid:#9a3a1a;--teal:#b04522;--teal-pale:#efe8da;--teal-faint:#f8f5ee;
   --p1:#185FA5;--p2:#534AB7;--p3:#3B6D11;--p4:#D85A30;--p5:#BA7517;--p6:#993556;
-  --copper:#B5653A;
-  --ink:#1c2b27;--muted:#5b6b66;--line:#d6e4de;--paper:#fff;
-  --l1:#0F6E56;--l2:#185FA5;--l3:#BA7517;--l4:#993556;
-  --serif:Georgia,"Times New Roman",serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --copper:#9a3a1a;
+  --ink:#0e3b2c;--muted:#5a6860;--line:#e6e0d3;--paper:#fff;
+  --l1:#15503c;--l2:#185FA5;--l3:#BA7517;--l4:#993556;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:"Work Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--teal-faint);color:var(--ink);font:16px/1.6 var(--sans)}
@@ -63,7 +63,7 @@ h3{font:600 17px/1.35 var(--sans);margin:0 0 4px}
 .row.right{border-color:var(--teal);background:var(--teal-pale)}
 .row.wrong{border-color:var(--p4);background:#fdeee8}
 .row .was{display:block;font-size:12px;color:var(--p4);margin-top:3px}
-select,textarea{font:15px var(--sans);border:1px solid #b9cfc6;border-radius:8px;padding:8px;width:100%;background:#fff;color:var(--ink)}
+select,textarea{font:15px var(--sans);border:1px solid #d8cfbd;border-radius:8px;padding:8px;width:100%;background:#fff;color:var(--ink)}
 textarea{min-height:110px;line-height:1.5}
 .slider{margin-top:18px}
 .slider input[type=range]{width:100%;accent-color:var(--teal-dark)}
@@ -104,7 +104,38 @@ button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px sol
 .printonly{display:none}
 @media (max-width:680px){h1{font-size:30px}.card{padding:18px}.stem{font-size:19px}.row{grid-template-columns:1fr}.opts.two{grid-template-columns:1fr}}
 @media print{body{background:#fff}.wrap{padding:0}.no-print{display:none!important}.card{border:0;box-shadow:none;padding:0;margin:0}.printonly{display:block}}
+
+/* ==== fatimebarbara.vision site design (13 Dec 2026) ==== */
+body{background:#f8f5ee;color:#2e4a3f}
+h1,h2{color:#0e3b2c;font-family:var(--serif);font-weight:500;letter-spacing:-.01em}
+h3{color:#0e3b2c}
+.eyebrow{color:#9a3a1a;letter-spacing:.18em;font-weight:600}
+.hero{background:radial-gradient(120% 120% at 30% 40%,#15503c 0%,#0e3b2c 45%,#061e16 100%);color:rgba(237,229,211,.86);border-radius:4px;padding:30px 30px 26px;margin:0 0 22px;position:relative;
+ box-shadow:0 1px 0 #04150f,0 2px 0 #04150f,0 3px 0 #04150f,0 4px 0 #04150f,0 12px 18px rgba(5,30,22,.16),0 30px 54px rgba(5,30,22,.22),inset 0 -24px 40px -24px rgba(0,0,0,.45)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,#7f2e14,#d27a55 30%,#b04522 55%,#e39373 75%,#7f2e14)}
+.hero .eyebrow{color:#de8a68}
+.hero h1{color:#ede5d3;text-shadow:0 2px 0 rgba(4,21,15,.35),0 12px 30px rgba(4,21,15,.45)}
+.hero h1 span,.hero h1 em{color:#d0643a}
+.hero .lede,.hero p{color:rgba(237,229,211,.86)}
+.hero a{color:#de8a68}
+.hero .rolebar span{color:rgba(237,229,211,.72)}
+.hero .seg{background:rgba(237,229,211,.12);box-shadow:inset 0 1px 3px rgba(0,0,0,.35)}
+.hero .seg button{color:#ede5d3}
+.hero .seg button[aria-pressed="true"]{background:linear-gradient(180deg,#d27a55 0%,#b04522 46%,#8a3316 54%,#a8431f 100%);color:#fbf4e8;text-shadow:0 1px 0 rgba(60,18,6,.55);box-shadow:0 2px 0 #561c0a,inset 0 1px 0 rgba(255,235,220,.45)}
+.seg{border-radius:4px}.seg button{border-radius:3px}
+.card{border-radius:4px;border-color:#e2d9c5;box-shadow:0 1px 0 #d9c7ad,0 2px 0 #d9c7ad,0 3px 0 #d9c7ad,0 10px 16px rgba(5,30,22,.07),0 26px 46px rgba(5,30,22,.10)}
+.btn{border-radius:2px;background:#0e3b2c;color:#de8a68;box-shadow:0 4px 0 #04150f,0 10px 22px rgba(5,30,22,.28);transition:background .15s,box-shadow .15s,transform .1s}
+.btn:hover:not(:disabled){background:linear-gradient(180deg,#d27a55 0%,#b04522 46%,#8a3316 54%,#a8431f 100%);color:#fbf4e8;text-shadow:0 1px 0 rgba(60,18,6,.55);box-shadow:0 4px 0 #561c0a,0 12px 28px rgba(176,69,34,.38),inset 0 1px 0 rgba(255,235,220,.45),inset 0 -1px 0 rgba(60,18,6,.35)}
+.btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #04150f,0 4px 10px rgba(5,30,22,.25)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:#fff;color:#0e3b2c;border:1px solid #0e3b2c;box-shadow:0 3px 0 #c99a78,0 8px 16px rgba(5,30,22,.10)}
+.btn.ghost:hover:not(:disabled){border-color:#561c0a}
+.privacy{border-top-color:#e6e0d3}
+::selection{background:#b04522;color:#fbf4e8}
+@media print{.hero{background:none!important;color:#000;box-shadow:none;padding:0}.hero::after{display:none}.hero h1,.hero .lede,.hero .eyebrow{color:#000;text-shadow:none}.btn{box-shadow:none}}
+/* ==== end site design ==== */
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
 <div class="wrap">
@@ -144,9 +175,9 @@ const PARTS={A:'Part A · See the pillar',B:'Part B · Read the evidence',C:'Par
 
 /* ---------- visuals ---------- */
 const VIS={
-  A2:()=>{let d='';const cols=30;for(let i=0;i<300;i++){const x=14+(i%cols)*16.5,y=18+Math.floor(i/cols)*13;d+=`<circle cx="${x}" cy="${y}" r="5" fill="${i<130?'#3B6D11':'#d6e4de'}"/>`}
+  A2:()=>{let d='';const cols=30;for(let i=0;i<300;i++){const x=14+(i%cols)*16.5,y=18+Math.floor(i/cols)*13;d+=`<circle cx="${x}" cy="${y}" r="5" fill="${i<130?'#3B6D11':'#e6e0d3'}"/>`}
    const s=`<svg viewBox="0 0 520 175" role="img" aria-label="About 300 planned projects; about 170 cancelled in 2024">${d}
-   <text x="14" y="160" font-family="Helvetica Neue,Arial" font-size="13" fill="#5b6b66">Dark: about 130 kept · Light: about 170 projects and studies cancelled, December 2024. Illustrative; sources: City of Copenhagen, Yale e360</text></svg>`;
+   <text x="14" y="160" font-family="Helvetica Neue,Arial" font-size="13" fill="#5a6860">Dark: about 130 kept · Light: about 170 projects and studies cancelled, December 2024. Illustrative; sources: City of Copenhagen, Yale e360</text></svg>`;
    return `<figure class="vis">${s}</figure>`}
 };
 
@@ -312,7 +343,7 @@ function endView(){
   <p><span class="big">${straight}</span> <span class="muted">of ${SCORED.length} seen straight away</span></p>
   <p>${msg}</p>
   <ol class="keeps">${Q.map(q=>{const a=S.a[q.id];const sec=q.type!=='open'&&a&&grade(q,a.v)<1;return `<li class="${sec?'second':''}">${esc(q.keep)}<span>${q.id} · ${esc(q.kind)}${sec?' · worth a second look':''}</span></li>`}).join('')}</ol>
-  <p class="legend no-print"><i style="background:#E1F5EE"></i>seen straight away<i style="background:#fff1dc"></i>worth a second look</p>
+  <p class="legend no-print"><i style="background:#efe8da"></i>seen straight away<i style="background:#fff1dc"></i>worth a second look</p>
   ${S.open?`<h3 style="margin-top:18px">Coordination no dataset records</h3><div class="mine">${esc(S.open)}</div>`:''}
   <div class="rl"><strong>${role==='inside'?'On Monday morning':'In your next study'}:</strong> ${role==='inside'?'write down one piece of coordination that worked, with who, what and the result.':'report where the data is silent and plan the evidence to fill it.'}</div>
   <div class="actions no-print"><button class="btn" id="print">Save as PDF</button>${second.length?`<button class="btn ghost" id="review">Reread the amber questions</button>`:''}<button class="btn ghost" id="reset">Start again</button></div>`;
@@ -346,5 +377,6 @@ function bind(){
 $$('.rolebar .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===role));
 draw();
 </script>
+<script>/* site design: dark header band */(function(){var w=document.querySelector('.wrap');if(!w)return;var e=w.querySelector('.eyebrow');if(!e||e.closest('.hero'))return;var p=e.parentNode,h=document.createElement('div');h.className='hero';p.insertBefore(h,e);var n=e;while(n){var nx=n.nextElementSibling;h.appendChild(n);if(n.classList&&n.classList.contains('rolebar'))break;if(!nx||nx.classList.contains('card')||nx.tagName==='SECTION'||nx.classList.contains('tabs'))break;n=nx}})();</script>
 </body>
 </html>

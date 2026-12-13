@@ -225,8 +225,8 @@ const Q=[
 {id:'B2',part:'B',type:'mc',kind:'Multiple choice',
  stem:'The index scores business, university and government research spending.',
  q:'Why does it not score total research spending as well?',
- opts:['Total research spending is not published for regions.','The total is the sum of the three, so scoring it as well would count the same money twice.','Government research matters more than the total.','The total changes too much from year to year.'],answer:1,
- fb:'<p><b>The total is the sum of business, university and government research spending.</b> Scoring it as well would count the same money twice and give research spending a double weight.</p><p>The total is published and fairly stable. The rule is about counting once, not about which part matters most.</p>',
+ opts:['Total research spending is not published for regions.','The total is made up almost entirely of the three, so scoring it as well would count the same money twice.','Government research matters more than the total.','The total changes too much from year to year.'],answer:1,
+ fb:'<p><b>The total is made up almost entirely of business, university and government research spending.</b> A small fourth part comes from private non-profit bodies. Scoring it as well would count the same money twice and give research spending a double weight.</p><p>The total is published and fairly stable. The rule is about counting once, not about which part matters most.</p>',
  keep:'A total and its parts are never counted together.',
  roles:{inside:'If a report lists total research spending and its business part side by side as two strengths, the reader counts the same money twice.',outside:'In any index you build, check that no total sits beside its own parts.'}},
 
@@ -236,7 +236,7 @@ const Q=[
  opts:['Harbour City does most of the country’s research.','The funding figures are wrong and should be ignored.','Part of the funding is recorded at the head office in Harbour City while the work happens elsewhere. Read the capital’s figure as partly an address effect.','The other ten cities do no research.'],answer:2,
  fb:'<p><b>Part of the funding is recorded at the head office while the work happens in the other ten cities.</b> EU research programmes record organisations at their registered address, so the capital’s figure is partly an address effect.</p><p>The figures correctly record where the money was registered. Reading them as where research happens overstates the capital and understates the rest.</p>',
  keep:'Some figures are counted where an organisation is registered, not where the work happens.',
- roles:{inside:'If your city hosts head offices, read its research funding with care. If it hosts the labs of a national body, your figure may understate your research.',outside:'For capitals, test your result with and without national research bodies.'}},
+ roles:{inside:'If your city hosts head offices, read its EU research funding with care. If it hosts the labs of a national body, your figure may understate your research.',outside:'For capitals, test your result with and without national research bodies.'}},
 
 {id:'C1',part:'C',type:'mc',kind:'Judgement',
  stem:'Mossbank’s council celebrates the highest self-employment rate in the country as proof of an entrepreneurial city.',
@@ -319,7 +319,7 @@ function qView(k){
     <textarea id="open" placeholder="Our figure… It is counted… Our self-check says… The place could change the reading because…">${esc(S.open||'')}</textarea>`;
     if(done){
       h+=`<div class="fb"><p class="verdict">Compare yours with this example</p>
-      <div class="model"><p><b>Invented example:</b> Harbour City’s business spending on research is better than the country’s. Part of it is recorded at the head offices of national firms in the capital.</p><p>Our self-check says research reaches the city only through personal contacts. The region produces knowledge the city does not use.</p><p style="margin:0"><b>What would show the gap:</b> a count of how many city decisions last year drew on a study by a local university.</p></div>
+      <div class="model"><p><b>Invented example:</b> Harbour City’s business spending on research is better than the country’s. Part of the region’s EU research funding is recorded at head offices in the capital.</p><p>Our self-check says research reaches the city only through personal contacts. The region produces knowledge the city does not use.</p><p style="margin:0"><b>What would show the gap:</b> a count of how many city decisions last year drew on a study by a local university.</p></div>
       <p style="margin-top:12px"><b>Three tests for your own answer:</b></p>
       <div class="checks">${['I named the figure and its label.','I named where it is counted and how that could change the reading.','I named one piece of evidence that could settle the difference.'].map((t,j)=>`<label><input type="checkbox" data-c="${j}" ${S.checks[j]?'checked':''}> ${t}</label>`).join('')}</div>
       <div class="aha"><small>Keep this</small><b>${esc(q.keep)}</b></div>

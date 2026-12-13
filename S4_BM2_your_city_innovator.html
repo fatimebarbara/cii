@@ -178,9 +178,9 @@ const PQ=[
 const LABELS=['Measured for the city','NUTS 2 figure','Stand-in from another area','Estimate'];
 const FIGS=[
  {id:'berd',n:'Business spending on research, % of output (GDP)',unit:'%',hi:true,code:'rd_e_gerdreg',tol:0.2,dim:'Investment in research · choose the business sector'},
- {id:'res',n:'Researchers, % of the active population',unit:'%',hi:true,code:'rd_p_persreg',tol:0.2,dim:'Skills for innovation · all sectors'},
+ {id:'res',n:'Researchers, % of the active population',unit:'%',hi:true,code:'rd_p_persreg',tol:0.2,dim:'Skills for innovation · all sectors · choose researchers, not all research staff'},
  {id:'htec',n:'Employment in high-tech sectors, % of employment',unit:'%',hi:true,code:'htec_emp_reg2',tol:0.5,dim:'Skills for innovation'},
- {id:'hrst',n:'People working in science and technology, % of the active population',unit:'%',hi:true,code:'hrst_st_rcat',dim:'Skills for innovation'}];
+ {id:'hrst',n:'People working in science and technology, % of the active population',unit:'%',hi:true,code:'hrst_st_rcat',dim:'Skills for innovation · choose people working in science and technology occupations'}];
 const LEFT={n:'Output (GDP) per head, % of the EU average (PPS)',code:'nama_10r_2gdp'};
 const link=c=>`https://ec.europa.eu/eurostat/databrowser/view/${c}/default/table?lang=en`;
 
@@ -195,7 +195,7 @@ const BOX={
    outside:'Practice is stronger than the regional figures. Look for where the knowledge comes from: a single university, a national body or partners outside the region.'},
  ea:{t:'Evidence ahead of practice',q:'Your region produces knowledge your city does not yet use. Who is the first partner to call?',
    inside:'The research, skills and firms are in the region. The city’s own ways of using them are thin. Pick one self-check practice and one local partner and start there.',
-   outside:'Strong regional figures with weak city practice suggest the knowledge economy runs past city hall. Check how much of it is counted at head offices before crediting the city.'},
+   outside:'Strong regional figures with weak city practice suggest the knowledge economy runs past city hall. Check how much of its EU research funding is counted at head offices before crediting the city.'},
  bs:{t:'Both strong',q:'Which practice depends on one person or one partnership?',
    inside:'Practice and evidence agree. The risk is that the practice rests on one person or one partnership. Ask what is written down and budgeted.',
    outside:'Practice and evidence agree. Check that the figures are measured close enough to the city to support that agreement. Most here are NUTS 2 figures.'},
@@ -232,7 +232,7 @@ function draw(){
    <div class="ax">Practice Not yet or Emerging</div>${cell('bw')}${cell('ea')}`;
   $('#reading').innerHTML=bx?`<div class="reading"><b>${esc(S.city||'Your city')}: ${BOX[bx].t.toLowerCase()}.</b><p style="margin:6px 0 0">${BOX[bx].q}</p></div>${rl(BOX[bx][role])}`:`<p class="small muted" style="margin-top:12px">Complete steps 1 and 2 to see where your city sits. Practice counts as strong when your three answers average Established or above. Evidence counts as strong when more figures are better than the country than worse.</p>`;
   $('#refl').innerHTML=REFL.map(r=>`<div class="pq"><h3>${esc(r.q)}</h3><p class="small muted" style="margin:0 0 6px">${esc(r.h[role])}</p><textarea data-r="${r.id}">${esc(S.r[r.id]||'')}</textarea></div>`).join('');
-  $('#qHint').textContent=bx?(role==='inside'?'Suggested: ':'Suggested for your study: ')+(role==='inside'?{pa:'“If our main research partner left, what would we lose?”',ea:'“Which local university or firm could help us with our biggest problem this year?”',bs:'“Which of our partnerships is written down and budgeted and which rests on one person?”',bw:'“Which one practice would let us use the knowledge already in the region?”'}[bx]:{pa:'“Where does the knowledge this city uses actually come from?”',ea:'“How much of the region’s research is counted at head offices rather than where the work happens?”',bs:'“Are these regional figures close enough to the city to support the agreement?”',bw:'“In which dimension is the gap widest and what local evidence would explain it?”'}[bx]):(role==='inside'?'What to ask your economic development or innovation team.':'What your study should add to see how the city uses knowledge.');
+  $('#qHint').textContent=bx?(role==='inside'?'Suggested: ':'Suggested for your study: ')+(role==='inside'?{pa:'“If our main research partner left, what would we lose?”',ea:'“Which local university or firm could help us with our biggest problem this year?”',bs:'“Which of our partnerships is written down and budgeted and which rests on one person?”',bw:'“Which one practice would let us use the knowledge already in the region?”'}[bx]:{pa:'“Where does the knowledge this city uses actually come from?”',ea:'“How much of the region’s EU research funding is counted at head offices rather than where the work happens?”',bs:'“Are these regional figures close enough to the city to support the agreement?”',bw:'“In which dimension is the gap widest and what local evidence would explain it?”'}[bx]):(role==='inside'?'What to ask your economic development or innovation team.':'What your study should add to see how the city uses knowledge.');
   if(document.activeElement!==$('#question'))$('#question').value=S.question||'';
   brief();bind();
 }
@@ -248,7 +248,7 @@ $('#question').oninput=e=>{S.question=e.target.value;try{localStorage.setItem(KE
 $('#demo').onclick=()=>{S={...S,city:'Harbour City',demo:true,lv:{N1:2,N2:2,N3:1},
   f:{berd:{c:'1.9',n:'1.4',l:'NUTS 2 figure'},res:{c:'1.6',n:'1.1',l:'NUTS 2 figure'},htec:{c:'5.8',n:'4.2',l:'NUTS 2 figure'},hrst:{c:'38.0',n:'35.5',l:'NUTS 2 figure'}},
   lo:{c:'165',n:'120',comm:'in'},
-  r:{r1:'All four figures are better than the country, yet research reaches city teams only through personal contacts and pilots end with their funding.',r2:'Business spending on research: several national firms have their head offices here, so part of it may be done elsewhere.',r3:'Young people in the eastern districts, where few residents work in the research and high-tech jobs these figures count.'},
+  r:{r1:'All four figures are better than the country, yet research reaches city teams only through personal contacts and pilots end with their funding.',r2:'Researchers: the figure covers the whole region, so it says little about our own districts.',r3:'Young people in the eastern districts, where few residents work in the research and high-tech jobs these figures count.'},
   question:'Which local university or firm could help us with our biggest problem this year?'};save()};
 $('#reset').onclick=()=>{if(confirm('Clear everything you entered on this page?')){S={lv:{},f:{},r:{},lo:{},city:s1.city||s0.city||''};save()}};
 $('#print').onclick=()=>{brief();window.print()};

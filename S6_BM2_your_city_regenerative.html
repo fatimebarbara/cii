@@ -129,7 +129,7 @@ h3{color:#0e3b2c}
   <section class="card">
     <div class="step">Step 2 · Your evidence</div>
     <h2>Four public figures</h2>
-    <p class="small">Three figures come from Eurostat and describe your NUTS 2 region: compare them with your country. A city region is usually more built-up and less wooded than its country, so read the two land figures with the boundary in mind. The fourth comes from the EU city survey (<i>Quality of Life in European Cities</i>, 2023), which asked residents of the core city in 83 cities: compare it with the EU average. If your city is not in the survey, choose <b>Not covered for my city</b>.</p>
+    <p class="small">Three figures come from Eurostat and describe your NUTS 2 region: compare them with your country. A city region is usually more built-up and less wooded than its country, so read the two land figures with the boundary in mind. The fourth comes from the EU city survey (<i>Quality of Life in European Cities</i>, 2023), which asked residents of the core city in 83 cities: compare it with the average of all surveyed cities. If your city is not in the survey, choose <b>Not covered for my city</b>.</p>
     <div id="figs"></div>
     <div class="lo" id="leftout"></div>
   </section>
@@ -180,9 +180,9 @@ const NC='Not covered for my city';
 const LABELS=['Measured for the city','NUTS 2 figure','Stand-in from another area','Estimate',NC];
 const FIGS=[
  {id:'cars',n:'Passenger cars per 1,000 inhabitants',unit:'per 1,000',hi:false,tol:10,code:'tran_r_vehst',src:'Eurostat',cmp:'Your country',dim:'Circular economy and sustainable mobility · choose passenger cars, per thousand inhabitants'},
- {id:'art',n:'Built-up (artificial) land, % of area',unit:'%',hi:false,tol:1,code:'lan_lcv_ovw',src:'Eurostat',cmp:'Your country',dim:'Land use and nature · a city region is usually more built-up than its country'},
+ {id:'art',n:'Built-up (artificial) land, % of area',unit:'%',hi:false,tol:1,code:'lan_lcv_art',src:'Eurostat',cmp:'Your country',dim:'Land use and nature · a city region is usually more built-up than its country'},
  {id:'wood',n:'Woodland, % of area',unit:'%',hi:true,tol:2,code:'lan_lcv_ovw',src:'Eurostat',cmp:'Your country',dim:'Land use and nature · a city region usually has less woodland than its country'},
- {id:'air',n:'Residents satisfied with the quality of the air in their city',unit:'%',hi:true,tol:3,url:QOL,src:'EU city survey',cmp:'EU average',dim:'Air and environmental quality · what residents feel, not what is measured'}];
+ {id:'air',n:'Residents satisfied with the quality of the air in their city',unit:'%',hi:true,tol:3,url:QOL,src:'EU city survey',cmp:'Average of all surveyed cities',dim:'Air and environmental quality · what residents feel, not what is measured'}];
 const HAZ=['Heat','Flooding or heavy rain','Drought','Wildfire','Other'];
 const link=c=>`https://ec.europa.eu/eurostat/databrowser/view/${c}/default/table?lang=en`;
 const furl=f=>f.url||link(f.code);
@@ -224,7 +224,7 @@ function draw(){
   $('#practice').innerHTML=PQ.map(p=>`<div class="pq"><h3>${esc(p.q)}</h3><div class="lv" role="group" aria-label="${esc(p.q)}">${LEVELS.map((l,i)=>`<button type="button" data-lv="${p.id}" data-v="${i+1}" aria-pressed="${S.lv[p.id]===i+1}">${l}</button>`).join('')}</div></div>`).join('');
   $('#figs').innerHTML=FIGS.map(f=>{const v=S.f[f.id]||{},r=readingOf(f);return `<div class="fig"><div class="hd"><h3>${esc(f.n)}</h3><a href="${furl(f)}" target="_blank" rel="noopener">Open ${f.src==='Eurostat'?'':'the '}${esc(f.src)} ↗</a></div><div class="small muted">${esc(f.dim)} · ${f.hi?'Higher is better':'Lower is better'}</div>
    <div class="row"><div><label for="c_${f.id}">Your city (${f.unit})</label><input type="number" step="0.1" id="c_${f.id}" data-f="${f.id}" data-k="c" value="${esc(v.c)}"></div><div><label for="n_${f.id}">${esc(f.cmp)} (${f.unit})</label><input type="number" step="0.1" id="n_${f.id}" data-f="${f.id}" data-k="n" value="${esc(v.n)}"></div><div><label for="l_${f.id}">Label</label><select id="l_${f.id}" data-f="${f.id}" data-k="l"><option value="">Choose the label…</option>${LABELS.map(l=>`<option ${v.l===l?'selected':''}>${l}</option>`).join('')}</select></div></div>
-   ${r==='x'?`<span class="read a">Not covered: left out of the reading</span>`:r?`<span class="read ${r}">${RTXT[r]}${f.cmp==='EU average'?' (EU average)':''}</span>`:''}${v.l&&v.l!=='Measured for the city'&&v.l!==NC?`<span class="small muted" style="margin-left:8px">Read it as describing a wider area than your city.</span>`:''}</div>`}).join('');
+   ${r==='x'?`<span class="read a">Not covered: left out of the reading</span>`:r?`<span class="read ${r}">${RTXT[r]}${f.cmp==='Average of all surveyed cities'?' (average of all surveyed cities)':''}</span>`:''}${v.l&&v.l!=='Measured for the city'&&v.l!==NC?`<span class="small muted" style="margin-left:8px">Read it as describing a wider area than your city.</span>`:''}</div>`}).join('');
   const fc=S.face,lvR=S.lv.R1?LEVELS[S.lv.R1-1]:'not answered yet';
   const fd=(fc.c!==''&&fc.c!=null&&fc.n!==''&&fc.n!=null)?((+fc.c)>(+fc.n)*1.1?'hotter':(+fc.c)<(+fc.n)*0.9?'cooler':'about as hot'):null;
   const cmMsg={no:'Right. Heat describes where the city is. The index shows it as context and does not score it.',yes:'This is why the index keeps the two apart. A hot region with a tested plan may be further ahead than a mild one with none.',unsure:'See reading rule 1 in the Pillar Lens: a hazard is context, not a score.'};

@@ -188,7 +188,7 @@ const Q=[
 {id:'A1',part:'A',type:'tf',kind:'True or false',
  stem:'A city is served by a large international airport.',
  q:'True or false: that airport always lies inside the city’s statistical region.',answer:false,
- fb:'<p><b>False.</b> Brussels Airport, for example, lies in Zaventem in Flanders, just outside the Brussels-Capital Region. Counting passengers where the airport stands gives them to the neighbouring region.</p><p>This is why the index counts international passengers at the airports that serve the metro.</p>',
+ fb:'<p><b>False.</b> Brussels Airport, for example, lies in Zaventem in Flanders, just outside the Brussels-Capital Region. Counting passengers where the airport stands gives them to the neighbouring region.</p><p>This is why the index counts international passengers at airports anywhere in the wider metropolitan area. Zaventem lies inside the Brussels metro area.</p>',
  keep:'An airport can serve a city and sit outside it.',
  roles:{inside:'Know which region your airport is counted in before you quote its figures.',outside:'Map airports to the cities they serve, not to the region they sit in.'}},
 
@@ -204,7 +204,7 @@ const Q=[
  stem:'The index has total airport passengers for most regions.',
  q:'Why does it show them as context instead of scoring them?',
  opts:['Airports are run by private companies.','Passengers are counted where the airport stands, including people changing planes and travellers heading elsewhere.','Airport figures are published too late.','Air travel is bad for the climate.'],answer:1,
- fb:'<p><b>Passengers are counted where the airport stands,</b> including people changing planes and travellers heading elsewhere. A hub region can look highly connected and a city whose airport lies next door can look isolated.</p><p>Ownership, timing and climate are not the reason. The index scores international passengers at the airports serving the metro instead.</p>',
+ fb:'<p><b>Passengers are counted where the airport stands,</b> including people changing planes and travellers heading elsewhere. A hub region can look highly connected and a city whose airport lies outside its own region can look isolated.</p><p>Ownership, timing and climate are not the reason. The index scores international passengers at airports inside the wider metro area instead.</p>',
  keep:'Count passengers for the city they serve, not the land the runway sits on.',
  roles:{inside:'Use international passengers per inhabitant, not the airport’s total, when you compare.',outside:'Check every flow figure for where it is counted.'}},
 
@@ -241,7 +241,7 @@ const Q=[
 {id:'C1',part:'C',type:'mc',kind:'Judgement',
  stem:'Harbour City’s team answers “The city designs and tests solutions together with peer cities” (Embedded) for how it uses other cities’ experience. Its region’s EU research network figures are below the country’s.',
  q:'What is the fairest reading?',
- opts:['The self-check answer must be wrong.','Research network figures count universities and firms, not the city administration. Ask for evidence of the joint pilots with peer cities.','The city should join more research projects.','The figures prove the city is closed.'],answer:1,
+ opts:['The self-check answer must be wrong.','Research network figures count mostly universities, research bodies and firms. Ask for evidence of the joint pilots with peer cities.','The city should join more research projects.','The figures prove the city is closed.'],answer:1,
  fb:'<p><b>EU research network figures count universities, research bodies and firms.</b> They say little about whether the city administration works with peer cities. The two can differ without either being wrong.</p><p>The fair next step is to ask for the records behind the answer: the joint pilots, the partner cities, the results.</p>',
  keep:'Research networks and city networks are different networks.',
  roles:{inside:'Keep a list of joint projects with peer cities and their results.',outside:'Ask cities for that list before reading research figures as city practice.'}},
@@ -319,7 +319,7 @@ function qView(k){
     <textarea id="open" placeholder="The improvement… The country or similar cities… My check…">${esc(S.open||'')}</textarea>`;
     if(done){
       h+=`<div class="fb"><p class="verdict">Compare yours with this example</p>
-      <div class="model"><p><b>Invented example:</b> Harbour City celebrated more residents buying online after its digital skills programme.</p><p>The region rose 8 points, the country 8 points.</p><p style="margin:0"><b>The check:</b> compare with two similar cities that had no programme before crediting it.</p></div>
+      <div class="model"><p><b>Invented example:</b> Harbour City celebrated more residents buying online after its digital skills programme.</p><p>The region rose 10 points, the country 10 points.</p><p style="margin:0"><b>The check:</b> compare with two similar cities that had no programme before crediting it.</p></div>
       <p style="margin-top:12px"><b>Three tests for your own answer:</b></p>
       <div class="checks">${['I named one improvement.','I compared it with the country or similar cities.','I named one check that could separate the city’s effect from a shared shift.'].map((t,j)=>`<label><input type="checkbox" data-c="${j}" ${S.checks[j]?'checked':''}> ${t}</label>`).join('')}</div>
       <div class="aha"><small>Keep this</small><b>${esc(q.keep)}</b></div>

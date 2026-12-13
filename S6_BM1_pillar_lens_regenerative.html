@@ -129,24 +129,24 @@ const PILLAR={
   key:'reg',section:6,name:'Regenerative',question:'What the city faces, what it does',colour:'#D85A30',pale:'#FBEDE7',
   lede:'The Regenerative pillar asks whether a city is restoring as well as consuming. Its evidence mixes what a city faces with what it does. Five tabs show what the evidence is made of, what it can see, what it cannot see, how to read its data and which everyday practices sit behind it.',
   bridge:'From Section 1: Regenerative supports several of the city missions. Here is what its evidence is made of and what it keeps apart.',
-  dimsIntro:'One of them, climate exposure, is shown beside the score and never counted in it.',
+  dimsIntro:'In one of them, climate exposure, the hazards are shown beside the score and never counted in it.',
   whyLabel:'Why it matters',
   trapsTitle:'Reading rules',
   dims:[
     {t:'Air and environmental quality',b:'Fine particles. Nitrogen dioxide. Ozone.',why:'The air people breathe every day.'},
-    {t:'Climate exposure and resilience',b:'Cooling needs in hot weather. Days of extreme rain. Drought. Burned area. Shown as context only.',why:'Tells you what a city faces. It does not tell you what the city does.'},
+    {t:'Climate exposure and resilience',b:'How much hotter the city stays than its surroundings on summer nights. Residents living in green areas. Shown as context only: cooling needs in hot weather, days of extreme rain, drought and burned area.',why:'The hazards tell you what a city faces. Heat at night and green areas show part of what it does.'},
     {t:'Land use and nature',b:'Built-up land. Woodland. Grassland.',why:'Shows how much land is sealed and how much is left to nature.'},
-    {t:'Energy and emissions',b:'Greenhouse gas emissions from buildings per inhabitant.',why:'Heating and cooling buildings is the part of emissions most open to city and regional choices.'},
-    {t:'Circular economy and sustainable mobility',b:'Passenger cars per 1,000 inhabitants. Emissions from road transport. Emissions from waste.',why:'Shows the carbon cost of moving and of throwing away.'}
+    {t:'Energy and emissions',b:'Total greenhouse gas emissions of the metro area, per inhabitant and per unit of output. Emissions from buildings per inhabitant.',why:'Heating and cooling buildings is the part of emissions most open to city and regional choices.'},
+    {t:'Circular economy and sustainable mobility',b:'Passenger cars per 1,000 inhabitants. Emissions from road transport. Emissions from waste. How residents say they usually travel.',why:'Shows the carbon cost of moving and of throwing away.'}
   ],
-  see:['The air people breathe, from a Europe-wide modelling service.','How much land is built up and how much is woodland or grassland, from a field survey across the EU.','Emissions from the sources closest to city choices: buildings, road transport and waste.','How many cars people own.','How these changed between 2020 and 2024 on one shared scale.'],
-  cannot:['How much of the electricity a city uses comes from renewable sources. No regional figure exists for both years.','How much waste is recycled. Regional waste tables are not published for most regions.','How people travel: on foot, by bike, by public transport or by car. No regional figure covers both years.','Whether the city is prepared for its main climate risk.','Whether projects are judged on their environmental effect.'],
+  see:['The air people breathe, from a Europe-wide modelling service.','How much land is built up and how much is woodland or grassland, from a field survey across the EU.','Emissions from the sources closest to city choices: buildings, road transport and waste. Total emissions of the metro area, plants included.','How many cars people own.','How residents of the core city say they usually travel, from the EU city survey.','How these changed between 2020 and 2024 on one shared scale.'],
+  cannot:['How much of the electricity a city uses comes from renewable sources. No regional figure exists for both years.','How much waste is recycled. Regional waste tables are not published for most regions.','Whether the city is prepared for its main climate risk.','Whether projects are judged on their environmental effect.'],
   traps:[
     {h:'A hazard is context',q:'A region has twice as many very hot days as its country. Is the city doing badly on this pillar?',a:'Not on this evidence. Heat, extreme rain, drought and wildfires describe where a city is. The index shows them as context and does not score them. What the city does about them is a matter of practice.'},
-    {h:'Counted at the plant',q:'A region’s emissions from power generation are three times the national average. Does it waste energy?',a:'Not necessarily. Emissions are counted where the power station stands, while the electricity may be used across the country. That is why the index does not score them. Emissions from industry are left out for the same reason.'},
+    {h:'Counted at the plant',q:'A region’s emissions from power generation are three times the national average. Does it waste energy?',a:'Not necessarily. Emissions are counted where the power station stands, while the electricity may be used across the country. That is why the index does not score them on their own. Emissions from industry are treated the same way. The total for the metro area, which the index does score, still includes the plant.'},
     {h:'The boundary moves the land',q:'One city region has 5% woodland, another 30%. Is the second greener?',a:'Perhaps only on the map. A region drawn tightly around a built-up city has little woodland. One that includes the countryside has much more. Compare regions of the same shape, or look at green space inside the built-up area.'},
-    {h:'A total and its parts',q:'Why does the index not score total emissions per inhabitant?',a:'Because it already scores parts of that total. Counting both would count the same emissions twice. The total also carries the plant effect from rule 2.'},
-    {h:'Weather moves the year',q:'Extreme rain days fell by half between two years. Did the city adapt?',a:'The weather changed. Hazard figures are averaged over three years to steady them. Most of the change from one period to the next is still weather. This is one reason they are not scored.'}
+    {h:'A total with a plant inside',q:'The index scores total emissions per inhabitant of the metro area. A region with a large power station does badly on it. Is the city to blame?',a:'Only in part. The total includes plants that may serve the whole country. Read it beside emissions from buildings, road transport and waste, which are closer to city choices.'},
+    {h:'Weather moves the year',q:'Extreme rain days fell by half between two years. Did the city adapt?',a:'The weather changed. Most hazard figures are averaged over three years to steady them. Most of the change from one period to the next is still weather. This is one reason they are not scored.'}
   ],
   practice:[
     {q:'How prepared is the city for its main climate risk?',can:'What the city faces: heat, rain, drought, fire.',cannot:'Whether a plan exists, is tested or is funded.'},
@@ -155,8 +155,8 @@ const PILLAR={
   ],
   roles:{
     dims:{inside:'When your city is compared with others on climate, check that heat and rain are shown apart from results.',outside:'Report climate exposure in its own column, never averaged into a result.'},
-    see:{inside:'Emissions from buildings are the figure most open to your own decisions. Know your trend.',outside:'The scored emissions are the ones closest to city choices. Read them before the total.'},
-    cannot:{inside:'If you track renewables, recycling or how people travel, your own data fills a gap no European figure covers.',outside:'Do not read the absence of a renewable figure as an absence of effort.'},
+    see:{inside:'Emissions from buildings are the figure most open to your own decisions. Know your trend.',outside:'Emissions from buildings, transport and waste are closest to city choices. Read them beside the total.'},
+    cannot:{inside:'If you track renewables or recycling, your own data fills a gap no European figure covers.',outside:'Do not read the absence of a renewable figure as an absence of effort.'},
     traps:{inside:'Before a ranking of “dirty regions” reaches the press, ask where the power stations are.',outside:'Check every emissions and land figure for a plant or a boundary effect before you compare.'},
     practice:{inside:'Your self-check answers are what your city does. The hazard figures are what it faces. Keep both.',outside:'A hot region with a tested plan may be further ahead than a mild one with none.'}
   }

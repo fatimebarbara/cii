@@ -158,7 +158,7 @@ h3{color:#0e3b2c}
     <div id="stage"></div>
   </section>
 
-  <p class="privacy no-print">Your answers stay in this browser. Nothing is sent to anyone. <span class="tag">Invented for training, not real data</span> Harbour City and Old Mill Metro are invented. The Copenhagen figures come from the city’s own reports and Yale e360.</p>
+  <p class="privacy no-print">Your answers stay in this browser. Nothing is sent to anyone. <span class="tag">Invented for training, not real data</span> Harbour City and Old Mill Metro are invented. The Copenhagen figures come from the city’s own reports and council minutes.</p>
 </div>
 
 <script>
@@ -175,9 +175,9 @@ const PARTS={A:'Part A · See the pillar',B:'Part B · Read the evidence',C:'Par
 
 /* ---------- visuals ---------- */
 const VIS={
-  A2:()=>{let d='';const cols=30;for(let i=0;i<300;i++){const x=14+(i%cols)*16.5,y=18+Math.floor(i/cols)*13;d+=`<circle cx="${x}" cy="${y}" r="5" fill="${i<130?'#3B6D11':'#e6e0d3'}"/>`}
-   const s=`<svg viewBox="0 0 520 175" role="img" aria-label="About 300 planned projects; about 170 cancelled in 2024">${d}
-   <text x="14" y="160" font-family="Helvetica Neue,Arial" font-size="13" fill="#5a6860">Dark: about 130 kept · Light: about 170 projects and studies cancelled, December 2024. Illustrative; sources: City of Copenhagen, Yale e360</text></svg>`;
+  A2:()=>{let d='';const cols=30;for(let i=0;i<300;i++){const x=14+(i%cols)*16.5,y=18+Math.floor(i/cols)*13;d+=`<circle cx="${x}" cy="${y}" r="5" fill="${i<25?'#9a3a1a':i<204?'#e6e0d3':'#3B6D11'}"/>`}
+   const s=`<svg viewBox="0 0 520 175" role="img" aria-label="About 300 planned projects; 25 cancelled and the studies for 179 more cancelled in 2024">${d}
+   <text x="14" y="160" font-family="Helvetica Neue,Arial" font-size="13" fill="#5a6860">Copper: 25 projects cancelled · Light: studies for 179 projects cancelled, December 2024. Illustrative; source: Copenhagen council minutes</text></svg>`;
    return `<figure class="vis">${s}</figure>`}
 };
 
@@ -191,9 +191,9 @@ const Q=[
  roles:{inside:'If your city coordinates well, the only record may be the one you keep.',outside:'Report gaps as gaps. Do not fill them with the other dimensions.'}},
 
 {id:'A2',part:'A',type:'slider',kind:'Estimate',min:0,max:300,start:50,unit:'',tol:25,
- stem:'After a flood in 2011 Copenhagen planned about 300 projects to manage heavy rain. In 2024, after a change in national rules, the city council cancelled some of them.',
- q:'Go with your instinct: how many projects and studies were cancelled?',answer:170,
- fb:'<p><b>About 170 projects and studies.</b> The plan was agreed with the city’s water utility and with Frederiksberg, the neighbouring municipality. Then national rules changed how it could be paid for.</p><p>The joint plan, the agreement with a neighbour and the rule that undid much of it: none of this appears in any public indicator.</p>',
+ stem:'After a flood in 2011 Copenhagen planned about 300 projects to manage heavy rain. In 2024, after a change in national rules, the city council cancelled 25 projects and the preliminary studies for others.',
+ q:'Go with your instinct: studies for how many projects were cancelled?',answer:179,
+ fb:'<p><b>The studies for 179 projects, on top of 25 projects cancelled outright.</b> The plan was drawn up with the city’s water utility and with Frederiksberg, the neighbouring municipality. Then national rules changed how it could be paid for.</p><p>The joint plan, the agreement with a neighbour and the rule that undid much of it: none of this appears in any public indicator.</p>',
  vis:'A2',
  keep:'Coordination between levels of government can make or undo a plan and leave no trace in the data.',
  roles:{inside:'Which of your plans depends on a rule set at another level? Who watches that rule?',outside:'When a city plan stalls, check what changed at regional or national level before you judge the city.'}},
@@ -201,8 +201,8 @@ const Q=[
 {id:'A3',part:'A',type:'mc',kind:'Multiple choice',
  stem:'Four things a city does.',
  q:'Which one leaves a record in public data that can be compared across cities?',
- opts:['Whether departments share budgets on a problem.','How many offers the city’s public tenders receive.','Whether evidence changes a policy.','How the city works with the national government.'],answer:1,
- fb:'<p><b>How many offers the city’s public tenders receive.</b> Every public tender published at EU level records it, so procurement is one of the few Integrator windows close to the city’s own administration.</p><p>Shared budgets, the use of evidence and work with the national government leave no comparable public record. They are exactly what the self-check asks about.</p>',
+ opts:['Whether departments share budgets on a problem.','How many offers local public tenders receive.','Whether evidence changes a policy.','How the city works with the national government.'],answer:1,
+ fb:'<p><b>How many offers local public tenders receive.</b> Every public tender published at EU level records it, so procurement is one of the few Integrator windows close to local administrations.</p><p>Shared budgets, the use of evidence and work with the national government leave no comparable public record. They are exactly what the self-check asks about.</p>',
  keep:'Procurement is one of the few places where the city’s own administration leaves a public trace.',
  roles:{inside:'Your procurement records are public evidence about you. Know what they show before others do.',outside:'Procurement data is close to the city. Use it, with its limits.'}},
 
@@ -210,13 +210,13 @@ const Q=[
  stem:'Five figures from the Integrator pillar.',
  q:'Which dimension does each belong to?',
  rows:[
-  {t:'A Europe-wide survey score on the quality and impartiality of public services',a:[0]},
+  {t:'The European Quality of Government Index score',a:[0]},
   {t:'Children in early childhood education',a:[1]},
   {t:'Road deaths',a:[2]},
   {t:'Buying together with other public bodies',a:[3]},
   {t:'Contracts awarded without a call for competition',a:[4]}],
  choices:DIMS,
- fb:'<p><b>The survey score is Quality of government. Early childhood education is a Public service. Road deaths are Safety. Joint buying is one of the two windows on Coordination and cooperation. Contracts without a call for competition are Transparency and accountability.</b></p><p>Only the coordination dimension is this thin: two measures where the others have five.</p>',
+ fb:'<p><b>The European Quality of Government Index is Quality of government. Early childhood education is a Public service. Road deaths are Safety. Joint buying is one of the two windows on Coordination and cooperation. Contracts without a call for competition are Transparency and accountability.</b></p><p>Only the coordination dimension is this thin: it has far fewer measures than the other four.</p>',
  keep:'Four dimensions are well measured. The one at the heart of the pillar is not.',
  roles:{inside:'Which of your city’s joint efforts would show up in any of these figures?',outside:'Weigh the coordination dimension by its evidence, not by its label.'}},
 

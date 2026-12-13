@@ -241,7 +241,7 @@ function gridReading(){
   const keptStr=g.str[0]&&g.str[1]/g.str[0]>=.5,keptOther=g.hab[1]+g.asp[1];
   if(keptStr&&!keptOther)t+='The cities you chose for their structure survived and the others did not. Your instinct already pointed the right way.';
   else if(keptOther)t+=`You kept ${keptOther} cit${keptOther>1?'ies':'y'} you first chose out of habit or aspiration. That can be fair if they turned out to be close. Write down why, so the reason is structural now.`;
-  else t+='Few of your first cities survived. That is common: instinctive lists are built on what is familiar, not on where a city starts.';
+  else t+='Few of your first cities survived. That is common: instinctive lists are built on what is familiar.';
   t+=role==='inside'?' <span class="small"><strong>Inside a city:</strong> the dropped cities can stay in your presentations as sources of ideas, clearly labelled.</span>':' <span class="small"><strong>Outside:</strong> if your earlier studies used the first list, note which findings might change.</span>';
   return t}
 

@@ -129,7 +129,7 @@ h3{color:#0e3b2c}
   <section class="card">
     <div class="step">Step 2 · Your evidence</div>
     <h2>Four public figures</h2>
-    <p class="small">Two figures come from Eurostat and describe your NUTS 2 region: compare them with your country. Use 2019 or 2022 or later for life expectancy, not 2020 or 2021. Two come from the EU city survey (<i>Quality of Life in European Cities</i>, 2023), which asked residents of the core city in 83 cities: compare them with the average of all surveyed cities. If your city is not in the survey, choose <b>Not covered for my city</b>.</p>
+    <p class="small">Two figures come from Eurostat and describe your NUTS 2 region: compare them with your country. Use 2019 or 2022 or later for life expectancy and skip 2020 and 2021. Two come from the EU city survey (<i>Quality of Life in European Cities</i>, 2023), which asked residents of the core city in 83 cities: compare them with the average of all surveyed cities. If your city is not in the survey, choose <b>Not covered for my city</b>.</p>
     <div id="figs"></div>
     <div class="lo" id="leftout"></div>
   </section>
@@ -180,7 +180,7 @@ const NC='Not covered for my city';
 const LABELS=['Measured for the city','NUTS 2 figure','Stand-in from another area','Estimate',NC];
 const FIGS=[
  {id:'le',n:'Life expectancy at birth, years',unit:'years',hi:true,tol:0.5,code:'demo_r_mlifexp',src:'Eurostat',cmp:'Your country',dim:'Health outcomes · the slowest signal'},
- {id:'d65',n:'Deaths under 65 per 100,000 inhabitants, adjusted for age',unit:'per 100,000',hi:false,tol:10,code:'hlth_cd_asdr2',src:'Eurostat',cmp:'Your country',dim:'Preventable mortality · choose the age-standardised rate for people under 65, all causes · use 2019 or 2022 or later, not 2020 or 2021: the all-causes rate includes COVID-19 deaths'},
+ {id:'d65',n:'Deaths under 65 per 100,000 inhabitants, adjusted for age',unit:'per 100,000',hi:false,tol:10,code:'hlth_cd_asdr2',src:'Eurostat',cmp:'Your country',dim:'Preventable mortality · choose the age-standardised rate for people under 65, all causes · use 2019 or 2022 or later and skip 2020 and 2021: the all-causes rate includes COVID-19 deaths'},
  {id:'hc',n:'Residents satisfied with health care services, doctors and hospitals in their city',unit:'%',hi:true,tol:3,url:QOL,src:'EU city survey',cmp:'Average of all surveyed cities',dim:'Access to care'},
  {id:'ls',n:'Residents satisfied with the life they lead',unit:'%',hi:true,tol:3,url:QOL,src:'EU city survey',cmp:'Average of all surveyed cities',dim:'Mental health and wellbeing · moves faster than death rates'}];
 const link=c=>`https://ec.europa.eu/eurostat/databrowser/view/${c}/default/table?lang=en`;

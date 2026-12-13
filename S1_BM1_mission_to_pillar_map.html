@@ -181,8 +181,8 @@ const CH=[
  {id:'trans',n:'Public transport',ch:'10',home:'con',sup:{int:'Transport, housing and land use must be planned together, or new lines serve empty places.',reg:'Transport is a large share of a city’s emissions.',fou:'A tram line is an education and jobs policy for the people it reaches.'},
   why:'Transport links people to the city and the city to its wider area.',
   q:'Which neighbourhoods are furthest, in travel time, from the city’s main jobs?',
-  i:'Ask for travel times, not kilometres of track. The mission is about access, so measure who gets where in under 45 minutes.',
-  o:'Compare access by income group, not only network size. Two cities with the same network can serve very different people.'},
+  i:'Ask for travel times: they show access better than kilometres of track. The mission is about access, so measure who gets where in under 45 minutes.',
+  o:'Compare access by income group as well as network size. Two cities with the same network can serve very different people.'},
  {id:'health',n:'Health',ch:'12',home:'hea',sup:{fou:'People who cannot read the letter from the hospital, or do not trust it, will not use the care that exists.',int:'Health is made in housing, transport and schools as much as in clinics.'},
   why:'Health is where every other capacity finally shows.',
   q:'Which group in your city uses care least, compared with its need?',
@@ -218,12 +218,12 @@ const P_INSIGHT={
  hea:'Healthy Society is where results show. Many missions end here, years later, which is why it is often the last place a failure becomes visible.'
 };
 const PROLE={
- fou:{i:'Ask whether your regular reporting includes any measure of who takes part and who trusts the city. If not, your missions rest on a floor nobody checks.',o:'Include participation and trust measures in every mission evaluation, not only in education or poverty studies.'},
+ fou:{i:'Ask whether your regular reporting includes any measure of who takes part and who trusts the city. If not, your missions rest on a floor nobody checks.',o:'Include participation and trust measures in every mission evaluation, including those outside education and poverty.'},
  inn:{i:'Ask how a good idea from a pilot becomes a city service, and who decides.',o:'Separate knowledge production from its use in the city. The second is the capacity a mission needs.'},
- int:{i:'Pick your city’s biggest mission. Count the departments it depends on and how often they plan together.',o:'Treat coordination as a variable, not as background. Many “failed” missions are coordination failures.'},
+ int:{i:'Pick your city’s biggest mission. Count the departments it depends on and how often they plan together.',o:'Treat coordination as a variable you measure. Many “failed” missions are coordination failures.'},
  reg:{i:'Check whether climate and environment appear in missions owned by other departments, such as transport and housing.',o:'Separate what a city faces (heat, floods) from what it does about them. Only the second is capacity.'},
- con:{i:'Ask where your city learns from other cities, and whether that learning reaches the people who run the mission.',o:'Network membership is not the same as learning. Look for evidence that something travelled.'},
- hea:{i:'Expect health results to arrive late. Report what is moving in the capacities underneath while you wait.',o:'Use health outcomes to hold the other pillars to account, not to judge health policy alone.'}
+ con:{i:'Ask where your city learns from other cities, and whether that learning reaches the people who run the mission.',o:'Network membership shows contact. Learning needs evidence that something travelled.'},
+ hea:{i:'Expect health results to arrive late. Report what is moving in the capacities underneath while you wait.',o:'Use health outcomes to hold all the other pillars to account as well as health policy.'}
 };
 
 function links(){const L=[];CH.forEach(c=>{L.push({c:c.id,p:c.home,home:true});Object.keys(c.sup).forEach(p=>L.push({c:c.id,p,home:false}))});return L}

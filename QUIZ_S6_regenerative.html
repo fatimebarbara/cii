@@ -201,8 +201,8 @@ const Q=[
 {id:'A3',part:'A',type:'mc',kind:'Multiple choice',
  stem:'The index measures greenhouse gas emissions from power generation for every region.',
  q:'Why does it not score them?',
- opts:['Power stations are a national responsibility.','They are counted where the plant stands, not where the electricity is used.','The figures are too old.','Power emissions are already falling everywhere.'],answer:1,
- fb:'<p><b>They are counted where the plant stands, not where the electricity is used.</b> A city that buys its power from another region looks clean and the region with the plant looks dirty.</p><p>Responsibility, the age of the data and trends are not the reason. The index scores emissions closer to city choices instead: buildings, road transport and waste. Its total for the metro area still includes the plants.</p>',
+ opts:['Power stations are a national responsibility.','They are counted where the plant stands, wherever the electricity is used.','The figures are too old.','Power emissions are already falling everywhere.'],answer:1,
+ fb:'<p><b>They are counted where the plant stands, wherever the electricity is used.</b> A city that buys its power from another region looks clean and the region with the plant looks dirty.</p><p>Responsibility, the age of the data and trends are not the reason. The index scores emissions closer to city choices instead: buildings, road transport and waste. Its total for the metro area still includes the plants.</p>',
  keep:'Emissions are counted where the chimney stands, wherever the power is used.',
  roles:{inside:'If your region hosts a power station, expect high emissions figures. Explain them before others do.',outside:'Check where the plants are before you rank regions on total emissions.'}},
 
@@ -247,7 +247,7 @@ const Q=[
 {id:'C2',part:'C',type:'open',kind:'Your city',
  stem:'Now your own city.',
  q:'In two columns: name one hazard your city faces and one thing it does about it. Which public figure, if any, shows each?',
- keep:'A hazard is a reason to look closer, not a mark against a city.'}
+ keep:'A hazard is a reason to look closer at how the city responds.'}
 ];
 const SCORED=Q.filter(q=>q.type!=='open');
 

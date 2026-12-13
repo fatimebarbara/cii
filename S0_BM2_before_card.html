@@ -151,7 +151,7 @@ h3{color:#0e3b2c}
     <span class="step-n">QUESTION 2</span>
     <h2>Which cities do you usually compare it with and why those?</h2>
     <p class="hint" id="h2"></p>
-    <p class="small muted">Up to five cities. Be honest about the reason: this is your habit, not the right answer.</p>
+    <p class="small muted">Up to five cities. Be honest about the reason: this list shows your habit.</p>
     <div class="cities" id="cities"></div>
     <div id="mixWrap" style="display:none">
       <h3 style="margin-top:18px">What your list is built on</h3>
@@ -256,7 +256,7 @@ function cityFeedback(){
   let t='';
   const top=Object.entries(g).sort((a,b)=>b[1]-a[1])[0][0];
   if(g.str/tot>=0.6)t='Your list is built mostly on structure: cities of similar size or economic role. That is the right instinct. Section 9 sharpens it, because two cities can share a size and still face very different conditions.';
-  else if(top==='hab')t='Your list is built mostly on habit: cities that are nearby, in the same network or simply have data. Habit lists are convenient and often unfair, because they compare a city with whoever happens to be close rather than with cities facing similar conditions.';
+  else if(top==='hab')t='Your list is built mostly on habit: cities that are nearby, in the same network or simply have data. Habit lists are convenient and often unfair, because they compare a city with whoever happens to be close. Fair lists use cities facing similar conditions.';
   else if(top==='asp')t='Your list is built mostly on aspiration or rivalry. Comparing with cities you admire can motivate. As evidence it is a trap: you will almost always look worse, for reasons that may have little to do with how your city works.';
   else t='Your list mixes structure, habit and aspiration. Each reason answers a different question, so it helps to know which one a comparison is meant to answer before you make it.';
   if(sizes.length>=3&&larger/sizes.length>=0.6)t+=' Most of your cities are much larger than yours. Size brings advantages that no policy can copy, so the comparison starts uneven.';

@@ -182,7 +182,7 @@ const FIGS=[
  {id:'cars',n:'Passenger cars per 1,000 inhabitants',unit:'per 1,000',hi:false,tol:10,code:'tran_r_vehst',src:'Eurostat',cmp:'Your country',dim:'Circular economy and sustainable mobility · choose passenger cars, per thousand inhabitants'},
  {id:'art',n:'Built-up (artificial) land, % of area',unit:'%',hi:false,tol:1,code:'lan_lcv_art',src:'Eurostat',cmp:'Your country',dim:'Land use and nature · a city region is usually more built-up than its country'},
  {id:'wood',n:'Woodland, % of area',unit:'%',hi:true,tol:2,code:'lan_lcv_ovw',src:'Eurostat',cmp:'Your country',dim:'Land use and nature · a city region usually has less woodland than its country'},
- {id:'air',n:'Residents satisfied with the quality of the air in their city',unit:'%',hi:true,tol:3,url:QOL,src:'EU city survey',cmp:'Average of all surveyed cities',dim:'Air and environmental quality · what residents feel, not what is measured'}];
+ {id:'air',n:'Residents satisfied with the quality of the air in their city',unit:'%',hi:true,tol:3,url:QOL,src:'EU city survey',cmp:'Average of all surveyed cities',dim:'Air and environmental quality · what residents feel'}];
 const HAZ=['Heat','Flooding or heavy rain','Drought','Wildfire','Other'];
 const link=c=>`https://ec.europa.eu/eurostat/databrowser/view/${c}/default/table?lang=en`;
 const furl=f=>f.url||link(f.code);

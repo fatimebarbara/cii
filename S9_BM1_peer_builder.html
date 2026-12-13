@@ -182,7 +182,7 @@ table.ptab th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color
     <h2>Six types of city</h2>
     <p>Cities that resemble each other on the seven characteristics are grouped into six types. Read the descriptions and choose the one that fits your city best.</p>
     <div class="types" id="types"></div>
-    <p class="note small">The index places each city in a type with its own calculation. That list will be published with the book. Your choice here is a reading exercise, not the official placement.</p>
+    <p class="note small">The index places each city in a type with its own calculation. That list will be published with the book. Your choice here is a reading exercise.</p>
     <div class="callout" id="typeFb" aria-live="polite" style="display:none"></div>
   </section>
 
@@ -190,7 +190,7 @@ table.ptab th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color
     <span class="step-n">STEP 3 · TEST YOUR CANDIDATES</span>
     <h2>Which cities are close to yours?</h2>
     <p>The cities from your Section 0 card are loaded first. Add any others you are considering, up to 14 in all. For each one, enter at least size, prosperity, industry and ageing. Density and growth are optional.</p>
-    <p class="note small">The closeness reading is a rough guide built for this course. It is not the index’s own calculation. A factor of two in population or density counts as about one step, as do 25 points of GDP per head, 6 points of industry, 3 points of ageing and 6 points of growth. A capital set against a city that is not a capital counts as one and a half steps. Close means an average gap below about half a step. Far means an average gap above one step or a single characteristic two steps apart.</p>
+    <p class="note small">The closeness reading is a rough guide built for this course, separate from the index’s own calculation. A factor of two in population or density counts as about one step, as do 25 points of GDP per head, 6 points of industry, 3 points of ageing and 6 points of growth. A capital set against a city that is not a capital counts as one and a half steps. Close means an average gap below about half a step. Far means an average gap above one step or a single characteristic two steps apart.</p>
     <div id="cands"></div>
     <div class="actions">
       <button type="button" class="btn ghost small" id="addCand">Add a city</button>
@@ -333,7 +333,7 @@ function baFeedback(){
   const picks=S.cand.filter(c=>c.pick),farP=picks.filter(c=>rk(c)==='far');
   let t='';
   if(kept.length>=Math.ceil(z.length/2)&&kept.every(c=>rk(c)!=='far'))t='Your instinct was structural. Most of your Section 0 cities survived the check. The list now has reasons you can write down.';
-  else if(dropped.length>=Math.ceil(z.length/2))t='Your first list was built mostly on habit or aspiration. Keep one aspirational city if it inspires your team but label it as a source of ideas, not a yardstick.';
+  else if(dropped.length>=Math.ceil(z.length/2))t='Your first list was built mostly on habit or aspiration. Keep one aspirational city if it inspires your team but label it as a source of ideas.';
   else t='Your Section 0 list was mixed. Some cities start where yours does and some do not. The ones you dropped can still teach you something. They just cannot tell you how well your city is doing.';
   if(farP.length>=2)t+=` <b>Several of your peers start from a very different place</b> (${farP.map(c=>esc(c.name)).join(', ')}). Say why each is there, or swap it for a closer one.`;
   t+=role==='inside'?'<br><span class="small"><strong>Inside a city:</strong> which of these peers would your mayor dispute? Prepare the one-line reason now.</span>':'<br><span class="small"><strong>Outside:</strong> report the characteristics you matched on in your method section.</span>';
@@ -347,7 +347,7 @@ function render(){
   $('#demoTag').innerHTML=S.demo?'<span class="tag">Invented for training, not real data</span>':'';
   $$('#types .type').forEach(b=>b.setAttribute('aria-pressed',S.type===b.dataset.t));
   const tf=$('#typeFb');
-  if(S.type){tf.style.display='block';tf.innerHTML=S.type==='between'?'Then your ten closest neighbours are the fairer comparison. Many cities sit near the edge of a type. For them the index recommends the ten cities closest on all seven characteristics, whatever their type.':`You chose <b>${esc(TYPES.find(t=>t.k===S.type).n)}</b>. Use it as a first filter: most of your peers are likely to fit the same description. Still test each one in step 3, because cities form gradients rather than neat groups.`}else tf.style.display='none';
+  if(S.type){tf.style.display='block';tf.innerHTML=S.type==='between'?'Then your ten closest neighbours are the fairer comparison. Many cities sit near the edge of a type. For them the index recommends the ten cities closest on all seven characteristics, whatever their type.':`You chose <b>${esc(TYPES.find(t=>t.k===S.type).n)}</b>. Use it as a first filter: most of your peers are likely to fit the same description. Still test each one in step 3, because cities form gradients with soft edges between groups.`}else tf.style.display='none';
   // candidates (keep focus)
   const ae=document.activeElement,fk=ae&&ae.dataset&&ae.dataset.c!=null?ae.dataset.c+'|'+ae.dataset.k:null,pos=ae&&ae.selectionStart;
   $('#cands').innerHTML=S.cand.map(candHTML).join('');

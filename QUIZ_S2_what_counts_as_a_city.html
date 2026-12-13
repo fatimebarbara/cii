@@ -184,7 +184,7 @@ function circles(o){ // nested circles, area follows population
 }
 const VIS={
   A1:()=>`<figure class="vis">${circles({aria:'Three nested territories',rings:[
-      {v:1450000,fill:'#f1ede4',stroke:'#7a8a85',dash:1,label:'NUTS 2 area',sub:'a data source, never the city'},
+      {v:1450000,fill:'#f1ede4',stroke:'#7a8a85',dash:1,label:'NUTS 2 area',sub:'a data source wider than the city'},
       {v:690000,fill:'#efe8da',stroke:'#15503c',label:'Metro area (NUTS 3 areas)',sub:'the city as people live in it'},
       {v:280000,fill:'#fbe9df',stroke:'#9a3a1a',label:'Council area',sub:'the city you govern'}]})}<figcaption>Harbour City’s three territories, drawn to scale. Invented for training, not real data.</figcaption></figure>`,
   A2:()=>`<figure class="vis">${circles({aria:'Old Mill Metro council area inside its metro area',h:220,rings:[
@@ -229,7 +229,7 @@ const Q=[
  choices:LABELS,
  fb:'<p><b>Broadband counted for the metro area is measured for the city. Unemployment from the surrounding NUTS 2 area is a NUTS 2 figure. The national graduate share is a stand-in from another area. Modelled flood risk is an estimate.</b></p><p>The label follows where and how the number was produced. It says nothing about whether the number is accurate. The unemployment rate can be exactly right for the NUTS 2 area and still be a weak guide to Old Mill Metro, if that area also holds quiet countryside or a second town.</p>',
  keep:'A label tells you how close a number is to the city. It does not tell you whether the number is true.',
- roles:{inside:'An accurate number about the wrong territory can still mislead a council meeting. Name the territory when you quote it.',outside:'A reputable source does not lift a value to a stronger label. Code the label from the territory and method of each value, not from the name of the publisher.'}},
+ roles:{inside:'An accurate number about the wrong territory can still mislead a council meeting. Name the territory when you quote it.',outside:'A reputable source does not lift a value to a stronger label. Code the label from the territory and method of each value, whoever published it.'}},
 
 {id:'B1',part:'B',type:'mc',kind:'Multiple choice',
  stem:'Old Mill Metro’s council boundary is drawn tightly around its historic centre. Its metro area includes large suburbs where incomes are lower. A European comparison uses the metro area.',
@@ -244,16 +244,16 @@ const Q=[
  q:'What will you find?',
  opts:['Brookfield’s metro area, smaller than most.','No metro area. The closest unit is the NUTS 3 area that contains Brookfield and the index falls back on the NUTS 2 area for its figures.','The NUTS 3 area that contains Brookfield, listed as its metro area.','Brookfield’s council area, which Eurostat uses for smaller cities.'],answer:1,
  fb:'<p><b>No metro area. The closest unit is the NUTS 3 area that contains Brookfield and the index falls back on the NUTS 2 area for its figures.</b> Eurostat builds a metro area only when the functional urban area has at least 250,000 people.</p><p>The other options assume Eurostat fills the gap with a smaller unit under the metro-area name. It does not. A town below the threshold simply has no metro area.</p>',
- keep:'Smaller cities are more often read through a larger area. More NUTS 2 figures reflect their size, not their performance.',
+ keep:'Smaller cities are more often read through a larger area. More NUTS 2 figures reflect their size and say nothing about their performance.',
  roles:{inside:'If you work for a smaller city, many European figures about “you” describe a much larger area. Know which ones before you quote them.',outside:'If your sample mixes large and smaller cities, the smaller ones will lean more on NUTS 2 figures. Report that mix with your results.'}},
 
 {id:'B3',part:'B',type:'multi',kind:'Choose all that apply',
  stem:'Harbour City’s residents rate trust in their local administration at 6.1 out of 10, measured for the metro area. Old Mill Metro’s figure is 5.2, a NUTS 2 figure.',
  q:'Before you say that Harbour City’s residents trust their city more, what should you check?',
  opts:['Whether both values describe the same kind of territory','Which evidence label each value carries','What else Old Mill Metro’s NUTS 2 area contains: countryside, smaller towns or a second city','Which of the two cities has more residents','Whether both figures are given to the same number of decimal places'],answer:[0,1,2],
- fb:'<p><b>Check three things: whether both values describe the same kind of territory, which label each carries and what else Old Mill Metro’s NUTS 2 area contains.</b> As given, the gap of 0.9 compares a city with a larger administrative area. It is not yet a difference between two cities.</p><p>This is why the index reads every city at the same level within one measure. Population size and decimal places do not decide whether two values can be compared. A precise-looking figure is not a sign that it describes the city.</p>',
+ fb:'<p><b>Check three things: whether both values describe the same kind of territory, which label each carries and what else Old Mill Metro’s NUTS 2 area contains.</b> As given, the gap of 0.9 compares a city with a larger administrative area.</p><p>This is why the index reads every city at the same level within one measure. Population size and decimal places do not decide whether two values can be compared. A precise-looking figure can still describe a different territory.</p>',
  keep:'Within one measure, every city has to be read at the same level. Otherwise a difference between territories passes for a difference between cities.',
- roles:{inside:'If a neighbouring city’s figure is a NUTS 2 figure and yours is measured, a better score may say more about the data than about your city. Avoid claiming the lead.',outside:'Code the territory of every value before you compare. Where levels differ for the same measure, say so in the table itself, not only in a footnote.'}},
+ roles:{inside:'If a neighbouring city’s figure is a NUTS 2 figure and yours is measured, a better score may say more about the data than about your city. Avoid claiming the lead.',outside:'Code the territory of every value before you compare. Where levels differ for the same measure, say so in the table itself as well as in any footnote.'}},
 
 {id:'B4',part:'B',type:'match',kind:'Dropdown',
  stem:'Labels decide what you can say with a number.',
@@ -263,7 +263,7 @@ const Q=[
   {t:'Opening a discussion in a working group, with the territory named',a:[1]},
   {t:'Pointing to something worth checking',a:[2,3]}],
  choices:LABELS,
- fb:'<p><b>A headline needs a figure measured for the city. A NUTS 2 figure can open a discussion, provided the territory is named. An estimate or a stand-in can point to something worth checking.</b></p><p>Estimates and stand-ins should not carry a decision on their own. Using a weaker label than the use requires turns a question into a claim. In the words of the second video, the labels are not a ranking of good and bad data. They rank what you can say.</p>',
+ fb:'<p><b>A headline needs a figure measured for the city. A NUTS 2 figure can open a discussion, provided the territory is named. An estimate or a stand-in can point to something worth checking.</b></p><p>Estimates and stand-ins should not carry a decision on their own. Using a weaker label than the use requires turns a question into a claim. In the words of the second video, the labels rank what you can say.</p>',
  keep:'Headline, conversation, question: match the use to the label before you speak.',
  roles:{inside:'Before your next report goes out, check the label behind its three most quoted numbers. Any headline resting on a NUTS 2 figure needs a softer sentence.',outside:'Let the weakest label behind a finding set the strength of the sentence that reports it, in the abstract as well as in the results.'}},
 
@@ -273,7 +273,7 @@ const Q=[
  opts:['Old Mill Metro performs better, since its evidence is stronger.','Harbour City is probably hiding weak results.','You can say more, with more confidence, about Old Mill Metro. It says nothing yet about which city performs better.','The comparison is invalid and should be dropped.'],answer:2,
  fb:'<p><b>You can say more, with more confidence, about Old Mill Metro. The labels say nothing yet about which city performs better.</b> Some cities have more measured evidence simply because someone surveyed them.</p><p>Reading strong evidence as strong performance rewards cities for being studied. Suspecting Harbour City of hiding something invents a motive the data cannot show. Dropping the comparison throws away what the measured figures can tell you. A fair reading keeps both cities and says out loud how much each reading rests on.</p>',
  keep:'Plenty of evidence shows how well a city is measured. How well it performs is a separate reading.',
- roles:{inside:'If your city has little measured evidence, that is a gap to close, not a verdict on your work. Ask which surveys your city is left out of.',outside:'Report the mix of labels next to every comparison. A difference built on estimates is not the same finding as a difference built on measurement.'}},
+ roles:{inside:'If your city has little measured evidence, treat it as a gap in the evidence to close. Ask which surveys your city is left out of.',outside:'Report the mix of labels next to every comparison. A difference built on estimates is a weaker finding than one built on measurement.'}},
 
 {id:'C2',part:'C',type:'mc',kind:'Judgement',
  stem:'A journalist calls Harbour City “Europe’s least trusting city”. The figure comes from a survey answered for a much larger area that includes Harbour City.',
@@ -281,7 +281,7 @@ const Q=[
  opts:['Deny the figure and ask for a correction.','Ignore it. Surveys are unreliable.','Explain that the figure describes a larger territory, say what city-level evidence exists and what the city is doing to find out more.','Commission a new survey that shows a better result.'],answer:2,
  fb:'<p><b>Explain that the figure describes a larger territory, say what city-level evidence exists and what the city is doing to find out more.</b> The figure is a stand-in from another area: it raises a fair question about trust and cannot answer it for Harbour City.</p><p>This reply treats the evidence as what it is, without overclaiming in either direction. Denying, dismissing or commissioning a flattering survey all avoid the question the figure raises. The last also produces a new number nobody will believe.</p>',
  keep:'A stand-in can raise a question. It cannot settle one, in either direction.',
- roles:{inside:'Keep a short note on the label of every figure that journalists quote about your city. It turns a defensive reply into a calm one.',outside:'If you publish a figure that stands in for a city, put the territory in the sentence itself. Headlines are written from sentences, not footnotes.'}},
+ roles:{inside:'Keep a short note on the label of every figure that journalists quote about your city. It turns a defensive reply into a calm one.',outside:'If you publish a figure that stands in for a city, put the territory in the sentence itself. Headlines are written from sentences.'}},
 
 {id:'C3',part:'C',type:'open',kind:'Your city',
  stem:'Now your own evidence.',

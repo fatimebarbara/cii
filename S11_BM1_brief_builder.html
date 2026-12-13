@@ -273,7 +273,7 @@ function draw(){
  ['for','author','lq','wrong'].forEach(id=>{if(document.activeElement!==$('#'+id))$('#'+id).value=S.demo&&DEMOW[id]!=null&&!S[id]?DEMOW[id]:(S[id]||'')});
  $('#forLab').textContent=role2('Prepared for (council, department or meeting)','Prepared for (study, evaluation or reader)');
  $('#for').placeholder=role2('For example: the Mobility and Health committee','For example: our evaluation of the school-streets programme');
- $('#qHint').textContent=role2('Ask what your leaders need to decide, not what they want to hear. One sentence, ending with a question mark.','Ask the question your study or evaluation should answer next. One sentence, ending with a question mark.');
+ $('#qHint').textContent=role2('Ask what your leaders need to decide. One sentence, ending with a question mark.','Ask the question your study or evaluation should answer next. One sentence, ending with a question mark.');
  $('#wHint').textContent=role2('A figure, a peer comparison or a colleague’s view that would change your reading. Naming it makes the brief harder to dismiss.','A figure, a peer comparison or a finding that would change your reading. Write it as a test someone could run.');
  // found list
  $('#found').innerHTML=SRC.map(s=>{const d=get(s.k),ok=s.ok(d);return `<li><span class="${ok?'ok':'no'}">${ok?'✓':'–'}</span><div><b>Section ${s.sec}:</b> ${esc(s.t)} ${ok?'<span class="small muted">· found</span>':`<div class="small muted">Not found in this browser. Open Section ${s.sec} on this device, or type its key line here.</div><input type="text" data-man="${s.k}" value="${esc(S.man[s.k]||'')}" placeholder="Key line for Section ${s.sec}">`}</div></li>`}).join('');

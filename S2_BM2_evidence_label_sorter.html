@@ -130,7 +130,7 @@ h3{color:#0e3b2c}
     <p class="small">Every value in the City Intelligence Index carries one of four labels. The label says how close the figure is to the city and how it was produced. The use says what you can do with it.</p>
     <div class="key">
       <div style="--c:var(--l1)"><b>Measured for the city</b>Collected for the metro area or the city itself.</div>
-      <div style="--c:var(--l2)"><b>NUTS 2 figure</b>Describes the larger NUTS 2 area the city sits in: a data source, not the city.</div>
+      <div style="--c:var(--l2)"><b>NUTS 2 figure</b>Describes the larger NUTS 2 area the city sits in: a data source wider than the city.</div>
       <div style="--c:var(--l3)"><b>Stand-in from another area</b>A larger or neighbouring territory’s figure, used because nothing closer exists.</div>
       <div style="--c:var(--l4)"><b>Estimate</b>Modelled from other data, or flagged as estimated by the statistics office.</div>
     </div>
@@ -201,7 +201,7 @@ const ST=[
   outside:'Check how the inventory allocates large point sources. A city with a power plant within its boundary can look far worse per resident for reasons its residents don’t control.'},
  {c:'Old Mill Metro',t:'Median fixed internet speed in Old Mill Metro is 92 Mbps.',x:'From speed tests in the core city only.',l:'m',u:'c',
   why:'The tests were run in the city itself, so it is measured for the city.',
-  uwhy:'Measured does not mean complete: it covers the core city only. It is good for a conversation, not for a headline about the whole metro area, where rural edges are often slower.',
+  uwhy:'Measured does not mean complete: it covers the core city only. It is good for a conversation. A headline about the whole metro area needs more, because rural edges are often slower.',
   inside:'Fine for a discussion about the centre. Don’t let it stand for the suburbs and villages your residents commute from.',
   outside:'Note the territory mismatch: core city for this measure, metro area for others. Mixing levels within one measure breaks the comparison.'},
  {c:'Harbour City',t:'Life expectancy in Harbour City is 82.1 years.',x:'Reported for the NUTS 2 area; the statistics office flags this value as estimated.',l:'e',u:'q',
@@ -262,7 +262,7 @@ function result(){
   if(labOk>=11&&useOk>=10){ins='You read evidence the way a careful reviewer does.';watch=role==='inside'?'The harder test is doing it under pressure, when the mayor wants a headline by noon. Keep the four labels on a card by your desk.':'The harder test is your own data. Run the same check on the three figures you cite most.'}
   else if(regAsM>=2){ins='You trusted NUTS 2 figures as if they were measured for the city.';watch=role==='inside'?'NUTS 2 figures often describe your city and its hinterland together. Ask which part of that area the number really comes from.':'This is an easy slip in comparative work. Code the territory of every value and keep it visible in your tables.'}
   else if(over>=3&&over>under){ins='You let numbers carry more than they can.';watch=role==='inside'?'In a city this is the instinct that produces headlines you later have to correct. Before anything goes public, ask: measured for which territory and how?':'In research this is how a NUTS 2 average becomes a city finding in the abstract. Check that every claim in your conclusions matches the weakest label behind it.'}
-  else if(weakAsStrong>=2){ins='You gave stand-ins and estimates more credit than they have earned.';watch=role==='inside'?'Modelled and borrowed numbers look as precise as measured ones. Their decimal places are not a sign of accuracy.':'Keep estimate flags in your dataset and test whether your conclusions survive without the estimated values.'}
+  else if(weakAsStrong>=2){ins='You gave stand-ins and estimates more credit than they have earned.';watch=role==='inside'?'Modelled and borrowed numbers look as precise as measured ones. Their decimal places say nothing about accuracy.':'Keep estimate flags in your dataset and test whether your conclusions survive without the estimated values.'}
   else if(under>=3||mAsWeak>=2){ins='You are more cautious than the evidence requires.';watch=role==='inside'?'Caution is a virtue. Strong measured figures deserve to be used. A city that never claims its real strengths lets others tell its story.':'Being too cautious has a cost too: you discard good evidence and weaken real findings. Measured city figures can carry a clear claim.'}
   else{ins='Your instinct is mostly sound, with a few slips.';watch='Look at the table below: the red cells show exactly which kind of figure you misread.'}
   try{S.instinct=ins;localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}

@@ -201,7 +201,7 @@ const Q=[
  q:'Which list contains only characteristics the index uses to choose peers?',
  opts:['Size, prosperity, density, industry, ageing, growth, capital','Size, research spending, life expectancy, capital','Prosperity, air quality, trust, growth','Density, broadband speed, ageing, tourism'],answer:0,
  fb:'<p><b>Size, prosperity, density, industry, ageing, growth and capital status.</b> They describe where a city starts and are hard to change quickly.</p><p>Research spending, life expectancy, air quality, trust, broadband and tourism are results the index scores. Choosing peers on them would compare cities on the very thing being judged.</p>',
- keep:'Choose peers on conditions, not on results.',
+ keep:'Choose peers on the conditions a city starts from.',
  roles:{inside:'When a peer list is proposed, ask which characteristics it was matched on.',outside:'Never match comparison cities on an outcome you are about to compare.'}},
 
 {id:'A3',part:'A',type:'mc',kind:'Multiple choice',
@@ -218,7 +218,7 @@ const Q=[
  opts:['Harbour City is 3 points behind its peers.','Harbour City is around the average of its ten closest peers.','Harbour City is below its peers.','Nothing can be said.'],answer:1,vis:'B1',
  fb:'<p><b>Harbour City is around the average of its ten closest peers.</b> The range crosses zero, so in some runs it is ahead and in others behind.</p><p>“3 points behind” and “below” claim a difference the range does not support. “Nothing can be said” throws away a useful finding: the city does about as well as cities like it.</p>',
  keep:'If the range crosses zero, the word is around.',
- roles:{inside:'Use “around cities like ours” without apology. It is a finding, not a failure.',outside:'Do not report a point difference whose range crosses zero.'}},
+ roles:{inside:'Use “around cities like ours” without apology. It is a finding: the city does about as well as cities like it.',outside:'Do not report a point difference whose range crosses zero.'}},
 
 {id:'B2',part:'B',type:'mc',kind:'Two references',
  stem:'Old Mill Metro is below the average of all cities and above the average of its type.',
@@ -239,8 +239,8 @@ const Q=[
  stem:'You are reviewing a peer set someone else built.',
  q:'Which are reasons to keep a city in it?',
  opts:['Similar size and prosperity','Similar share of industry and ageing','It is the city the mayor admires','It publishes the most data','It is among the ten closest on the seven characteristics'],answer:[0,1,4],
- fb:'<p><b>Similar size and prosperity, similar industry and ageing and being among the ten closest on the seven characteristics.</b> Each says the city starts from a similar place.</p><p>Admiration and data availability are reasons to look at a city, not reasons to compare with it.</p>',
- keep:'Admiration and convenience are reasons to look, not reasons to compare.',
+ fb:'<p><b>Similar size and prosperity, similar industry and ageing and being among the ten closest on the seven characteristics.</b> Each says the city starts from a similar place.</p><p>Admiration and data availability are good reasons to look at a city. Comparison needs similar conditions.</p>',
+ keep:'Admiration and convenience are reasons to look. Comparison needs similar conditions.',
  roles:{inside:'Ask for the one-line reason behind every city on a benchmarking slide.',outside:'Describe how comparison cities were chosen as carefully as how measures were chosen.'}},
 
 {id:'C1',part:'C',type:'mc',kind:'Judgement',

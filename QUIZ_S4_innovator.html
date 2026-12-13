@@ -190,14 +190,14 @@ const Q=[
  q:'True or false: its residents are the best off in the country.',answer:false,
  fb:'<p><b>False.</b> Output is counted where people work and divided by the people who live there. Where many people commute in, the region looks richer than its residents.</p><p>Brussels produces close to twice the EU average output per head. In 2023 its unemployment rate was 10.7%, against 3.3% in Flanders next door.</p>',
  keep:'Output is counted where people work. Residents are counted where they live.',
- roles:{inside:'Before you quote output per head, ask how many of the people producing it live in your city.',outside:'For commuter hubs, read output per head as a feature of the place, not of its residents.'}},
+ roles:{inside:'Before you quote output per head, ask how many of the people producing it live in your city.',outside:'For commuter hubs, read output per head as a feature of the place where people work.'}},
 
 {id:'A2',part:'A',type:'slider',kind:'Estimate',min:0,max:100,start:25,unit:'%',tol:8,
  stem:'Think of everyone who works in the Brussels-Capital Region on a weekday.',
  q:'Go with your instinct: what share of them live outside the region?',answer:51,
- fb:'<p><b>About half.</b> In 2021, 403,000 of the 796,000 people working in the region lived in Flanders or Wallonia.</p><p>Their output is counted in Brussels. They are counted as residents somewhere else. That is enough to make output per head describe the place rather than the people who live there.</p>',
+ fb:'<p><b>About half.</b> In 2021, 403,000 of the 796,000 people working in the region lived in Flanders or Wallonia.</p><p>Their output is counted in Brussels. They are counted as residents somewhere else. That is enough to make output per head describe the place where the work happens.</p>',
  vis:'A2',
- keep:'When half the workforce lives elsewhere, output per head describes the place, not its residents.',
+ keep:'When half the workforce lives elsewhere, output per head describes the place where they work.',
  roles:{inside:'Find out how many people commute into your city. It changes how every per-head figure should be read.',outside:'Commuting data belongs next to any per-head figure you compare.'}},
 
 {id:'A3',part:'A',type:'mc',kind:'Multiple choice',
@@ -226,7 +226,7 @@ const Q=[
  stem:'The index scores business, university and government research spending.',
  q:'Why does it not score total research spending as well?',
  opts:['Total research spending is not published for regions.','The total is made up almost entirely of the three, so scoring it as well would count the same money twice.','Government research matters more than the total.','The total changes too much from year to year.'],answer:1,
- fb:'<p><b>The total is made up almost entirely of business, university and government research spending.</b> A small fourth part comes from private non-profit bodies. Scoring it as well would count the same money twice and give research spending a double weight.</p><p>The total is published and fairly stable. The rule is about counting once, not about which part matters most.</p>',
+ fb:'<p><b>The total is made up almost entirely of business, university and government research spending.</b> A small fourth part comes from private non-profit bodies. Scoring it as well would count the same money twice and give research spending a double weight.</p><p>The total is published and fairly stable. The rule is about counting each thing once.</p>',
  keep:'A total and its parts are never counted together.',
  roles:{inside:'If a report lists total research spending and its business part side by side as two strengths, the reader counts the same money twice.',outside:'In any index you build, check that no total sits beside its own parts.'}},
 

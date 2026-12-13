@@ -231,7 +231,7 @@ const Q=[
  opts:['Cancer data for 2019 were missing.','COVID-19 deaths are recorded as their own cause, so cancer death rates were not distorted in the same way. Life expectancy counts deaths from every cause.','Cancer deaths do not change.','The index prefers newer data for cancer.'],answer:1,
  fb:'<p><b>Life expectancy counts deaths from every cause, so COVID-19 pulled it down in 2020.</b> COVID-19 deaths are recorded as their own cause, so the cancer death rate was not distorted in the same way.</p><p>Missing data, stable rates and a preference for newer data are not the reason.</p>',
  keep:'Switch the year only for figures the pandemic distorted.',
- roles:{inside:'Know which of your health figures used 2019.',outside:'Apply the pandemic rule figure by figure, not to a whole pillar.'}},
+ roles:{inside:'Know which of your health figures used 2019.',outside:'Apply the pandemic rule figure by figure.'}},
 
 {id:'B3',part:'B',type:'mc',kind:'Multiple choice',
  stem:'Old Mill Metro’s regional life expectancy equals its country’s. The city’s health plan says “no health gap”.',
@@ -239,7 +239,7 @@ const Q=[
  opts:['The city has no health gap.','The regional average can hide neighbourhoods years apart. Ask for health figures by neighbourhood before saying there is no gap.','The city is healthier than average.','Life expectancy is not a useful measure.'],answer:1,
  fb:'<p><b>A regional average says nothing about the spread inside it.</b> Two neighbourhoods a few streets apart can differ by years.</p><p>Saying there is no gap, or calling the city healthier, goes beyond the evidence. Dismissing life expectancy throws away one of the best outcome measures.</p>',
  keep:'An average equal to the country’s can hide a gap.',
- roles:{inside:'Ask for the best and worst neighbourhood before you write “no gap”.',outside:'Report the spread, not only the average, where it exists.'}},
+ roles:{inside:'Ask for the best and worst neighbourhood before you write “no gap”.',outside:'Report the spread beside the average where it exists.'}},
 
 {id:'C1',part:'C',type:'mc',kind:'Judgement',
  stem:'Harbour City started a community health programme in its poorest neighbourhoods in 2021. By 2024 life expectancy there has not moved. More residents take part in local groups and fewer smoke. A council member proposes stopping it.',

@@ -190,7 +190,7 @@ const Q=[
  q:'True or false: that airport always lies inside the city’s statistical region.',answer:false,
  fb:'<p><b>False.</b> Brussels Airport, for example, lies in Zaventem in Flanders, just outside the Brussels-Capital Region. Counting passengers where the airport stands gives them to the neighbouring region.</p><p>This is why the index counts international passengers at airports anywhere in the wider metropolitan area. Zaventem lies inside the Brussels metro area.</p>',
  keep:'An airport can serve a city and sit outside it.',
- roles:{inside:'Know which region your airport is counted in before you quote its figures.',outside:'Map airports to the cities they serve, not to the region they sit in.'}},
+ roles:{inside:'Know which region your airport is counted in before you quote its figures.',outside:'Map airports to the cities they serve, wherever they sit.'}},
 
 {id:'A2',part:'A',type:'slider',kind:'Estimate',min:0,max:100,start:30,unit:'%',tol:8,
  stem:'The pandemic grounded much of Europe’s air travel.',
@@ -205,8 +205,8 @@ const Q=[
  q:'Why does it show them as context instead of scoring them?',
  opts:['Airports are run by private companies.','Passengers are counted where the airport stands, including people changing planes and travellers heading elsewhere.','Airport figures are published too late.','Air travel is bad for the climate.'],answer:1,
  fb:'<p><b>Passengers are counted where the airport stands,</b> including people changing planes and travellers heading elsewhere. A hub region can look highly connected and a city whose airport lies outside its own region can look isolated.</p><p>Ownership, timing and climate are not the reason. The index scores international passengers at airports inside the wider metro area instead.</p>',
- keep:'Count passengers for the city they serve, not the land the runway sits on.',
- roles:{inside:'Use international passengers per inhabitant, not the airport’s total, when you compare.',outside:'Check every flow figure for where it is counted.'}},
+ keep:'Count passengers for the city they serve, wherever the runway sits.',
+ roles:{inside:'Use international passengers per inhabitant when you compare.',outside:'Check every flow figure for where it is counted.'}},
 
 {id:'B1',part:'B',type:'match',kind:'Match and sort',
  stem:'Five figures from the Connected pillar.',
@@ -236,7 +236,7 @@ const Q=[
  opts:['Mossbank is twice as open as Brookfield.','The figure shows who lives there now, shaped by decades of jobs, history and migration. It says little about this year’s openness. Look at practice and tolerance too.','Brookfield discourages migrants.','The figure is meaningless.'],answer:1,
  fb:'<p><b>The share of residents born abroad is a stock.</b> It reflects decades of jobs, history and migration and changes slowly. It does not measure this year’s openness or a city’s welcome.</p><p>Calling one city twice as open, or blaming the other, goes beyond the evidence. Dismissing the figure ignores who actually lives in each city.</p>',
  keep:'A stock shows who stayed over the years. Today’s welcome needs today’s evidence.',
- roles:{inside:'Pair the share of residents born abroad with what the city does to draw on their skills.',outside:'Read stocks as context for openness, not as a yearly measure of it.'}},
+ roles:{inside:'Pair the share of residents born abroad with what the city does to draw on their skills.',outside:'Read stocks as long-run context for openness.'}},
 
 {id:'C1',part:'C',type:'mc',kind:'Judgement',
  stem:'Harbour City’s team answers “The city designs and tests solutions together with peer cities” (Embedded) for how it uses other cities’ experience. Its region’s EU research network figures are below the country’s.',
